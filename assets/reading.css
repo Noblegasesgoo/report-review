@@ -1,0 +1,42 @@
+#rr-panel { position:fixed; inset:0; z-index:999; margin:auto; box-sizing:border-box; width:min(540px,92vw); max-height:90vh; max-height:90dvh; padding:24px 28px 26px; border:1px solid #dfe7f5; background:white; color:#14213d; font:15px/1.75 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; text-align:left; border-radius:20px; box-shadow:0 30px 90px #11234342; overscroll-behavior:contain }
+#rr-panel::backdrop { background:#0a1e3e73 }
+#rr-panel * { box-sizing:border-box }
+#rr-panel [hidden] { display:none!important }
+#rr-panel :is(a,button),body button.rr-tools,body nav button.rr-quick { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:0; background:transparent; border:none; border-radius:0; margin:0; text-decoration:none; box-shadow:none; transform:none; font:550 14px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:#2056db; cursor:pointer; white-space:nowrap }
+#rr-panel :focus-visible,.rr-tools:focus-visible,.rr-quick:focus-visible { outline:3px solid #709cff; outline-offset:2px }
+#rr-panel :is(.rr-between,.rr-panel-head,.rr-modes,.rr-links) { display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:space-between }
+#rr-panel .rr-modes { gap:4px; padding:4px; background:#f0f4fb; border-radius:10px }
+#rr-panel .rr-modes button { padding:6px 13px; color:#53617b; border-radius:7px }
+#rr-panel .rr-modes button[aria-pressed=true] { color:#1552d8; background:white; box-shadow:0 1px 4px #1d3b741b }
+#rr-panel .rr-close { font:26px/1 sans-serif; color:#4b5971; width:32px; height:32px; border-radius:50% }
+#rr-panel .rr-close:hover { background:#edf2fb }
+#rr-panel h2 { font-size:24px; line-height:1.4; margin:18px 0 14px; color:#14213d; font-weight:750 }
+#rr-panel .rr-summary div+div { margin-top:14px }
+#rr-panel .rr-summary b { color:#2056db; font-size:14px }
+#rr-panel p { color:#344567; font:inherit; margin:2px 0 }
+#rr-panel small { display:block; font-size:13px; color:#516580 }
+#rr-panel .rr-summary small { margin-top:16px; padding:10px 12px; background:#f1f5fd; border-radius:8px }
+#rr-panel .rr-extra { margin:20px 0 0; padding:16px 0; border-top:1px solid #e2e9f5 }
+#rr-panel .rr-extra :is(a,button) { font-size:13px }
+#rr-panel .rr-extra :is(a,button):hover { text-decoration:underline }
+#rr-panel .rr-links { gap:12px }
+#rr-panel .rr-links a { padding:10px; border-radius:10px; background:#eaf1ff; flex:1; font-size:15px }
+#rr-panel .rr-links .rr-full,#rr-panel .rr-save { color:white; background:#245bef }
+#rr-panel .rr-save { padding:8px 14px; border-radius:8px }
+#rr-panel .rr-notes label { display:block; font:inherit }
+#rr-panel textarea { font:inherit; resize:vertical; color:#18294b; border:1px solid #cbd8ec; border-radius:10px; padding:13px; width:100%; margin:10px 0; background:white }
+#rr-panel .rr-status { font-size:13px; color:#365077; margin:0 0 12px }
+#rr-panel .rr-status:empty { display:none }
+body nav button.rr-quick { padding:6px 10px; border-radius:8px; color:#1552cf; background:#eaf1ff; font-size:13px; align-self:center }
+body button.rr-tools { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom)); z-index:65; padding:10px 15px; border-radius:22px; background:white; color:#1a51c4; box-shadow:0 4px 20px #24437720; border:1px solid #d1def6 }
+body button.rr-tools:hover,body nav button.rr-quick:hover { color:#fff; background:#245bef }
+.rr-progress { position:fixed; top:0; left:0; height:3px; width:0; background:#2681ff; z-index:110; pointer-events:none }
+@media(max-width:700px) {
+  #rr-panel { padding:18px; font-size:14px; border-radius:15px }
+  #rr-panel h2 { font-size:21px }
+  #rr-panel .rr-modes button { padding:6px 10px; font-size:13px }
+  #rr-panel .rr-links a { font-size:14px }
+  body button.rr-tools { bottom:max(12px,env(safe-area-inset-bottom)); right:8px; padding:10px; font-size:12px }
+  body button.rr-tools span { display:none }
+}
+@media print { body button.rr-tools,body nav button.rr-quick,.rr-progress,#rr-panel { display:none!important } }

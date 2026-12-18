@@ -1,0 +1,42 @@
+#site-header,#rr-subscribe { font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:#14213d }
+#site-header *,#rr-subscribe * { box-sizing:border-box }
+#site-header { display:block; position:relative; inset:auto; padding:0; margin:0; width:100%; background:white; border:0; border-bottom:1px solid #dfe6f0; z-index:90; overflow:visible }
+#site-header :is(a,button),#rr-subscribe :is(a,button) { text-decoration:none; background:none; margin:0; border:0; border-radius:0; padding:0; color:inherit; font:inherit; font-weight:550; cursor:pointer; box-shadow:none; letter-spacing:normal; transform:none }
+#site-header :focus-visible,#rr-subscribe :focus-visible { outline:3px solid #709cff; outline-offset:3px }
+#site-header :is(.rr-header,.rr-nav,.rr-actions,a,button) { display:flex; align-items:center; flex-wrap:nowrap; white-space:nowrap; gap:8px }
+#site-header .rr-header { width:min(1160px,91%); margin:auto; min-height:70px; justify-content:space-between }
+#site-header .rr-brand { font-size:21px; color:#14213d; font-weight:800; letter-spacing:.04em }
+#site-header .rr-nav { flex:auto; position:static; justify-content:center; gap:clamp(18px,2.3vw,36px); padding:0; background:none; border:0; box-shadow:none; margin:0; color:#40506b; align-self:stretch }
+#site-header .rr-nav a { height:100%; position:relative }
+#site-header .rr-actions { gap:18px; color:#344058 }
+#site-header :is(a[aria-current],a:hover,button:hover) { color:#245bef }
+#site-header .rr-nav [aria-current]::after { content:""; position:absolute; width:100%; bottom:-1px; left:0; height:3px; background:#245bef; border-radius:2px }
+#site-header .rr-rss { padding:6px; color:#53647e }
+#site-header .rr-rss:hover { color:#d3640e }
+#site-header .rr-menu { display:none }
+#rr-subscribe { position:fixed; box-sizing:border-box; border:1px solid #e1e7f2; padding:26px 28px 22px; width:min(92vw,460px); border-radius:18px; background:white; box-shadow:0 24px 70px #04193826; margin:auto; text-align:left }
+#rr-subscribe::backdrop { background:#091b3a66 }
+#rr-subscribe h2 { margin:0; font-size:22px; color:#14213d }
+#rr-subscribe p { color:#51607a; margin:12px 0 18px; font-size:15px }
+#rr-subscribe input { border:1px solid #dce3f1; background:#f5f8fd; padding:11px; border-radius:8px; width:100%; color:#233957; font:14px ui-monospace,monospace }
+#rr-subscribe form { float:right }
+#rr-subscribe form button { font:24px/30px sans-serif; width:30px }
+#rr-subscribe div { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:16px; color:#245bef }
+#rr-subscribe div button { color:white; background:#245bef; padding:9px 15px; border-radius:9px }
+#rr-subscribe small { display:block; min-height:20px; color:#51607a; margin-top:8px }
+@media(max-width:960px) {
+  #site-header .rr-header { min-height:61px }
+  #site-header .rr-menu { display:flex; padding:5px }
+  #site-header .rr-nav { display:none; position:absolute; inset:100% 0 auto; box-shadow:0 10px 18px #19366a16; border:1px solid #e0e8f8; background:white; padding:14px 4%; white-space:normal }
+  #site-header.rr-open .rr-nav { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+  #site-header .rr-nav a { display:flex; background:#f5f8fe; padding:10px 4px; border-radius:9px; justify-content:center; font-size:14px }
+  #site-header .rr-nav a[aria-current] { background:#e9f0ff }
+  #site-header .rr-nav [aria-current]::after { display:none }
+}
+@media(max-width:540px) {
+  #site-header .rr-brand { font-size:18px; gap:5px }
+  #site-header .rr-brand svg { width:29px; height:29px }
+  #site-header .rr-actions { gap:9px; font-size:14px }
+  #site-header .rr-actions a { gap:4px }
+  #site-header .rr-actions button { padding:4px }
+}

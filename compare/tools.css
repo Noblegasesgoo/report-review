@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f9fbff;color:#14213d;font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1160px,89%);margin:40px auto 80px;--blue:#245bef;--line:#dfe6f0;--dim:#52617a}
+main :is(h1,h2,h3,p){margin:0}
+main h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.035em;line-height:1.35}
+main h2{font-size:22px;line-height:1.45}
+main h1+p,main small,.dim{color:var(--dim);margin-top:6px}
+main a{color:var(--blue);text-decoration:none}
+main a:hover{text-decoration:underline}
+main :is(button,input,select){font:inherit;color:inherit;min-width:0;accent-color:var(--blue)}
+main :is(button,select,input[type=search]){border:1px solid #d6deed;background:white;border-radius:10px;padding:8px 14px;font-size:14px}
+main :is(button,select,input[type=range]){cursor:pointer}
+main :is(button,select):hover{border-color:var(--blue)}
+main button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+main :focus-visible{outline:3px solid #6890ff;outline-offset:2px}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px #14213d05;overflow:hidden}
+.tag{display:inline-block;font-size:13px;font-weight:650;color:#194ecb;background:#eaf1ff;border-radius:7px;padding:3px 9px}
+.teal{background:#def7f2;color:#067165}
+@media(max-width:650px){main{width:93%;margin-top:24px;font-size:15px}main h2{font-size:19px}.tools{gap:7px}main :is(button,select,input[type=search]){padding:8px}}

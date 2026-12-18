@@ -62,6 +62,9 @@ const pending = new Set(['reports', 'papers', 'x', 'news'].flatMap(dir =>
   readdirSync(join(root, dir), {withFileTypes:true}).filter(f => f.isDirectory()).map(f => dir + '/' + f.name)));
 const ids = new Set();
 const cards = [];
+const briefs = JSON.parse(read('scripts/briefs.json'));
+const reviews = [];
+const updates = new Map();
 for (const line of readme.split('\n')) {
   const row = line.match(/^\| (.+?) \| (.+?) \| \[在线阅读\]\(https:\/\/noblegasesgoo\.github\.io\/report-review\/((papers|reports|x|news)\/([\w-]+))\/\) \|$/);
   if (!row) continue;
@@ -89,6 +92,26 @@ for (const line of readme.split('\n')) {
   const label = {reports:'技术报告', x:'X 技术拆解', news:'行业前沿'}[type];
   const subtitle = type === 'news' ? slug : label;
   const source = id ? `<a class="source" href="https://arxiv.org/abs/${id}" title="${escape(original)}" target="_blank" rel="noopener">arXiv ${id} ↗</a>` : (report ? '' : `<small>${subtitle}</small>`);
+  const info = briefs[path];
+  if (!info || !/^\d{4}-\d{2}-\d{2}$/.test(info.date)) throw Error('请在 scripts/briefs.json 中补充收录日期 ' + path);
+  if (!Array.isArray(info.brief) || info.brief.length !== 3 || !info.brief.every(t=>typeof t==='string' && t.trim()) ||
+      !info.focus || !/^[\w-]+$/.test(info.deep) || !page.includes('id="' + info.deep + '"'))
+    throw Error('请检查速读文案与深入研究的章节锚点 ' + path);
+  const addon = `<!-- reading:start -->
+<link rel="stylesheet" href="../../assets/reading.css">
+<script defer src="../../assets/catalog.js"></script>
+<script defer src="../../assets/reading.js" data-article="${path}"></script>
+<!-- reading:end -->`;
+  const enhanced = page.includes('<!-- reading:start -->')
+    ? page.replace(/<!-- reading:start -->[\s\S]*?<!-- reading:end -->/,addon)
+    : page.replace('</head>', addon+'\n</head>');
+  if (!enhanced.includes(addon)) throw Error('请检查阅读工具标记 ' + path);
+  if (enhanced !== page) {
+    if (process.argv.includes('--check')) throw Error('请重新同步阅读工具 ' + path);
+    updates.set(join(root,path,'index.html'), enhanced);
+  }
+  reviews.push({id: path, href: path + '/index.html', type, topic, title, summary,
+    arxiv: id || '', original, color, ...info});
   cards.push(`    <article class="${color}" data-type="${type}" data-search="${escape([label, original, caption].join(' '))}">
       <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-${picture}"/></svg>
       <div class="copy">
@@ -102,9 +125,13 @@ if (pending.size) throw Error('README 在线访问表缺少 ' + [...pending].joi
 const marker = /<!-- catalog:start -->[\s\S]*?<!-- catalog:end -->/;
 if (!cards.length || !marker.test(html)) throw Error('找不到目录或目录标记');
 const output = html.replace(marker, () => '<!-- catalog:start -->\n' + cards.reverse().join('\n') + '\n    <!-- catalog:end -->');
+const catalog = 'window.REVIEWS = ' + JSON.stringify(reviews.reverse(), null, 2) + ';\n';
 if (process.argv.includes('--check')) {
+  if (catalog !== read('assets/catalog.js')) throw Error('请运行 node scripts/sync-index.mjs 同步文章数据');
   if (output !== html) throw Error('目录需要更新，请运行 node scripts/sync-index.mjs');
-} else if (output !== html) {
-  writeFileSync(join(root, 'index.html'), output);
+} else {
+  for (const [file, content] of updates) writeFileSync(file,content);
+  if (output !== html) writeFileSync(join(root, 'index.html'), output);
+  writeFileSync(join(root, 'assets/catalog.js'), catalog);
 }
 console.log('目录已同步，共 ' + cards.length + ' 篇。');

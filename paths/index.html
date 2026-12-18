@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术学习路线 · AI 研究与技术前沿</title>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script><script src="../assets/catalog.js"></script>
+<link rel="stylesheet" href="../graph/explore.css">
+<style>
+#plan{display:grid;grid-template-columns:320px 1fr;align-items:start;gap:32px}
+#back-goal{display:none}
+#goal{background:linear-gradient(155deg,#e1edff,#fff 56%);position:sticky;top:18px}
+#goal h2{font-size:26px;margin:8px 0}
+#goal h3{margin:22px 0 4px;border-top:1px solid var(--line);padding-top:18px}
+#goal .row{margin-top:20px;font-size:14px}
+#goal .primary{width:100%;text-align:center;margin-top:14px}
+#reset:disabled{color:#69768a;cursor:default;text-decoration:none}
+#note,#notice{font-size:13px;margin-top:8px}
+#notice{color:#a45200}
+#meter{height:8px;background:#e4ebf7;border-radius:8px;margin:10px 0;overflow:hidden}
+#fill{background:linear-gradient(90deg,#245bef,#13ac9c);height:100%}
+#steps{min-width:0}
+.stage{position:relative;padding-left:48px;padding-bottom:26px}
+.stage:not(:last-child):before{content:"";position:absolute;top:34px;bottom:0;left:16px;width:2px;background:#dce6fb}
+.stage h2{font-size:20px;line-height:34px}
+.stage h2 span{display:grid;position:absolute;left:0;top:0;place-items:center;border-radius:50%;width:34px;height:34px;color:white;background:#245bef;font:bold 15px system-ui}
+.stage p{margin:4px 0}
+.step{margin-top:14px;padding:18px 22px;scroll-margin-top:22px}
+.step h3{font-size:18px}
+.step h3 a{color:#14213d}
+.step h3 a:hover{color:#245bef}
+.step .actions{margin-top:10px;gap:12px 20px}
+.step label{cursor:pointer;display:flex;align-items:center;gap:7px;font-size:14px;min-height:32px;color:#405473}
+.step input{width:18px;height:18px;margin:0;accent-color:#078575;cursor:pointer;appearance:auto}
+.step.done{background:#f4fcfa;border-color:#b0e1d5}
+.step.done label{color:#006958}
+.step.target{border-color:#6693ff;box-shadow:0 0 0 3px #245bef12}
+.step small{color:#52617a;font-size:13px}
+@media(max-width:920px){
+ #plan{grid-template-columns:1fr;gap:22px}
+ #goal{position:static}
+ #back-goal{display:block;padding:8px 0}
+ #goal h3{margin-top:14px;padding-top:12px}
+}
+@media(max-width:600px){
+ .stage{padding-left:0}
+ .stage h2{padding-left:44px}
+ .stage:before{display:none}
+ .step{padding:14px}
+ .step .row{gap:4px}
+ .step .actions a{padding:6px 0}
+}
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<div class="intro"><div><h1>技术学习路线</h1><p>按目标选一条路线。每读完一篇，试着完成对应练习，再勾选进度。</p></div><a id="graph">查看知识图谱 →</a></div>
+<div id="topics" role="navigation" aria-label="路线选择"></div>
+<div id="plan">
+<aside class="panel" id="goal">
+<span class="badge" id="count"></span>
+<h2 id="name"></h2><p id="objective"></p>
+<div class="row"><strong id="status" role="status"></strong><button id="reset">重置本路线</button></div>
+<div id="meter" aria-hidden="true"><div id="fill"></div></div>
+<a id="next" class="primary"></a>
+<p id="note">练习进度保存在当前浏览器，与阅读进度分开记录。</p>
+<p id="notice" role="alert"></p>
+<h3>结业练习</h3><p id="exercise"></p>
+</aside>
+<div><div id="steps"></div><button id="back-goal">↑ 返回路线目标与进度</button></div>
+</div>
+</main>
+<script src="../graph/topics.js"></script>
+<script src="paths.js"></script>
+</body>
+</html>

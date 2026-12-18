@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;color:#14213d;background:#f9fbff;font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1160px,91%);margin:40px auto 68px;--blue:#245bef;--line:#dbe4f4;--muted:#52617a;overflow-wrap:anywhere}
+main :is(a,button){cursor:pointer;color:var(--blue);font:inherit;text-decoration:none}
+main button{background:none;border:none;padding:0}
+main :is(a,button):hover{text-decoration:underline}
+main :focus-visible{outline:3px solid #5484ff;outline-offset:3px}
+main :is(h1,h2,h3,p){margin:0}
+main h1{font-size:clamp(30px,4vw,42px);line-height:1.35;letter-spacing:.025em}
+main h2{font-size:22px;line-height:1.45}
+main h3{font-size:16px}
+main p{color:var(--muted);font-size:15px;line-height:1.8}
+.intro,.row,#topics,.actions{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.intro p{margin-top:6px;font-size:16px}
+#topics{justify-content:flex-start;border-bottom:1px solid var(--line);margin:22px 0;gap:6px 24px}
+#topics a{color:#45536d;font-weight:550;padding:10px 0;border-bottom:3px solid transparent;margin-bottom:-1px}
+#topics a[aria-current],#topics a:hover{color:var(--blue);border-color:currentColor;text-decoration:none}
+#topics small{font:600 13px system-ui;padding:2px 7px;border-radius:6px;background:#eaf0fa}
+.panel{border:1px solid var(--line);box-shadow:0 5px 20px #30548e06;border-radius:18px;background:white;min-width:0;padding:24px}
+main .primary{display:inline-block;padding:9px 18px;background:var(--blue);color:white;border-radius:9px;font-weight:550}
+main .primary:hover{background:#1647d1;text-decoration:none}
+main .badge{font-size:13px;color:#224ebd;background:#e9f1ff;border-radius:6px;padding:4px 9px;display:inline-block;font-weight:600}
+.actions{justify-content:flex-start;font-size:14px;gap:16px}
+@media(max-width:740px){
+  main{margin:24px auto 40px}
+  .panel{padding:17px}
+  #topics{font-size:14px;gap:3px 14px;margin:14px 0}
+  #topics a{padding:9px 0}
+  #topics small{padding:2px 4px;font-size:12px}
+  .intro p{font-size:14px}
+}

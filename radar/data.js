@@ -1,0 +1,562 @@
+window.RADAR = {
+  "sources": {
+    "arxiv": {
+      "name": "arXiv · 五个分类",
+      "feed": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.CV+cs.RO+cs.LG",
+      "latest": "2026-12-18"
+    },
+    "openai": {
+      "name": "OpenAI 新闻",
+      "feed": "https://openai.com/news/rss.xml",
+      "latest": "2026-12-17"
+    },
+    "hf": {
+      "name": "Hugging Face 博客",
+      "feed": "https://huggingface.co/blog/feed.xml",
+      "latest": "2026-12-18"
+    },
+    "github": {
+      "name": "X 推荐算法 · 项目更新",
+      "feed": "https://github.com/xai-org/x-algorithm/commits/main.atom",
+      "latest": "2026-12-18"
+    },
+    "xblog": {
+      "name": "X 原帖 · 作者标注",
+      "feed": "https://nader.substack.com/feed",
+      "latest": "2026-03-05"
+    },
+    "x": {
+      "name": "X 原帖 · 人工选录",
+      "latest": "2026-03-30"
+    }
+  },
+  "items": [
+    {
+      "source": "arxiv",
+      "title": "Can Video Generators Simulate Strategic Behavior?",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27842",
+      "topic": "视频生成",
+      "guide": "逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。"
+    },
+    {
+      "source": "arxiv",
+      "title": "PixelPrism: Efficient High-Res Pixel Diffusion with High-Fidelity Preview",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27478",
+      "topic": "扩散模型",
+      "guide": "对比采样步数、噪声设置与生成质量，看看改进依赖训练过程还是采样策略。"
+    },
+    {
+      "source": "arxiv",
+      "title": "CWAGraph: Retrieving What Was Never Explicitly Identified in Graph-Based RAG",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27273",
+      "topic": "检索增强生成",
+      "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Online Predictive Coding for Adaptive Shape Control of Soft Robots",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27250",
+      "topic": "具身智能与机器人",
+      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Model Compression and Inference Acceleration for Large Language Models: A Survey",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27335",
+      "topic": "高效推理与压缩",
+      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Adaptive Human Oversight for Targeting: A Dynamic State Variable Framework",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27429",
+      "topic": "AI 安全与对齐",
+      "guide": "在动态决策中，什么条件会触发人工监督？找找模型怎样刻画人介入的代价。"
+    },
+    {
+      "source": "arxiv",
+      "title": "X-MECH: Compact Multimodal Wearable Representations for Participant-Independent Activity Recognition and Explainability Assessment",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27497",
+      "topic": "多模态大模型",
+      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "From Assistants to Coworkers: AI Agents in the Enterprise",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27320",
+      "topic": "LLM 智能体",
+      "guide": "企业中的智能体怎样从响应请求转向参与协作？留意它能独立作出哪些决定。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Amortizing Both Levels of Hierarchical JEPA Planning with Learned Macro-Action Proposals and Action Decoders",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27272",
+      "topic": "推理与思维链",
+      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Beyond Motion Style Similarity: Camera Motion Plagiarism Detection and Localization in Generative Videos",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27918",
+      "topic": "视频生成",
+      "guide": "逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Score Accuracy and the Query Complexity of Diffusion Sampling",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27482",
+      "topic": "扩散模型",
+      "guide": "对比采样步数、噪声设置与生成质量，看看改进依赖训练过程还是采样策略。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Faithful or Silent? Evaluating Retrieval Design and Abstention Behavior in Medical Retrieval-Augmented Generation",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.28091",
+      "topic": "检索增强生成",
+      "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
+    },
+    {
+      "source": "arxiv",
+      "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27334",
+      "topic": "具身智能与机器人",
+      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Predictable Output Harmonics When Key Quantization Breaks RoPE Shift Invariance",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27635",
+      "topic": "高效推理与压缩",
+      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Demo: Blocking Silent Safety Regressions in Prompt Optimization for Health AI",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27693",
+      "topic": "AI 安全与对齐",
+      "guide": "先找风险出现的条件，再看防护措施覆盖哪些场景，误判会带来什么代价。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Beyond Object-Centric Explanations: A Mechanistic View of Spatial Reasoning in Vision-Language Models",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27517",
+      "topic": "多模态大模型",
+      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "SAEarth: Interpreting Earth Embeddings with Sparse Representations and LLM Agents",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27330",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "arxiv",
+      "title": "LeShell: Planning on the Gaussian Shell of LeWorldModel",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27309",
+      "topic": "推理与思维链",
+      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
+    },
+    {
+      "source": "arxiv",
+      "title": "GenLoop: Adaptive Looped Diffusion Transformer for Video Generation",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.28061",
+      "topic": "视频生成",
+      "guide": "逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Phase-MoE: A Co-Design to Bound the Expert Explosion in Block Diffusion Language Models",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27657",
+      "topic": "扩散模型",
+      "guide": "对比采样步数、噪声设置与生成质量，看看改进依赖训练过程还是采样策略。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.28115",
+      "topic": "检索增强生成",
+      "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
+    },
+    {
+      "source": "arxiv",
+      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27404",
+      "topic": "具身智能与机器人",
+      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27765",
+      "topic": "高效推理与压缩",
+      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
+    },
+    {
+      "source": "arxiv",
+      "title": "NebulaGuard: A Unified Content-Safety and Action-Risk Guardrail for Mobile GUI Agents",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27884",
+      "topic": "AI 安全与对齐",
+      "guide": "先找风险出现的条件，再看防护措施覆盖哪些场景，误判会带来什么代价。"
+    },
+    {
+      "source": "arxiv",
+      "title": "SkipBand: Training VLMs on Questions That Are Hard, but Not Too Hard",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27653",
+      "topic": "多模态大模型",
+      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27408",
+      "topic": "LLM 智能体",
+      "guide": "诊断智能体如何区分过往经验与临床证据？关注记忆写入和纠错机制。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Evaluating Foundation Models and Language Reasoning over Explicit and Implicit Command Understanding for Indoor Navigation",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27440",
+      "topic": "推理与思维链",
+      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
+    },
+    {
+      "source": "arxiv",
+      "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27260",
+      "topic": "其他研究",
+      "guide": "药物警戒报告可能重复。重点看二次判定怎样平衡漏查与误删。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Reliable Activation Steering under Sampling",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27282",
+      "topic": "训练与推理",
+      "guide": "对比不同采样条件，观察调节模型内部激活值后，输出能否稳定地朝预期方向变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27331",
+      "topic": "评测",
+      "guide": "看 Agent Arena 如何随机分组，又用什么结果衡量智能体的表现。"
+    },
+    {
+      "source": "arxiv",
+      "title": "The Cost of Freezing the Logging Policy in Finite-Alphabet Policy Evaluation",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27533",
+      "topic": "评测",
+      "guide": "当收集数据的策略固定不变时，论文如何衡量由此产生的评估代价？"
+    },
+    {
+      "source": "arxiv",
+      "title": "acumen: optimizing package-specific agentic skills",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27552",
+      "topic": "LLM 智能体",
+      "guide": "聚焦具体软件包的技能如何优化？检查作者用哪些任务验证改进。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27557",
+      "topic": "推理与思维链",
+      "guide": "多智能体路径规划算法迁移到新的智能体模型时，哪些约束需要重新表达？"
+    },
+    {
+      "source": "arxiv",
+      "title": "From Claims to Context: Holistic Information Verification Requires Contextual Signals",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27575",
+      "topic": "知识与记忆",
+      "guide": "核实一条说法时，补充上下文会改变哪些判断？留意论文怎样构造对照。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Uncovering the Agentic Cost of Low-Rank Compression",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27611",
+      "topic": "LLM 智能体",
+      "guide": "模型经过低秩压缩后，哪些智能体任务最受影响？对照压缩比例和任务表现。"
+    },
+    {
+      "source": "arxiv",
+      "title": "MDOBench: A Coding Benchmark for Multidisciplinary Design Optimization",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27619",
+      "topic": "评测",
+      "guide": "多学科设计优化涉及哪些编程任务？看 MDOBench 怎样验证代码和优化结果。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Governing an AI-Built Evaluation: A Controlled Study of the audit-xls Agent Skill",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27668",
+      "topic": "评测",
+      "guide": "当 AI 自己构建评测时，谁来检查评分标准？留意这项对照研究如何安排审核。"
+    },
+    {
+      "source": "arxiv",
+      "title": "PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27692",
+      "topic": "LLM 智能体",
+      "guide": "从任务特征到技能选择，PRISM-DS 如何让数据科学智能体利用先前经验？"
+    },
+    {
+      "source": "arxiv",
+      "title": "Inference Scaling",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27736",
+      "topic": "训练与推理",
+      "guide": "推理阶段多花的计算量用在哪里？对照任务难度、响应时间和性能变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27764",
+      "topic": "LLM 智能体",
+      "guide": "从可穿戴传感器异常到健康解释，留意作者如何区分相关性与因果证据。"
+    },
+    {
+      "source": "arxiv",
+      "title": "CircuPlan: Circulation-First Language-to-Building Generation for Multi-Storey Public Architecture",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27786",
+      "topic": "视觉与语音",
+      "guide": "从语言生成多层公共建筑方案时，如何把通行路线纳入空间布局约束？"
+    },
+    {
+      "source": "arxiv",
+      "title": "VERGE-Mem: Counterfactual Policy Learning for Action-Conditioned Memory Intervention",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27839",
+      "topic": "知识与记忆",
+      "guide": "读 VERGE-Mem 时关注反事实比较，换一个动作会怎样改变记忆干预的选择？"
+    },
+    {
+      "source": "github",
+      "title": "Open-source X Recommendation Algorithm",
+      "date": "2026-12-18",
+      "url": "https://github.com/xai-org/x-algorithm/commit/706805eb64838b32149655d53aad106794f71122",
+      "topic": "推荐系统",
+      "guide": "打开提交差异，查看推荐管线中哪些文件发生变化。相同标题仅保留最近一次提交。"
+    },
+    {
+      "source": "hf",
+      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "date": "2026-12-18",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "topic": "视觉与语音",
+      "guide": "阿拉伯语语音转写中，提示词用哪种语言？看看作者怎样控制音频和提示词以比较效果。"
+    },
+    {
+      "source": "hf",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "date": "2026-12-17",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "topic": "视觉与语音",
+      "guide": "看 Molmo 3 的分割和无文本指点功能如何接入 vLLM，留意输入和输出格式。"
+    },
+    {
+      "source": "hf",
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+      "date": "2026-12-17",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "topic": "工程实践",
+      "guide": "Granite Switch 如何与其他模型协作？重点看接口、运行环境和适用条件。"
+    },
+    {
+      "source": "hf",
+      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+      "date": "2026-12-17",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "topic": "评测",
+      "guide": "谁在做 AI 评测？从专业能力、访问权限与开放程度三方面读这张生态图。"
+    },
+    {
+      "source": "hf",
+      "title": "SmolSwarm: learning to collaborate through self-distillation",
+      "date": "2026-12-17",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "topic": "训练与推理",
+      "guide": "SmolSwarm 怎样用自蒸馏学习协作？比较训练成本和协作任务的表现。"
+    },
+    {
+      "source": "openai",
+      "title": "Global post-election report",
+      "date": "2026-12-17",
+      "url": "https://openai.com/index/global-post-election-report",
+      "topic": "AI 安全与对齐",
+      "guide": "看选举回顾如何统计使用情况、识别滥用，以及哪些问题仍缺少证据。"
+    },
+    {
+      "source": "openai",
+      "title": "PerfectTed is making AI everyone’s advantage",
+      "date": "2026-12-17",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "topic": "行业动态",
+      "guide": "阅读 PerfectTed 案例时，找出具体团队的用法和衡量收益的依据。"
+    },
+    {
+      "source": "hf",
+      "title": "Hugging Face Memo Series",
+      "date": "2026-12-16",
+      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "topic": "行业动态",
+      "guide": "先看这组备忘录面向谁，再根据目录挑选与你的工程实践相关的议题。"
+    },
+    {
+      "source": "openai",
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "date": "2026-12-16",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "topic": "行业动态",
+      "guide": "在德国电信的案例中，找出对话流程发生变化的环节和效果衡量方式。"
+    },
+    {
+      "source": "openai",
+      "title": "How Brex is testing Daybreak to speed up security reviews",
+      "date": "2026-12-16",
+      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+      "topic": "AI 安全与对齐",
+      "guide": "Brex 怎样测试 Daybreak 的安全审查能力？留意误报、漏报和人工复核环节。"
+    },
+    {
+      "source": "openai",
+      "title": "The judgement bubble",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "topic": "行业动态",
+      "guide": "作者如何定义判断力？区分文中的观察、推测和支持论点的实例。"
+    },
+    {
+      "source": "openai",
+      "title": "Dynamic Weird Machine Programming",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "topic": "AI 安全与对齐",
+      "guide": "阅读前先确认文中“怪机器”的定义，再看演示依赖哪些特定条件。"
+    },
+    {
+      "source": "x",
+      "title": "@dabit3 · 长时间运行的智能体",
+      "date": "2026-03-30",
+      "url": "https://x.com/dabit3/status/2038608435105726862",
+      "topic": "LLM 智能体",
+      "guide": "留意任务中断之后，智能体从哪里恢复进度，又在什么时候请求人工确认。"
+    },
+    {
+      "source": "x",
+      "title": "@karpathy · 自动化训练实验",
+      "date": "2026-03-07",
+      "url": "https://x.com/karpathy/status/2030371219518931079",
+      "topic": "训练与推理",
+      "guide": "每轮训练限时五分钟。对照实验记录，看哪些代码改动会被保留。"
+    },
+    {
+      "source": "xblog",
+      "title": "@dabit3 · Team Programming",
+      "date": "2026-03-05",
+      "url": "https://x.com/dabit3/status/2029595180882698740",
+      "article": "https://nader.substack.com/p/pair-programming-is-having-a-renaissance",
+      "topic": "工程实践",
+      "guide": "先读作者博客中的具体工程场景，再对照原帖，检查哪些条件可以迁移到自己的项目。"
+    },
+    {
+      "source": "xblog",
+      "title": "@dabit3 · How to Run a Fleet of Cloud Agents",
+      "date": "2026-03-03",
+      "url": "https://x.com/dabit3/status/2028905998560436502",
+      "article": "https://nader.substack.com/p/how-to-run-a-fleet-of-cloud-agents",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "xblog",
+      "title": "@dabit3 · How to Build a Custom Agent Framework with PI: The Agent Stack Powering OpenClaw",
+      "date": "2026-02-18",
+      "url": "https://x.com/dabit3/status/2023986942300627132",
+      "article": "https://nader.substack.com/p/how-to-build-a-custom-agent-framework",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "xblog",
+      "title": "@dabit3 · How Cognition Uses Devin to Build Devin",
+      "date": "2026-02-11",
+      "url": "https://x.com/dabit3/status/2021702398775812135",
+      "article": "https://nader.substack.com/p/how-cognition-uses-devin-to-build",
+      "topic": "工程实践",
+      "guide": "先读作者博客中的具体工程场景，再对照原帖，检查哪些条件可以迁移到自己的项目。"
+    },
+    {
+      "source": "xblog",
+      "title": "@dabit3 · You Could've Invented OpenClaw",
+      "date": "2026-02-11",
+      "url": "https://x.com/dabit3/status/2021387483364151451",
+      "article": "https://nader.substack.com/p/you-couldve-invented-openclaw",
+      "topic": "工程实践",
+      "guide": "先读作者博客中的具体工程场景，再对照原帖，检查哪些条件可以迁移到自己的项目。"
+    },
+    {
+      "source": "x",
+      "title": "@XEng · X 推荐算法开源公告",
+      "date": "2026-01-20",
+      "url": "https://x.com/XEng/status/2013471689087086804",
+      "topic": "推荐系统",
+      "guide": "对照公告日期和仓库提交记录，区分首发时的算法与后续实现。"
+    },
+    {
+      "source": "xblog",
+      "title": "@dabit3 · You Could've Invented Claude Code",
+      "date": "2026-01-09",
+      "url": "https://x.com/dabit3/status/2009668398691582315",
+      "article": "https://nader.substack.com/p/you-couldve-invented-claude-code",
+      "topic": "工程实践",
+      "guide": "先读作者博客中的具体工程场景，再对照原帖，检查哪些条件可以迁移到自己的项目。"
+    },
+    {
+      "source": "xblog",
+      "title": "@dabit3 · The Complete Guide to Building Agents with the Claude Agent SDK",
+      "date": "2026-01-08",
+      "url": "https://x.com/dabit3/status/2009131298250428923",
+      "article": "https://nader.substack.com/p/the-complete-guide-to-building-agents",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    }
+  ]
+};

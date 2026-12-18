@@ -6,7 +6,20 @@
 
 [浏览全部交互解读](https://noblegasesgoo.github.io/report-review/) · [论文](https://noblegasesgoo.github.io/report-review/?type=papers) · [技术报告](https://noblegasesgoo.github.io/report-review/?type=reports) · [X 技术拆解](https://noblegasesgoo.github.io/report-review/?type=x) · [行业前沿](https://noblegasesgoo.github.io/report-review/?type=news)
 
-下载仓库后可直接用浏览器打开根目录的 `index.html`。支持按研究方向、标题和 arXiv 编号搜索。收藏记录保存在当前浏览器中。
+| 功能 | 使用方式 |
+|---|---|
+| [每日前沿雷达](https://noblegasesgoo.github.io/report-review/radar/) | 按来源、方向、日期或关键词筛选外部动态，查看导读和原始链接。 |
+| [知识图谱](https://noblegasesgoo.github.io/report-review/graph/) | 选中文章节点，查看同题研究和跨主题对读建议。连线表示编辑整理的主题关系。 |
+| [学习路线](https://noblegasesgoo.github.io/report-review/paths/) | 按智能体工程、检索与证据、推理策略、模型与加速、评测与可信度五条路线学习，逐步勾选练习。 |
+| [1 分钟速读](https://noblegasesgoo.github.io/report-review/papers/rltr/?brief=1) | 在目录卡片或文章导航里查看要点，也可以读完整解读，或通过「深入研究」直达方法和实验章节。 |
+| [交互实验室](https://noblegasesgoo.github.io/report-review/lab/) | 调整实验参数、查看结果并重置，对照论文实测和教学模拟，按主题跳到原文演示。 |
+| [论文对比](https://noblegasesgoo.github.io/report-review/compare/) | 任选两篇论文，对比问题、方法、证据和适用边界。复制当前地址即可分享组合。 |
+| [我的书架](https://noblegasesgoo.github.io/report-review/shelf/) | 继续上次的阅读，筛选收藏和已读内容，检索、编辑与导出笔记。 |
+| [RSS 订阅](https://noblegasesgoo.github.io/report-review/feed.xml) | 订阅已发布的中文解读和周报。雷达自动采集的候选条目单独展示。 |
+
+可直接打开根目录的 `index.html`。正文和原文演示可独立阅读，速读、导航和书架需要保留 `assets/`。收藏、笔记、阅读和练习进度只保存在当前浏览器。部分浏览器会隔离本地文件的存储，建议用线上站点或在仓库根目录运行 `python3 -m http.server 3000 --bind 127.0.0.1`，访问 [本地站点](http://127.0.0.1:3000/)。
+
+## 收录一览
 
 | 分类 | 内容 | 链接 |
 |---|---|---|
@@ -45,7 +58,15 @@
 
 ```
 ├── index.html                   # 交互解读目录，可直接用浏览器打开
-├── scripts/sync-index.mjs       # 从本页同步目录
+├── assets/                      # 公共导航、阅读工具和生成的 catalog.js
+├── radar/                       # 每日候选快照和检索页面
+├── graph/                       # 知识图谱、主题和对读关系
+├── paths/                       # 学习路线
+├── lab/                         # 交互实验室
+├── compare/                     # 论文对比与实验锚点
+├── shelf/                       # 本地阅读记录与笔记
+├── feed.xml                     # 正式解读 RSS
+├── scripts/                     # 目录、速读、雷达、RSS 和测试
 ├── reports/                     # 厂商技术报告解读
 │   └── kimi-k3/
 │       └── index.html           # Kimi K3 技术报告交互解读（单文件，零依赖）
@@ -106,9 +127,25 @@
 
 ## 更新目录
 
-1. 添加单文件 HTML，在导航中链接 `../../index.html`。按现有格式将链接追加到「在线访问」表格末尾，首页按追加顺序倒排。
+1. 添加单文件 HTML，在导航中链接 `../../index.html`。按现有格式将链接追加到「收录一览」表格末尾，首页按追加顺序倒排。
 2. 更新目录结构及下方收录说明。论文写出《原文标题》和 arXiv 编号。X 拆解链接原帖与可核对的作者文章或代码，区分示例和实测。周报按公开日期倒排，注明发布方、开放范围和一手来源。
-3. 运行 `node scripts/sync-index.mjs` 更新首页，再用 `node scripts/sync-index.mjs --check` 检查是否漏收、重复或未同步。新条目默认使用表格标题和所属方向的插图，可在脚本的 `covers` 中单独设置首页文案和插图。
+3. 在 `scripts/briefs.json` 添加收录日期、三段速读文案、深入研究的章节 ID 和标题。在 `graph/topics.js` 里把文章放到合适的学习步骤。论文还需在 `compare/notes.js` 添加对比卡片和章节锚点。
+4. 使用 Node.js 24.2 或更高版本执行下列命令。同步脚本会检查文章、更新首页和公共目录数据，给每篇文章接入阅读工具。首页短标题和插图可以在脚本的 `covers` 中调整。
+
+```sh
+node scripts/sync-index.mjs
+node scripts/feed.mjs
+node scripts/sync-index.mjs --check
+node scripts/feed.mjs --check
+node scripts/radar.mjs --check
+node --test scripts/*.test.mjs
+```
+
+## 每日更新
+
+[Daily AI radar](https://github.com/Noblegasesgoo/report-review/actions/workflows/radar.yml) 计划每天北京时间 15:27 运行，也支持手动触发。任务读取 arXiv 的 cs.AI、cs.CL、cs.CV、cs.RO、cs.LG，按九个研究方向挑选候选，同时收集 OpenAI、Hugging Face 与 X 推荐算法开源项目的更新。X 技术文章来自人工选录，以及 Nader Dabit 在本人公开博客中明确标注的 X 首发链接。自动收集范围不包含完整 X 时间线。
+
+本地执行 `node scripts/radar.mjs` 可联网刷新快照。采集器只接受指定来源，去掉重复链接，每个来源最多保留 120 条。单个来源失败时保留历史并提示，全部失败时中止更新。导读中的自动分类和阅读提示基于标题关键词。工作流只会提交 `radar/data.js` 和 `feed.xml`，并对照线上文件检查 Pages 是否完成更新。
 
 ## 当前收录
 

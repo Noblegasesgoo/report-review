@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>报告解读 · 中文交互解读</title>
+    <link>https://noblegasesgoo.github.io/report-review/</link>
+    <atom:link href="https://noblegasesgoo.github.io/report-review/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>订阅本站收录的 AI 论文、技术报告、X 技术拆解和行业周报。</description>
+    <language>zh-CN</language>
+    <item>
+      <title>AI 行业周报 · 第 01 期</title>
+      <link>https://noblegasesgoo.github.io/report-review/news/2026-12-18/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/news/2026-12-18/index.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>行业动态</category>
+      <description>从可打断的语音助手到智能体搭建仿真场景，读懂四家团队的六条新进展。</description>
+    </item>
+    <item>
+      <title>Karpathy 的 autoresearch</title>
+      <link>https://noblegasesgoo.github.io/report-review/x/autoresearch/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/x/autoresearch/index.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>LLM 智能体</category>
+      <description>让智能体在一张 GPU 上跑一夜，哪些改动值得保留？亲手给四轮实验打分。</description>
+    </item>
+    <item>
+      <title>RLTR 视觉 token 剪枝</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/rltr/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/rltr/index.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>多模态大模型</category>
+      <description>看车身颜色，还是读站牌？换个问题，看看模型会保留图中的哪些区域。</description>
+    </item>
+    <item>
+      <title>谁来叫醒智能体？</title>
+      <link>https://noblegasesgoo.github.io/report-review/x/always-on-agents/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/x/always-on-agents/index.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>LLM 智能体</category>
+      <description>一次测试失败后，怎样判断要不要自动启动修复，又该由谁验收？</description>
+    </item>
+    <item>
+      <title>X 推荐算法</title>
+      <link>https://noblegasesgoo.github.io/report-review/x/x-algorithm/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/x/x-algorithm/index.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>推荐系统</category>
+      <description>一条熟人的更新和一条陌生人的笔记，改变回复概率，谁的排名会更高？</description>
+    </item>
+    <item>
+      <title>按需推理 RoD</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/reasoning-on-demand/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/reasoning-on-demand/index.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>LLM 智能体</category>
+      <description>用一笔广告预算试做调度员，判断什么时候该停下来检查智能体的计划。</description>
+    </item>
+    <item>
+      <title>dLLM 的「先答后想」</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/answer-first-dllm/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/answer-first-dllm/index.html</guid>
+      <pubDate>Sat, 08 Aug 2026 16:00:00 GMT</pubDate>
+      <category>推理与思维链</category>
+      <description>如果答案比推理过程更早确定，扩散大模型还能把数学题算对吗？</description>
+    </item>
+    <item>
+      <title>Beyond Top-K</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/beyond-topk/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/beyond-topk/index.html</guid>
+      <pubDate>Sat, 08 Aug 2026 16:00:00 GMT</pubDate>
+      <category>检索增强生成</category>
+      <description>读一份 780 页的财报，为什么直接翻到原文，比先切块再检索更有效？</description>
+    </item>
+    <item>
+      <title>Sample More, Reflect Less</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/sample-more-reflect-less/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/sample-more-reflect-less/index.html</guid>
+      <pubDate>Sun, 02 Aug 2026 16:00:00 GMT</pubDate>
+      <category>推理与思维链</category>
+      <description>同样的 token 预算，花在反思和改写上，还是多试几次再投票？</description>
+    </item>
+    <item>
+      <title>Zero-Mem</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/zero-mem/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/zero-mem/index.html</guid>
+      <pubDate>Sun, 02 Aug 2026 16:00:00 GMT</pubDate>
+      <category>LLM 智能体</category>
+      <description>不让模型生成额外的 token，怎样给智能体留一份能追溯来处的长期记忆？</description>
+    </item>
+    <item>
+      <title>思维链可信吗？</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/cot-unfaithfulness/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/cot-unfaithfulness/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>AI 安全与对齐</category>
+      <description>模型给出错误答案时，为什么更难从它写下的推理过程里看出破绽？</description>
+    </item>
+    <item>
+      <title>τ 机器人的指尖触觉</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/touch-vla/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/touch-vla/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>具身智能与机器人</category>
+      <description>让机械手一边看一边摸，体验触觉如何帮助它完成精细操作。</description>
+    </item>
+    <item>
+      <title>DeCoRAG</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/decorag-documents/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/decorag-documents/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>检索增强生成</category>
+      <description>面对图文混排的文档，先描述整页再局部放大，能帮模型找准证据吗？</description>
+    </item>
+    <item>
+      <title>视觉文档的证据归因</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/evidence-attribution/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/evidence-attribution/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>多模态大模型</category>
+      <description>模型明明读对了文字，却框错了出处。让它复述原文再定位会怎样？</description>
+    </item>
+    <item>
+      <title>MXAttention</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/mxattention-mxfp4/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/mxattention-mxfp4/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>高效推理与压缩</category>
+      <description>拖动量化标尺，看看缩放系数如何影响 4 位注意力计算的精度。</description>
+    </item>
+    <item>
+      <title>Sol-Attn</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/sol-attn-video/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/sol-attn-video/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>视频生成</category>
+      <description>生成视频时，怎样省下一部分注意力计算，又尽量保留画面细节？</description>
+    </item>
+    <item>
+      <title>CFG 扩散蒸馏</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/cfg-diffusion-distillation/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/cfg-diffusion-distillation/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>扩散模型</category>
+      <description>两条分支的误差刚好抵消时，怎样看出模型到底有没有学会？</description>
+    </item>
+    <item>
+      <title>LaRec</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/larec-latent-reasoning/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/larec-latent-reasoning/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>推理与思维链</category>
+      <description>推荐模型能不能把推理留在内部，省去逐字写出思考过程的时间？</description>
+    </item>
+    <item>
+      <title>SpecBox</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/specbox-agent-serving/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/specbox-agent-serving/index.html</guid>
+      <pubDate>Tue, 28 Jul 2026 16:00:00 GMT</pubDate>
+      <category>LLM 智能体</category>
+      <description>智能体还在生成指令时就准备好沙箱，一次工具调用能省多久？</description>
+    </item>
+    <item>
+      <title>CALM</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/inference-time-controllers/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/inference-time-controllers/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>推理与思维链</category>
+      <description>训练时轮流换推理策略，模型面对新的解题规则时还能配合吗？</description>
+    </item>
+    <item>
+      <title>不可见推理</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/invisible-reasoning/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/invisible-reasoning/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>AI 安全与对齐</category>
+      <description>看起来毫无意义的一串 token，为什么也能帮模型解题？</description>
+    </item>
+    <item>
+      <title>MemChain</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/memchain-agent-memory/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/memchain-agent-memory/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>LLM 智能体</category>
+      <description>检索出一大段记忆后，智能体如何提取能支撑答案的关键证据？</description>
+    </item>
+    <item>
+      <title>CADER</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/cader-long-video/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/cader-long-video/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>多模态大模型</category>
+      <description>看长视频回答问题，模型该在什么时候回看录像、补充证据？</description>
+    </item>
+    <item>
+      <title>PIVOT</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/pivot-sparse-attention/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/pivot-sparse-attention/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>高效推理与压缩</category>
+      <description>一组相邻的查询能共享多少工作？看看稀疏注意力如何减少重复检索。</description>
+    </item>
+    <item>
+      <title>奖励模型记住了什么？</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/reward-model-memory/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/reward-model-memory/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>AI 安全与对齐</category>
+      <description>把训练样本换个说法，看看负责打分的模型会怎样改变判断。</description>
+    </item>
+    <item>
+      <title>智能体的长程规划</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/agentic-distillation/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/agentic-distillation/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>LLM 智能体</category>
+      <description>需要连续做很多步决策的任务，如何让智能体从多位老师那里学会规划？</description>
+    </item>
+    <item>
+      <title>D-Score</title>
+      <link>https://noblegasesgoo.github.io/report-review/papers/d-score/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/papers/d-score/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>AI 安全与对齐</category>
+      <description>从模型内部的隐藏状态中，能找到回答出现幻觉的信号吗？</description>
+    </item>
+    <item>
+      <title>Kimi K3 技术报告</title>
+      <link>https://noblegasesgoo.github.io/report-review/reports/kimi-k3/index.html</link>
+      <guid isPermaLink="true">https://noblegasesgoo.github.io/report-review/reports/kimi-k3/index.html</guid>
+      <pubDate>Mon, 27 Jul 2026 16:00:00 GMT</pubDate>
+      <category>技术报告</category>
+      <description>从注意力到专家分工，拆解一个拥有 2.8 万亿参数的开源模型。</description>
+    </item>
+  </channel>
+</rss>

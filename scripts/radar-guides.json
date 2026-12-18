@@ -1,0 +1,122 @@
+{
+  "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts": [
+    "视觉与语音",
+    "阿拉伯语语音转写中，提示词用哪种语言？看看作者怎样控制音频和提示词以比较效果。"
+  ],
+  "https://arxiv.org/abs/2612.27260": [
+    "其他研究",
+    "药物警戒报告可能重复。重点看二次判定怎样平衡漏查与误删。"
+  ],
+  "https://arxiv.org/abs/2612.27282": [
+    "训练与推理",
+    "对比不同采样条件，观察调节模型内部激活值后，输出能否稳定地朝预期方向变化。"
+  ],
+  "https://arxiv.org/abs/2612.27320": [
+    "LLM 智能体",
+    "企业中的智能体怎样从响应请求转向参与协作？留意它能独立作出哪些决定。"
+  ],
+  "https://arxiv.org/abs/2612.27331": [
+    "评测",
+    "看 Agent Arena 如何随机分组，又用什么结果衡量智能体的表现。"
+  ],
+  "https://arxiv.org/abs/2612.27408": [
+    "LLM 智能体",
+    "诊断智能体如何区分过往经验与临床证据？关注记忆写入和纠错机制。"
+  ],
+  "https://arxiv.org/abs/2612.27429": [
+    "AI 安全与对齐",
+    "在动态决策中，什么条件会触发人工监督？找找模型怎样刻画人介入的代价。"
+  ],
+  "https://arxiv.org/abs/2612.27533": [
+    "评测",
+    "当收集数据的策略固定不变时，论文如何衡量由此产生的评估代价？"
+  ],
+  "https://arxiv.org/abs/2612.27552": [
+    "LLM 智能体",
+    "聚焦具体软件包的技能如何优化？检查作者用哪些任务验证改进。"
+  ],
+  "https://arxiv.org/abs/2612.27557": [
+    "推理与思维链",
+    "多智能体路径规划算法迁移到新的智能体模型时，哪些约束需要重新表达？"
+  ],
+  "https://arxiv.org/abs/2612.27575": [
+    "知识与记忆",
+    "核实一条说法时，补充上下文会改变哪些判断？留意论文怎样构造对照。"
+  ],
+  "https://arxiv.org/abs/2612.27611": [
+    "LLM 智能体",
+    "模型经过低秩压缩后，哪些智能体任务最受影响？对照压缩比例和任务表现。"
+  ],
+  "https://arxiv.org/abs/2612.27619": [
+    "评测",
+    "多学科设计优化涉及哪些编程任务？看 MDOBench 怎样验证代码和优化结果。"
+  ],
+  "https://arxiv.org/abs/2612.27668": [
+    "评测",
+    "当 AI 自己构建评测时，谁来检查评分标准？留意这项对照研究如何安排审核。"
+  ],
+  "https://arxiv.org/abs/2612.27692": [
+    "LLM 智能体",
+    "从任务特征到技能选择，PRISM-DS 如何让数据科学智能体利用先前经验？"
+  ],
+  "https://arxiv.org/abs/2612.27736": [
+    "训练与推理",
+    "推理阶段多花的计算量用在哪里？对照任务难度、响应时间和性能变化。"
+  ],
+  "https://arxiv.org/abs/2612.27764": [
+    "LLM 智能体",
+    "从可穿戴传感器异常到健康解释，留意作者如何区分相关性与因果证据。"
+  ],
+  "https://arxiv.org/abs/2612.27786": [
+    "视觉与语音",
+    "从语言生成多层公共建筑方案时，如何把通行路线纳入空间布局约束？"
+  ],
+  "https://arxiv.org/abs/2612.27839": [
+    "知识与记忆",
+    "读 VERGE-Mem 时关注反事实比较，换一个动作会怎样改变记忆干预的选择？"
+  ],
+  "https://openai.com/index/global-post-election-report": [
+    "AI 安全与对齐",
+    "看选举回顾如何统计使用情况、识别滥用，以及哪些问题仍缺少证据。"
+  ],
+  "https://openai.com/business/customer-stories/perfectted": [
+    "行业动态",
+    "阅读 PerfectTed 案例时，找出具体团队的用法和衡量收益的依据。"
+  ],
+  "https://huggingface.co/blog/allenai/molmo3-vllm": [
+    "视觉与语音",
+    "看 Molmo 3 的分割和无文本指点功能如何接入 vLLM，留意输入和输出格式。"
+  ],
+  "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2": [
+    "工程实践",
+    "Granite Switch 如何与其他模型协作？重点看接口、运行环境和适用条件。"
+  ],
+  "https://huggingface.co/blog/mapping-evaluation-ecosystem": [
+    "评测",
+    "谁在做 AI 评测？从专业能力、访问权限与开放程度三方面读这张生态图。"
+  ],
+  "https://huggingface.co/blog/smolswarm": [
+    "训练与推理",
+    "SmolSwarm 怎样用自蒸馏学习协作？比较训练成本和协作任务的表现。"
+  ],
+  "https://openai.com/business/customer-stories/deutsche-telekom-iaw": [
+    "行业动态",
+    "在德国电信的案例中，找出对话流程发生变化的环节和效果衡量方式。"
+  ],
+  "https://openai.com/business/customer-stories/brex-daybreak-security-reviews": [
+    "AI 安全与对齐",
+    "Brex 怎样测试 Daybreak 的安全审查能力？留意误报、漏报和人工复核环节。"
+  ],
+  "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security": [
+    "行业动态",
+    "先看这组备忘录面向谁，再根据目录挑选与你的工程实践相关的议题。"
+  ],
+  "https://openai.com/index/the-judgement-bubble": [
+    "行业动态",
+    "作者如何定义判断力？区分文中的观察、推测和支持论点的实例。"
+  ],
+  "https://openai.com/index/dynamic-weird-machine-programming": [
+    "AI 安全与对齐",
+    "阅读前先确认文中“怪机器”的定义，再看演示依赖哪些特定条件。"
+  ]
+}

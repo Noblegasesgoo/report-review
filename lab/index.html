@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交互实验室 · 报告解读</title>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script><script src="../assets/catalog.js"></script>
+<link rel="stylesheet" href="../compare/tools.css"><script src="../compare/notes.js"></script>
+<style>
+#desk{display:grid;grid-template-columns:38% 1fr}
+#desk>div{padding:clamp(20px,3vw,34px)}
+#desk h2{margin:10px 0 18px}
+#desk label{display:block;font-size:15px;font-weight:600;margin:16px 0}
+#desk :is(input,select){display:block;width:100%;margin:9px 0}
+#desk label span{float:right;color:#245bef}
+#desk small{display:block;margin-top:16px}
+#desk button{padding:6px 13px;margin-right:16px}
+#results{background:linear-gradient(135deg,#eff4ff,#f4f9ff);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;justify-content:center;gap:15px}
+#results strong{display:block;font-size:30px;color:#174ccc}
+.track{background:#dbe5f6;border-radius:6px;height:14px;margin-top:5px}
+.track i{display:block;border-radius:inherit;height:100%;background:#245bef}
+#results b{float:right}
+#results p{border-top:1px solid #d5e1f5;padding-top:12px;font-size:15px}
+.experts{display:grid;grid-template-columns:repeat(32,1fr);gap:2px}
+.experts i{height:6px;background:#cbd9ef;border-radius:1px}
+.experts .on{background:#245bef}
+#library{margin-top:38px}
+#library input{margin-left:auto;width:260px}
+#list{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#list a{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:18px;color:inherit}
+#list a:hover{text-decoration:none;border-color:#709aff}
+#list p{font-size:14px;color:#52617a}
+#list small{margin-top:auto;color:#245bef}
+@media(max-width:890px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){#results strong{font-size:clamp(21px,6.4vw,26px);line-height:1.35}#list,#desk{grid-template-columns:1fr}#library input{width:100%}#desk>div{padding:18px}#desk h2{margin-bottom:10px}}
+</style></head><body>
+<header id="site-header"></header>
+<main>
+<h1>交互实验室</h1><p>调整参数，观察计算开销、决策和误差的变化。</p>
+<div class="tools" id="tabs"></div>
+<section id="desk" class="card">
+<div><span class="tag" id="kind"></span><h2 id="title"></h2><div id="params"></div><button id="reset">↺ 重置</button><a id="source">查看来源 →</a><small id="desc"></small></div>
+<div id="results" aria-live="polite"></div>
+</section>
+<section id="library">
+<h2>解读中的实验</h2>
+<div class="tools"><select id="type" aria-label="筛选来源"><option value="">全部来源</option><option value="papers">论文</option><option value="reports">技术报告</option><option value="x">X</option></select><select aria-label="筛选方向"  id="filter"><option value="">全部方向</option></select><small id="count"></small><input id="search" type="search" placeholder="搜索解读或问题" aria-label="搜索实验"></div>
+<div id="list"></div>
+</section>
+</main>
+<script src="lab.js"></script>
+</body></html>

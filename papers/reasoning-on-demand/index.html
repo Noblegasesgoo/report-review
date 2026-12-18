@@ -1,10 +1,18 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>多智能体助手，什么时候需要再想一步？｜RoD 论文解读</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#172d4c;font:16px/1.8 system-ui,sans-serif}header{background:linear-gradient(120deg,#123375,#1858bd 67%,#147fc1);color:white;padding:52px 0 38px}main,header>div,nav>div{width:min(1020px,92%);margin:auto}h1,h2,h3{line-height:1.4;margin:0 0 14px}h1{font-size:clamp(29px,4.7vw,47px);margin:12px 0}h2{font-size:clamp(22px,3vw,28px)}header p{max-width:800px;color:#e2edff;margin:8px 0}a{color:#135bb9;text-underline-offset:4px}header a{color:white}nav{position:sticky;top:0;background:#fffffff7;border-bottom:1px solid #dce4f1;z-index:2}nav>div,.controls{display:flex;gap:10px;align-items:center}nav>div{overflow:auto;gap:24px;white-space:nowrap;padding:13px 0}nav a{text-decoration:none;font-size:14px;font-weight:650}section{scroll-margin-top:76px;margin:26px 0;background:white;border-radius:20px;padding:clamp(18px,4vw,38px);border:1px solid #dee6f4;box-shadow:0 5px 18px #1b468305}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.grid>div,.panel{background:#f1f6ff;border-radius:13px;padding:18px}header .grid>div{background:#ffffff17;border:1px solid #ffffff38}header .grid{margin-bottom:0}.grid strong{display:block;font-size:clamp(23px,3vw,33px);line-height:1.35}.tag,small{font-size:14px}.tag{font-weight:750;color:#1859bb;letter-spacing:.08em;display:block;margin-bottom:9px}small{display:block;color:#516681;margin-top:13px}button,select{font:inherit;font-size:15px;color:#174987;background:white;border:1px solid #bcd0ed;border-radius:9px;padding:8px 14px;cursor:pointer;max-width:100%}button:hover{border-color:#1466cc}button[aria-pressed=true]{color:white;background:#185bc2;border-color:#185bc2}.controls{flex-wrap:wrap;margin:14px 0}.panel{margin:18px 0}.panel p{margin:9px 0}.track{height:10px;background:#dae5f6;overflow:hidden;border-radius:7px;margin:7px 0 12px}.track i{display:block;height:100%;background:#2875d7;border-radius:7px}.scroll{overflow:auto}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e0e8f5;padding:10px}td:first-child,th:first-child{text-align:left}th,td:last-child{background:#f0f6ff;color:#154f9e}p{margin:12px 0}b{color:#164b9d}.note{border-left:4px solid #38a1aa;background:#effafa;padding:13px 17px;margin-top:16px}footer{padding:10px 0 50px;color:#435d80;font-size:14px}svg{width:100%;display:block;border-radius:12px} @media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:32px 0 20px}header .grid{grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px}header .grid>div{padding:10px 6px}header .grid strong{font-size:19px}section{margin:16px 0}button{padding:7px 10px}td,th{padding:7px;font-size:13px}}
 </style>
+<!-- reading:start -->
+<link rel="stylesheet" href="../../assets/reading.css">
+<script defer src="../../assets/catalog.js"></script>
+<script defer src="../../assets/reading.js" data-article="papers/reasoning-on-demand"></script>
+<!-- reading:end -->
+</head>
+<body>
 <header><div>
 <div>AI 论文解读　 /　多智能体系统　 ·　2026-12-04</div>
 <h1>多智能体助手，什么时候需要再想一步？</h1>
@@ -74,4 +82,5 @@ function chart(){
  byId('plot').innerHTML='<p>端到端均分</p>'+['ReAct','Upfront','RoD'].map((n,j)=>n+'　<b>'+r[j+2].toFixed(2)+'</b><div class="track"><i style="width:'+r[j+2]*100+'%;background:'+['#8197b5','#4883cc','#008880'][j]+'"></i></div>').join('')+'RoD 比 Upfront 高 <b>'+r[5].toFixed(2)+'</b> 分。RoD 触发救援 '+r[6]+'%，仅交接检查 '+r[7]+'%。';
 }
 work.onchange=chart;chart();
-</script></html>
+</script>
+</body></html>

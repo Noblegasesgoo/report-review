@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日 AI 前沿雷达 · 报告解读</title>
+<meta name="description" content="按来源、研究方向和日期浏览 AI 论文、行业动态、工程博客与 X 技术原帖。">
+<link rel="alternate" type="application/rss+xml" title="订阅本站解读" href="../feed.xml">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script>
+<link rel="stylesheet" href="radar.css">
+<script defer src="data.js"></script>
+<script defer src="radar.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="radar">
+  <section class="intro">
+    <div><strong id="latest">每日追踪</strong>
+      <h1>每日 AI 前沿雷达</h1>
+      <p>按方向追踪新论文与工程动态，带着一个问题读原文。</p>
+    </div>
+    <svg viewBox="0 0 200 150" width="200" aria-hidden="true">
+      <defs><linearGradient id="sweep"><stop stop-color="#245bef" stop-opacity="0"/><stop offset="1" stop-color="#245bef" stop-opacity=".26"/></linearGradient></defs>
+      <g fill="none" stroke="#c1d5ff"><circle cx="100" cy="75" r="65"/><circle cx="100" cy="75" r="45"/><circle cx="100" cy="75" r="23"/><path d="M20 75H180M100 0V150"/></g>
+      <path fill="url(#sweep)" d="M100 75V10A65 65 0 0 1 157 44Z"/>
+      <path stroke="#245bef" stroke-width="2" d="M100 75L157 44"/>
+      <g fill="#245bef"><circle cx="100" cy="75" r="3"/><circle cx="66" cy="48" r="4"/><circle cx="125" cy="107" r="4"/><circle cx="135" cy="56" r="5"/><circle cx="135" cy="56" r="11" opacity=".15"/></g>
+    </svg>
+  </section>
+  <details><summary>数据来源与收录方式</summary>
+    <p>计划每日北京时间 15:27 抓取。日期按 UTC 计算，arXiv 使用公告日，项目更新使用提交时间。每次从 cs.AI、cs.CL、cs.CV、cs.RO、cs.LG 中按九个方向轮流选取至多 27 篇新论文，另取 OpenAI 与 Hugging Face 各 6 条、X 推荐算法仓库 3 条。按链接或同源同名去重，每个来源最多保留 120 条。</p>
+    <p>除人工选录外，雷达也会从 Nader Dabit 的公开博客中找出作者明确标注首发于本人 X 账号的技术文章，每次至多 12 条。标题沿用博客原题，日期由原帖编号推算。可通过“作者博客”核对出处。雷达不会直接读取 X 时间线。</p>
+    <p>中文导读提供阅读问题，后续自动新增条目按标题关键词匹配方向与通用阅读提示。外部条目未经逐篇审核，本站 RSS 只收录已发布的中文解读。</p>
+    <ul id="feeds"></ul>
+    <a href="../feed.xml">订阅本站解读 RSS ↗</a>
+  </details>
+  <p role="status" id="warning" hidden></p>
+  <form id="filters" role="search">
+    <div id="channels" aria-label="选择来源" role="group"></div>
+    <div class="tools">
+      <input type="search" id="query" placeholder="搜索标题、导读或论文编号" aria-label="搜索标题、导读或论文编号">
+      <select id="topic" aria-label="研究方向"><option value="">全部方向</option></select>
+      <select id="period" aria-label="时间范围"><option value="">全部时间</option><option value="1">最新一天</option><option value="7">近 7 天</option><option value="30">近 30 天</option></select>
+      <button type="reset">重置</button>
+    </div>
+  </form>
+  <div class="line"><strong role="status" id="total"></strong><span>按日期从新到旧 · UTC</span></div>
+  <section id="entries" aria-label="外部动态"></section>
+  <button id="more" hidden>显示更多</button>
+  <noscript>请启用 JavaScript 浏览离线快照。</noscript>
+</main>
+</body></html>

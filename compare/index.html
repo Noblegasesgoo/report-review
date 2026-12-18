@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文对比 · 报告解读</title>
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/site.js"></script><script src="../assets/catalog.js"></script>
+<link rel="stylesheet" href="tools.css"><script src="notes.js"></script>
+<style>
+.row{display:grid;grid-template-columns:110px repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.row:last-child{border:none}
+.row>*{padding:18px 22px;overflow-wrap:anywhere}
+.row>*+*{border-left:1px solid var(--line)}
+.row>b{font-size:14px;color:#52617a;background:#f9fbff}
+.head{background:linear-gradient(110deg,#eff4ff,#f2fcfa)}
+.head>div{display:flex;flex-direction:column}.head>div>div{margin-top:auto}.head>b{display:flex;align-items:center;justify-content:center;background:transparent}
+main select{width:100%;margin:12px 0;font-weight:650}
+.row a{font-size:14px;display:inline-block;margin-right:14px}
+.row small{display:block;margin-bottom:8px}
+#hint{font-size:14px;padding:14px 0}
+@media(max-width:720px){
+.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row>b{grid-column:1/-1;padding:5px 12px}
+.row>*{padding:12px;font-size:14px}
+.row>*:nth-child(2){border-left:none}
+.head>b{order:3;padding-bottom:12px}
+.row a{margin:2px 7px 2px 0}
+}
+</style></head><body>
+<header id="site-header"></header>
+<main>
+<h1>论文对比</h1><p>任选两篇解读，逐项看它们解决的问题、用到的方法和证据。</p>
+<div class="tools" id="pairs"><strong>推荐组合</strong></div>
+<div class="card">
+<div class="row head">
+<b><button id="swap">⇄ 互换</button></b>
+<div><label><span class="tag">论文 A</span><select id="a"></select></label><h2></h2><small></small><div></div></div>
+<div><label><span class="tag teal">论文 B</span><select id="b"></select></label><h2></h2><small></small><div></div></div>
+</div>
+<div id="diff" aria-live="polite"></div>
+</div>
+<p id="hint" class="dim">根据站内解读整理。模型、任务、基线和计算预算可能不同，请勿跨口径排名。</p>
+</main>
+<script>
+(()=>{
+ const papers=window.REVIEWS.filter(p=>paperNotes[p.id]).map(p=>({...p,...paperNotes[p.id]}))
+ const byId=new Map(papers.map(p=>[p.id,p]))
+ const selects=[...document.querySelectorAll('main select')]
+ const pairs=[
+ ['智能体记忆','zero-mem','memchain-agent-memory'],['视频加速','mxattention-mxfp4','sol-attn-video'],
+ ['文档检索','beyond-topk','decorag-documents'],['推理监控','cot-unfaithfulness','invisible-reasoning'],
+ ['视觉预算','rltr','cader-long-video'],['推理策略','inference-time-controllers','sample-more-reflect-less']
+ ]
+ function choose(x,y){selects[0].value='papers/'+x;selects[1].value='papers/'+y;render()}
+ for(const [name,x,y] of pairs){
+  const btn=document.createElement('button')
+  btn.textContent=name;btn.onclick=()=>choose(x,y)
+  document.querySelector('#pairs').append(btn)
+ }
+ for(const s of selects){
+  for(const group of new Set(papers.map(p=>p.group))){
+   const opt=document.createElement('optgroup');opt.label=group
+   papers.filter(p=>p.group===group).forEach(p=>opt.append(new Option(p.title,p.id)))
+   s.append(opt)
+  }
+  s.onchange=render
+ }
+ document.querySelector('#swap').onclick=()=>{
+  const [a,b]=selects;[a.value,b.value]=[b.value,a.value];render()
+ }
+ function render(){
+  const pair=selects.map(s=>byId.get(s.value))
+  const url=new URL(location.href)
+  selects.forEach((s,i)=>{
+   const p=pair[i],box=s.parentElement.parentElement
+   for(const opt of s.options)opt.disabled=opt.value===pair[1-i].id
+   box.querySelector('h2').textContent=p.title
+   box.querySelector('small').textContent=p.original
+   box.lastElementChild.innerHTML='<a href="../'+p.href+'">阅读解读 →</a><a href="https://arxiv.org/abs/'+p.arxiv+'">论文原文 ↗</a>'
+   url.searchParams.set(s.id,p.id.slice(7))
+  })
+  document.querySelectorAll('#pairs button').forEach((btn,i)=>btn.setAttribute('aria-pressed',pairs[i].slice(1).every(id=>pair.some(p=>p.id==='papers/'+id))))
+  document.querySelector('#diff').innerHTML=[['研究问题','problem'],['核心方法','method'],['评测证据','results','data'],['适用边界','limits','end']].map(([label,key,anchor])=>
+   '<div class="row"><b>'+label+'</b>'+pair.map(p=>'<div>'+p[key]+(anchor?' <a href="../'+p.href+'#'+p[anchor]+'">查看依据 →</a>':'')+'</div>').join('')+'</div>').join('')
+  history.replaceState(null,'',url)
+ }
+ const query=new URLSearchParams(location.search), x=query.get('a'),y=query.get('b')
+ if(x!==y&&[x,y].every(id=>byId.has('papers/'+id)))choose(x,y)
+ else choose(...pairs[0].slice(1))
+})()
+</script></body></html>

@@ -17,18 +17,21 @@
   [hidden] { display:none!important }
   .wrap { width:min(1160px,89%); margin:auto }
   .icon { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8 }
-  header { background:white; border-bottom:1px solid var(--line) }
-  header .wrap,nav,nav>* , .brand,.filters,.tabs,.menus,.choice,.meta,footer .wrap { display:flex; align-items:center }
-  header .wrap,.filters,.meta,footer .wrap { justify-content:space-between }
-  header .wrap { min-height:70px }
-  .brand { gap:11px; font-weight:800; font-size:21px; letter-spacing:.04em }
-  .brand svg { width:37px; height:37px }
-  nav { gap:24px; color:#344058; font-size:15px; font-weight:550 }
-  nav>* { gap:8px }
-  nav a:hover,nav button:hover,nav button[aria-pressed=true] { color:var(--blue) }
-  nav button[aria-pressed=true] svg,.save[aria-pressed=true] svg { fill:currentColor }
-  nav .repo { line-height:20px; border-left:1px solid var(--line); padding-left:24px }
-  nav .external { width:15px; height:15px; margin-left:-4px }
+  .filters,.tabs,.menus,.choice,.meta,footer .wrap { display:flex; align-items:center }
+  .filters,.meta,footer .wrap { justify-content:space-between }
+  #favorites { display:flex; align-items:center; color:#445471; font-size:14px; font-weight:550; gap:5px; padding:7px 4px 7px 0 }
+  #favorites .icon { width:17px; height:17px }
+  #favorites:hover,#favorites[aria-pressed=true] { color:var(--blue) }
+  #favorites[aria-pressed=true] svg,.save[aria-pressed=true] svg { fill:currentColor }
+  .brief-row { margin-top:auto; padding-top:16px; display:flex; align-items:center; justify-content:space-between; color:#577092; font-size:13px }
+  .brief-btn { display:inline-flex; align-items:center; gap:6px; color:#2358d7; position:relative; z-index:1; font-size:14px; font-weight:550 }
+  .brief-btn .icon { width:16px; height:16px }
+  .brief-btn:hover { text-decoration:underline }
+  .brief-row span { font-variant-numeric:tabular-nums }
+  article { display:flex; flex-direction:column }
+  .copy { flex:1; display:flex; flex-direction:column }
+  .foot-links { display:flex; align-items:center; gap:18px }
+
   .hero { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(113deg,#f2f7ff,#eaf2ff 56%,#e0ecff); border-bottom:1px solid #dce7fb }
   #landscape { position:absolute; width:max(62%,760px); height:100%; left:42%; top:0; z-index:-1; pointer-events:none }
   .hero .wrap { padding:47px 0 50px }
@@ -117,12 +120,7 @@
   }
   @media(max-width:640px) {
     .wrap { width:90% }
-    .brand { gap:7px; font-size:18px }
-    .brand svg { width:30px }
-    header .wrap { min-height:59px }
-    nav { gap:14px; font-size:14px }
-    nav .repo { border:0; padding:0 }
-    .repo span,.repo .external,kbd { display:none }
+    kbd { display:none }
     .hero .wrap { padding:32px 0 28px }
     .hero p { margin:8px 0 19px; font-size:14px; max-width:75% }
     h1 { font-size:clamp(26px,7.5vw,34px) }
@@ -133,7 +131,7 @@
     .tabs { justify-content:space-between; gap:8px }
     .tabs button { font-size:clamp(13px,3.6vw,15px); gap:5px; white-space:nowrap }
     .tabs span { padding:1px 5px; font-size:12px }
-    .menus { width:100%; justify-content:space-between }
+    .menus { width:100%; justify-content:space-between; gap:6px }
     .choice { min-width:0 }
     .choice:last-child { flex:none }
     .copy { padding:18px 21px 22px }
@@ -142,6 +140,17 @@
     #toast { width:max-content; max-width:90% }
   }
   @media(max-width:535px) { .tabs span { display:none } }
+  @media(max-width:500px) {
+    .choice .icon:first-child { display:none }
+    select { padding-left:9px; font-size:13px; padding-right:23px }
+    .choice .chevron { right:6px }
+    #favorites { font-size:13px; white-space:nowrap }
+  }
+  @media(max-width:365px) {
+    #favorites span { display:none }
+    #favorites { padding:9px 5px }
+    .foot-links { gap:9px }
+  }
   @media(max-width:395px) {
     .choice .icon:first-child { display:none }
     select { padding-left:10px }
@@ -150,6 +159,12 @@
   }
 </style>
 <noscript><style>.filters,.search,#favorites {display:none} #library{margin-top:24px} .repo{border:0!important}</style></noscript>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/reading.css">
+<link rel="alternate" type="application/rss+xml" title="订阅报告解读" href="feed.xml">
+<script defer src="assets/site.js"></script>
+<script src="assets/catalog.js"></script>
+<script defer src="assets/reading.js"></script>
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -276,26 +291,7 @@
   </g>
 </defs>
 </svg>
-<header>
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path d="m2 9 16 7v21L2 30Z" fill="#2155ee"/>
-        <path d="m21 16 17-7v21l-17 7Z" fill="#397aff"/>
-        <path d="M7 3 20 8 33 3v4l-13 6L7 7Z" fill="#245bef"/>
-        <path d="M7 16 14 19M7 21l7 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      报告解读
-    </a>
-    <nav aria-label="快捷操作">
-      <button id="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>我的收藏</button>
-      <a class="repo" href="https://github.com/Noblegasesgoo/report-review" aria-label="GitHub 仓库" target="_blank" rel="noopener">
-        <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.19c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg>
-        <span>GitHub</span><svg class="icon external" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
-      </a>
-    </nav>
-  </div>
-</header>
+<header id="site-header"><noscript><div class="wrap"><a href="feed.xml">订阅 RSS</a></div></noscript></header>
 <main>
   <div class="hero">
     <canvas id="landscape" aria-hidden="true"></canvas>
@@ -319,6 +315,7 @@
         <button data-type="news">行业前沿<span></span></button>
       </div>
       <div class="menus">
+        <button id="favorites" aria-label="只看收藏" title="只看收藏" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg><span>只看收藏</span></button>
         <label class="choice">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>
           <select id="topic" aria-label="研究方向"><option value="">全部方向</option></select>
@@ -568,17 +565,16 @@
   </div>
 </main>
 <footer>
-  <div class="wrap"><span>报告解读 · MIT License</span><a href="#top">回到顶部 ↑</a></div>
+  <div class="wrap"><span>报告解读 · MIT License</span><div class="foot-links"><a href="https://github.com/Noblegasesgoo/report-review" target="_blank" rel="noopener">GitHub ↗</a><a href="feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></div></div>
 </footer>
 <div id="toast" role="status"></div>
 <script>
+window.addEventListener('DOMContentLoaded', () => {
 const find = s => document.querySelector(s);
 const library = find('#library'), search = find('input'), topic = find('#topic'), sort = find('#sort');
 const tabs = [...document.querySelectorAll('.tabs button')], favorites = find('#favorites');
 const params = new URLSearchParams(location.search);
-const storageKey = 'report-review:stars';
-let stars = new Set();
-try { stars = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
+const reviews = new Map((window.REVIEWS||[]).map(r=>[r.href,r]));
 let toastTimer;
 function notify(text) {
   clearTimeout(toastTimer);
@@ -589,24 +585,27 @@ const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s:‐�
 const entries = [...library.children].map(card => {
   const link = card.querySelector('h2 a'), title = link.textContent, key = link.getAttribute('href');
   const direction = card.querySelector('.meta span').textContent;
-  const index = normalize(card.dataset.search + ' ' + card.textContent + ' ' + key);
+  const item = reviews.get(key);
+  const index = normalize([card.dataset.search,card.textContent,key,...(item?.brief||[])].join(' '));
   const button = document.createElement('button');
   button.className = 'save';
   button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>';
   button.setAttribute('aria-label','收藏《' + title + '》');
   button.addEventListener('click', () => {
-    const add = !stars.has(key);
-    if (add) stars.add(key);
-    else stars.delete(key);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify([...stars]));
-      notify(add ? '已加入我的收藏' : '已取消收藏');
-    } catch { notify('浏览器存储不可用，收藏仅在当前页面生效'); }
+    const add = !Reading.starred().has(key);
+    const ok = Reading.toggle(key);
+    notify(ok ? (add ? '已加入我的收藏' : '已取消收藏') : '浏览器存储不可用，收藏仅在当前页面生效');
     render();
     if (card.hidden) (library.querySelector('article:not([hidden]) .save') || find('#reset')).focus();
   });
   card.append(button);
-  return {card, type:card.dataset.type, title, key, direction, index, button};
+  const line = document.createElement('div');
+  line.className='brief-row';
+  line.innerHTML='<button type="button" class="brief-btn" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 分钟速读</button><span></span>';
+  line.querySelector('button').onclick=()=>Reading.open(item);
+  line.querySelector('button').setAttribute('aria-label','1 分钟速读《'+title+'》');
+  if (item) card.querySelector('.copy').append(line);
+  return {card, type:card.dataset.type, title, key, direction, index, button, progress:line.querySelector('span')};
 });
 for (const name of new Set(entries.map(e => e.direction))) topic.add(new Option(name, name));
 let type = tabs.find(t => t.dataset.type === params.get('type'))?.dataset.type || '';
@@ -619,7 +618,11 @@ function render() {
   const terms = search.value.trim().split(/\s+/).map(normalize);
   let shown = 0;
   const counts = new Map(tabs.map(t => [t.dataset.type,0]));
-  for (const {card, key, type:kind, direction, index, button} of entries) {
+  const stars = Reading.starred();
+  const historyData = Reading.records();
+  for (const {card, key, type:kind, direction, index, button, progress} of entries) {
+    const pct=Number(historyData[key]?.progress)||0;
+    progress.textContent = pct>=100 ? '已读完' : pct>0 ? '已读 '+Math.floor(pct)+'%' : '';
     const saved = stars.has(key);
     const match = (!onlyStars || saved) && (!topic.value || direction === topic.value) && terms.every(t => index.includes(t));
     if (match) {
@@ -661,12 +664,14 @@ find('#reset').onclick = () => { type = search.value = topic.value = ''; onlySta
 search.oninput = topic.onchange = render;
 sort.onchange = reorder;
 document.addEventListener('keydown',e => {
-  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.matches('input,select')) {
+  if (!document.querySelector('dialog[open]') && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.matches('input,select')) {
     e.preventDefault();
     search.focus();
   }
 });
+for (const event of ['storage','pageshow','reviewchange']) window.addEventListener(event,render);
 reorder();
+});
 </script>
 <script>
 // Project a family of curves into a wireframe surface. The illustration stays local and static.
