@@ -23,6 +23,7 @@ window.RADAR = {
     "xblog": {
       "name": "X 原帖 · 作者标注",
       "feed": "https://nader.substack.com/feed",
+      "stale": true,
       "latest": "2026-03-05"
     },
     "xnano": {
