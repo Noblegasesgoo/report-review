@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import {fileURLToPath} from 'node:url'
 import '../editor/model.js'
 import { guidePages, readGuides } from './guides.mjs'
+import { challenges } from './challenges.mjs'
 import { feed } from './feed.mjs'
 import { getHistory, historyPage, historyCSV } from './history.mjs'
 
@@ -84,6 +85,7 @@ export function stage(root=project,state=publicArchive(root)){
       mkdirSync(join(target,id),{recursive:true})
       writeFileSync(join(target,id,'index.html'),body)
     }
+    writeFileSync(join(target,'explore/tasks.js'),'window.CHALLENGES = '+JSON.stringify(challenges(guides)).replaceAll('<','\\u003c')+';\n')
     const byId=new Map(guides.map(({article})=>[article.id,article]))
     for(const node of history.nodes){
       const article=byId.get(node.id)

@@ -9,6 +9,9 @@
 | 功能 | 使用方式 |
 |---|---|
 | [大语言模型发展史](https://noblegasesgoo.github.io/report-review/history/) | 按时期、研究方向和资料类型浏览逐篇交互解读，动手做实验、核对原文和对比相关研究。可下载 [CSV 目录](https://noblegasesgoo.github.io/report-review/history/sources.csv) 或 [JSON 与关联记录](https://noblegasesgoo.github.io/report-review/history/sources.json)。 |
+| [关联路径](https://noblegasesgoo.github.io/report-review/explore/) | 从解读或收藏里选两篇，找到步数最少的标注路径。点选中间节点可以绕过这篇，再看其他走法。支持分享链接和导出 Markdown 阅读清单。 |
+| [年代回放](https://noblegasesgoo.github.io/report-review/explore/?view=replay) | 按发表年份回放模型史，逐年查看新收录资料和当时已有的关联。弧线连接不同年份的相关资料，粗细反映关联条数。 |
+| [实验挑战](https://noblegasesgoo.github.io/report-review/explore/?view=challenge) | 根据教学条件选择参数，再查看自己的结果和参考计算。每日三题按浏览器本地日期轮换，答错的题可单独回练。 |
 | [全站拓扑图](https://noblegasesgoo.github.io/report-review/topology/) | 同时查看正式解读、发展史与可选的雷达候选。支持「论文 ↔ X」、搜索、聚焦邻居、缩放和拖动。 |
 | [每日前沿雷达](https://noblegasesgoo.github.io/report-review/radar/) | 按来源、方向、日期或关键词筛选外部动态，查看导读和原始链接。 |
 | [知识图谱](https://noblegasesgoo.github.io/report-review/graph/) | 选中文章节点，查看同题研究和跨主题对读建议。连线表示编辑整理的主题关系。 |
@@ -19,7 +22,7 @@
 | [我的书架](https://noblegasesgoo.github.io/report-review/shelf/) | 继续上次的阅读，筛选收藏和已读内容，检索、编辑与导出笔记。 |
 | [RSS 订阅](https://noblegasesgoo.github.io/report-review/feed.xml) | 订阅已发布的中文解读和周报。雷达自动采集的候选条目单独展示。 |
 
-收藏、笔记、阅读和练习进度仅保存在当前浏览器。部分浏览器会隔离本地文件的存储，跨页续读建议使用线上站点。
+收藏、笔记、阅读和练习进度仅保存在当前浏览器。分享链接仅携带所选条目、视图和路径参数。部分浏览器会隔离本地文件的存储，跨页续读建议使用线上站点。
 
 ## 在本机手动管理
 
@@ -35,7 +38,7 @@
 - `content/history/` 保存大语言模型发展史精选资料。早期作品提供技术背景，随后收录架构、规模、训练、对齐、推理、评测、多模态、智能体及工程实践中的代表作。日期按可核实的版本记录。每份资料都能从首页、时间线、实验室和关系图进入独立解读。时间线保留原有锚点。
 - 添加史料可在相应 JSON 文件内增添一条记录。沿用现有 `slug`、`date`、`type`、`title`、`source`、`topic`、`tags`、`summary` 和 `related` 结构。每条需要唯一标识、可核对的 HTTPS 原文和至少一个有依据的关联。作者技术博文用 `posts`，X 原帖用 `x`，技术报告用 `reports`，论文用 `papers`。
 - 在 `content/guides/` 的同名 JSON 中，用相同的 `slug` 写一篇中文解读。数组依次填写问题式标题、方法、原文依据、适用边界、教学情境、操作 A、反馈 A、操作 B、反馈 B。两种操作各限 14 字。原文证据与假设示例分开，保留作者、发布方和读者推断之间的区别。
-- 在 `scripts/calculators.mjs` 里把 `slug` 加入适合该主题的实验，或新增一个可计算的例子。相近的主题可以共用计算模型。构建时仅嵌入本篇的实验数据，生成 `history/<slug>/index.html`。新条目缺正文、实验或关联时会停止构建。运行 `npm test` 可检查全部页面与实验挡位。
+- 在 `scripts/calculators.mjs` 里把 `slug` 加入适合该主题的实验，或新增一个可计算的例子。新增实验时，在 `scripts/challenges.mjs` 添加对应的题目、提示和答案。答案填写实验中的实际档位文字。相近的主题可以共用计算模型。构建时仅嵌入本篇的实验数据，生成 `history/<slug>/index.html`。新条目缺正文、实验或关联时会停止构建。运行 `npm test` 可检查全部页面与实验挡位。
 - 可参考 [Transformer](https://noblegasesgoo.github.io/report-review/history/transformer-2017/)、[GPT-4 技术报告](https://noblegasesgoo.github.io/report-review/history/gpt4/)、[MCP 博文](https://noblegasesgoo.github.io/report-review/history/mcp/) 和 [Vibe Coding 原帖](https://noblegasesgoo.github.io/report-review/history/vibe-coding/)。
 - `content/history/links.json` 保存跨时期和跨栏目关系。端点可以是资料标识或已有解读 ID。实线代表有对读理由的编辑标注，虚线代表主题推测。由连线本身无法推断作者之间存在引用关系。
 - 五条主题学习路线和原有专题实验由编辑单独维护。发展史解读支持速读、搜索、书架和全站拓扑图。历史论文可以与原有论文按研究问题、核心方法、证据和边界对比。RSS 延续原有收录范围，发展史和雷达候选不会自动推送。

@@ -288,6 +288,7 @@
       ${[...new Set([n.topic,...(n.tags||[])])].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
       <div class="row actions">${n.reviewHref?link(n.reviewHref,'阅读解读'):''}${link(n.href,candidate?n.type==='x'?'查看原帖':'查看原文':n.scope==='history'?'定位时间线':'阅读解读')}${n.source&&n.source!==n.href?link(n.source,n.type==='x'?'原帖':n.type==='papers'?'论文':'原文'):''}
       ${n.article&&n.article!==n.href&&n.article!==n.source?link(n.article,'佐证文章'):''}
+      ${candidate?'':'<a href="../explore/index.html?from='+encodeURIComponent(n.id)+'">从这里找关联 →</a>'}
       <button id="focus"  aria-pressed="${focus}">${focus?'退出聚焦':'聚焦邻居'}</button></div>
       <h3>直接关联 · ${neighbors.length}</h3>
       <small>${neighbors.length?'虚线仅表示主题相近，不代表引用。':'当前范围没有直接连线。'}</small><div id="neighbors">${other}</div>`

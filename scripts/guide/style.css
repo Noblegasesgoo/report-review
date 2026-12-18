@@ -50,6 +50,7 @@ h3{font-size:18px;line-height:1.65;color:var(--ink)}
 .calculator{margin-top:18px;background:#fbfcff}
 .calculator small, li small{display:block;color:var(--muted);font-size:14px;margin-bottom:5px;line-height:1.45}
 .calculator small{color:var(--blue);font-weight:600;margin-bottom:9px}
+.practice{display:inline-block;font-size:15px;margin-top:12px;font-weight:600}
 .calculator p{font-size:16px;margin:9px 0 16px}
 .calculator .bar-head label{font-weight:600}
 .calculator output{color:var(--blue);font-weight:700;font-size:16px}

@@ -46,9 +46,19 @@
   input::placeholder { color:#78849a; font-size:15px }
   kbd { border:1px solid #dce2ee; width:24px; text-align:center; font:14px/24px ui-monospace,monospace; border-radius:5px; background:#f8faff }
   .search:focus-within kbd,input:not(:placeholder-shown)+kbd { display:none }
-  .history-link {display:flex;align-items:center;justify-content:space-between;gap:6px 15px;padding:13px 16px;border:1px solid #dbe5fa;border-radius:12px;background:#f7faff;color:#2457ce;font-size:14px;text-decoration:none;margin:22px 0 0;flex-wrap:wrap}
-  .history-link:hover{background:#eff5ff;border-color:#9bb9fc}
-  .history-link span{font-size:13px;color:#455c80}
+  .discover { display:grid;grid-template-columns:1.25fr repeat(3,1fr);gap:12px;margin-top:22px }
+  .discover a { display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:white;font-size:15px;min-width:0 }
+  .discover a:hover { border-color:#9bb9fc;box-shadow:0 3px 14px #24498c0c;color:var(--blue) }
+  .discover svg { width:38px;height:38px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:var(--tint);border-radius:11px;color:var(--accent);padding:8px }
+  .discover span { display:block;font-size:13px;color:#516689;overflow-wrap:anywhere }
+  @media(max-width:1020px){.discover{grid-template-columns:1fr 1fr}}
+  @media(max-width:550px){
+    .discover{gap:8px;margin-top:16px}
+    .discover a{padding:10px;gap:7px;font-size:14px}
+    .discover svg{width:28px;height:28px;padding:5px;border-radius:8px}
+    .discover span{display:none}
+  }
+  @media(max-width:355px){.discover a{font-size:13px;padding:8px;gap:5px}.discover svg{width:24px;height:24px}}
   .filters { gap:12px; border-bottom:1px solid var(--line); margin:21px 0 24px; min-height:61px }
   .tabs { gap:21px; align-self:stretch }
   .tabs button { height:100%; display:flex; align-items:center; gap:8px; color:var(--muted); position:relative; font-weight:550; font-size:16px }
@@ -315,7 +325,12 @@
     </div>
   </div>
   <div class="wrap">
-    <a class="history-link" href="history/index.html"><b>大语言模型发展史　↗</b><span>沿时间线读 %%HISTORY%% 篇交互解读 →</span></a>
+    <nav class="discover" aria-label="研究探索">
+      <a class="history-link blue" href="history/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6L3 3v15l9 3 9-3V3l-9 3v15"/></svg><div><b>大语言模型发展史</b><span>沿时间线读 %%HISTORY%% 篇交互解读 →</span></div></a>
+      <a class="teal" href="explore/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10"/></svg><div><b>关联路径</b><span>任选两篇，找到联系 →</span></div></a>
+      <a class="indigo" href="explore/index.html?view=replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v5h5M3 11a9 9 0 1 1 2 7M12 7v5l4 2"/></svg><div><b>年代回放</b><span>按年份看研究如何演进 →</span></div></a>
+      <a class="amber" href="explore/index.html?view=challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg><div><b>实验挑战</b><span>每日三题，先猜再试 →</span></div></a>
+    </nav>
     <div class="filters">
       <div class="tabs" role="group" aria-label="内容类型">
         <button data-type="" aria-pressed="true">全部<span></span></button>

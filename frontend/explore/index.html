@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究探索 · 报告解读</title>
+<meta name="description" content="寻找两篇解读之间的关联，回放大语言模型发展史，在交互实验中检验你的判断。">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="explore.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/catalog.js"></script>
+<script defer src="../assets/reading.js"></script>
+<script defer src="../assets/history.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="trail.js"></script>
+<script defer src="replay.js"></script>
+<script defer src="challenge.js"></script>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <div class="top">
+    <nav id="modes" aria-label="探索方式">
+      <a href="index.html" data-view="trail"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10"/></svg>关联路径</a>
+      <a href="index.html?view=replay" data-view="replay"><svg viewBox="0 0 24 24"><path d="M3 6v5h5M3 11a9 9 0 1 1 2 7M12 7v5l4 2"/></svg>年代回放</a>
+      <a href="index.html?view=challenge" data-view="challenge"><svg viewBox="0 0 24 24"><path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg>实验挑战</a>
+    </nav>
+    <button id="share" class="plain" type="button"><svg viewBox="0 0 24 24"><path d="M9 15l6-6M13 5l1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0M11 19l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0"/></svg>复制链接</button>
+    <span id="notice" role="status"></span>
+  </div>
+  <noscript>请开启 JavaScript 使用探索功能。也可以直接阅读<a href="../history/index.html">发展史时间线</a>。</noscript>
+  <section id="trail" hidden>
+    <h1>两篇解读之间，有哪些联系？</h1>
+    <p>选择起点和终点，沿编辑标注找出最短阅读路径。连线表示对读理由，不代表互相引用。</p>
+    <div class="presets" id="examples"></div>
+    <div class="select-pair">
+      <button id="from" class="endpoint" aria-haspopup="dialog"></button>
+      <button id="swap" aria-label="交换起点和终点" title="交换起点和终点">⇄</button>
+      <button id="to" class="endpoint" aria-haspopup="dialog"></button>
+    </div>
+    <div id="detour" class="callout" hidden></div>
+    <div class="panel route-panel">
+      <div class="night">
+        <div class="spread"><strong id="distance" role="status"></strong><button id="save-route" class="plain">导出阅读清单 ↓</button></div>
+        <div id="route-scroll" tabindex="0" aria-label="阅读路径，横向滚动查看更多"><div id="route-line"></div></div>
+      </div>
+      <div id="station"></div>
+    </div>
+    <details class="panel" id="sequence"><summary>展开整条路径与关联依据</summary><ol></ol></details>
+    <dialog id="picker" aria-labelledby="picker-title">
+      <div class="spread"><h2 id="picker-title"></h2><form method="dialog"><button aria-label="关闭">×</button></form></div>
+      <div class="search"><input aria-label="搜索解读" id="query" type="search" placeholder="模型、标题、主题或 arXiv 编号" autofocus><select id="type" aria-label="筛选内容类型"></select></div>
+      <label class="saved-only"><input id="saved-only" type="checkbox">只看我的收藏</label>
+      <div id="hits"></div>
+    </dialog>
+  </section>
+  <section id="replay" hidden>
+    <h1>沿着年份，看研究如何相连</h1>
+    <p>按原始资料的发表年份回放本站精选模型史。每一柱代表一个有收录的年份，弧线连接当年与往年的相关工作。</p>
+    <div class="panel player">
+      <div class="night">
+        <div class="year-head">
+          <div><strong id="year"></strong><span id="added"></span></div>
+          <div id="cumulative"></div>
+        </div>
+        <div id="histogram" role="group" aria-label="选择发表年份"></div>
+        <div class="legend"><span>历年收录篇数</span><span>当年</span><span>与当年有关联的往年</span></div>
+      </div>
+      <div class="playback">
+        <button id="play" class="primary">▶ 回放</button>
+        <button id="prev" aria-label="上一个有收录的年份">←</button>
+        <input id="time" type="range" min="0" aria-label="模型史年份">
+        <button id="next" aria-label="下一个有收录的年份">→</button>
+        <select id="year-list" aria-label="选择年份"></select>
+      </div>
+    </div>
+    <div class="split">
+      <div class="panel year-items">
+        <div class="spread"><h2 id="annual-heading"></h2><a id="timeline">回到时间线 →</a></div>
+        <div id="annual"></div>
+      </div>
+      <div class="panel" id="context"></div>
+    </div>
+  </section>
+  <section id="challenge" hidden>
+    <h1>先猜结果，再做实验</h1>
+    <p>按题目给出的条件调节参数，提交后对照实际计算。教学示例使用假设数据，练习记录仅留在当前浏览器。</p>
+    <div class="presets" id="sets">
+      <button data-set="today">今日三题</button><button data-set="missed">错题回练</button><button data-set="all">全部实验</button>
+      <span id="record"></span>
+    </div>
+    <div id="exercise"><p role="status">正在读取实验…</p></div>
+    <div id="practice-note" role="status"></div>
+  </section>
+</main>
+</body></html>

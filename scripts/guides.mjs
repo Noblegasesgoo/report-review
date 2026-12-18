@@ -87,6 +87,7 @@ export function guidePages(guides,archive,relations){
         <div class="bar-head"><label for="dial">${esc(lab.label)}</label><output for="dial"></output></div>
         <input id="dial" type="range" min="0" max="${lab.steps.length-1}" value="${lab.initial}">
         <div id="chart"></div><p id="explanation" aria-live="polite"></p>
+        <a class="practice" href="../../explore/index.html?view=challenge&amp;id=${a.id}">用这组参数挑战一道题 →</a>
         <script type="application/json" id="values">${JSON.stringify(lab.steps).replaceAll('<','\\u003c')}</script>
       </div>`,
       related:related.map(link=>readingLink(a,link)).join('\n')

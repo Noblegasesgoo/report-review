@@ -57,7 +57,7 @@ test('交互论文的对比链接指向原文对应章节', () => {
 });
 
 test('各页引用的本地样式和脚本可读，脚本语法有效', () => {
-  const tools = ['history','topology','graph','paths','lab','compare','shelf','radar'];
+  const tools = ['explore','history','topology','graph','paths','lab','compare','shelf','radar'];
   const files = ['index.html', ...tools.map(t => t + '/index.html'), ...catalog.map(a => a.href)];
   const checked = new Set();
   for (const file of files) {

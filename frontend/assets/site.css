@@ -28,7 +28,7 @@
   #site-header .rr-header { min-height:61px }
   #site-header .rr-menu { display:flex; padding:5px }
   #site-header .rr-nav { display:none; position:absolute; inset:100% 0 auto; box-shadow:0 10px 18px #19366a16; border:1px solid #e0e8f8; background:white; padding:14px 4%; white-space:normal }
-  #site-header.rr-open .rr-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:8px }
+  #site-header.rr-open .rr-nav { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
   #site-header .rr-nav a { display:flex; background:#f5f8fe; padding:10px 4px; border-radius:9px; justify-content:center; font-size:14px }
   #site-header .rr-nav a[aria-current] { background:#e9f0ff }
   #site-header .rr-nav [aria-current]::after { display:none }
