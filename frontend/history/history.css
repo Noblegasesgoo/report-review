@@ -48,6 +48,8 @@ article:target:before{background:var(--blue);border-color:#bfd2ff}
 .x{background:#eee8ff;color:#6f3cc1}
 .posts{background:#fff2dc;color:#9c520d}
 article h3{font-size:clamp(18px,2.2vw,22px);letter-spacing:-.014em;line-height:1.42;margin:10px 0}
+article .original{margin:-4px 0 9px;color:#4d6689;font-size:14px;line-height:1.5}
+.links .guide{background:#eaf1ff;padding:6px 12px;border-radius:8px}
 article h3 a{color:#12284c}
 article p{color:#354d70;font-size:15px;line-height:1.8}
 .tags{margin:12px 0 0;gap:6px}

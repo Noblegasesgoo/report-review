@@ -5,8 +5,8 @@
   let tab = tabs.find(t=>t.dataset.tab===location.hash.slice(1))?.dataset.tab||'all';
   const dates = new Intl.DateTimeFormat('zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
   const items = () => {
-    const stars = Reading.starred();
-    return window.REVIEWS.map(item=>({...item,...Reading.record(item.href),saved:stars.has(item.href)}))
+    const stars = Reading.starred(), all = Reading.records();
+    return window.REVIEWS.map(item=>({...item,...Reading.record(item.href,all),saved:stars.has(item.href)}))
       .filter(i=>i.saved||i.updated||i.note).sort((a,b)=>b.updated-a.updated);
   };
   const filters = {all:()=>true,reading:i=>i.updated && i.progress<100,finished:i=>i.progress===100,saved:i=>i.saved,notes:i=>i.note};

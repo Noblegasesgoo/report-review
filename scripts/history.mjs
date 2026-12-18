@@ -63,10 +63,11 @@ export function historyPage(template,history,archive){
     const url=new URL(n.source)
     years.get(y).push(`<article id="${n.id.slice(8)}" data-type="${n.type}" data-topic="${esc(n.topic)}">
       <div class="meta"><time>${n.date}</time><span class="${n.type}">${labels[n.type]}</span><strong>${esc(n.topic)}</strong></div>
-      <h3><a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></h3>
+      <h3><a href="../${n.reviewHref}">${esc(n.question)}</a></h3>
+      <div class="original">${esc(n.title)}</div>
       <p>${esc(n.summary)}</p>
       <div class="tags">${n.tags.map(tag=>'<span>'+esc(tag)+'</span>').join('')}</div>
-      <div class="links"><a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${n.arxiv?'arXiv '+n.arxiv:esc(url.hostname.replace(/^www\./,''))} ↗</a><a href="../topology/index.html#${n.id}">在关系图中定位 →</a></div>
+      <div class="links"><a class="guide" href="../${n.reviewHref}">阅读交互解读 →</a><a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${n.arxiv?'arXiv '+n.arxiv:esc(url.hostname.replace(/^www\./,''))} ↗</a><a href="../topology/index.html#${n.id}">在关系图中定位 →</a></div>
       ${links.length?'<details><summary>关联阅读 · '+links.length+'</summary><ul>'+links.join('')+'</ul></details>':''}
     </article>`)
   }
@@ -78,7 +79,7 @@ export function historyPage(template,history,archive){
 
 // Quote all fields and keep spreadsheet applications from treating text as a formula.
 export function historyCSV({nodes,relations}){
-  const rows=[['日期','类型','标题','方向','标签','中文导读','原文','arXiv','时间线','关系图','关联条目']]
+  const rows=[['日期','类型','标题','方向','标签','中文导读','原文','arXiv','时间线','关系图','关联条目','解读标题','交互解读']]
   const base='https://noblegasesgoo.github.io/report-review/'
   const neighbors=new Map(nodes.map(n=>[n.id,[]]))
   for(const {from,to} of relations){
@@ -86,7 +87,7 @@ export function historyCSV({nodes,relations}){
     neighbors.get(to)?.push(from)
   }
   for(const n of nodes) rows.push([n.date,labels[n.type],n.title,n.topic,n.tags.join('、'),n.summary,n.source,n.arxiv,
-    base+n.href,base+'topology/#'+n.id,neighbors.get(n.id).join(' | ')])
+    base+n.href,base+'topology/#'+n.id,neighbors.get(n.id).join(' | '),n.question,base+n.reviewHref])
   const field=value=>'"'+value.replace(/^([\t\r\n =@+\-])/,"'$1").replaceAll('"','""')+'"'
   return '\ufeff'+rows.map(row=>row.map(field).join(',')).join('\r\n')+'\r\n'
 }

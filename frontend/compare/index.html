@@ -43,7 +43,8 @@ main select{width:100%;margin:12px 0;font-weight:650}
 (()=>{
  const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const papers=window.REVIEWS.filter(p=>p.type==='papers').map(p=>({...p,...(paperNotes[p.id]||{
-   group:p.topic,problem:p.brief[0],method:p.brief[1],results:'请查阅原文的实验与数据。',limits:p.brief[2]
+   group:p.topic,problem:p.brief[0],method:p.brief[1],results:p.evidence||'请查阅原文的实验与数据。',limits:p.brief[2],
+   data:p.history?'evidence':'',end:p.history?'limits':''
  })}))
  if(papers.length<2){
   document.querySelector('.card').textContent='至少需要两篇已上架的论文才能对比。'
@@ -51,12 +52,16 @@ main select{width:100%;margin:12px 0;font-weight:650}
  }
  const byId=new Map(papers.map(p=>[p.id,p]))
  const selects=[...document.querySelectorAll('main select')]
+ const full=id=>id?.includes('/')?id:'papers/'+id
+ const short=id=>id.replace(/^papers\//,'')
  const pairs=[
  ['智能体记忆','zero-mem','memchain-agent-memory'],['视频加速','mxattention-mxfp4','sol-attn-video'],
  ['文档检索','beyond-topk','decorag-documents'],['推理监控','cot-unfaithfulness','invisible-reasoning'],
- ['视觉预算','rltr','cader-long-video'],['推理策略','inference-time-controllers','sample-more-reflect-less']
- ].filter(([,a,b])=>byId.has("papers/"+a)&&byId.has("papers/"+b))
- function choose(x,y){selects[0].value='papers/'+x;selects[1].value='papers/'+y;render()}
+ ['视觉预算','rltr','cader-long-video'],['推理策略','inference-time-controllers','sample-more-reflect-less'],
+ ['序列建模','history/seq2seq-2014','history/transformer-2017'],['偏好学习','history/instructgpt','history/dpo'],
+ ['推理采样','history/cot','history/self-consistency']
+ ].filter(([,a,b])=>byId.has(full(a))&&byId.has(full(b)))
+ function choose(x,y){selects[0].value=full(x);selects[1].value=full(y);render()}
  for(const [name,x,y] of pairs){
   const btn=document.createElement('button')
   btn.textContent=name;btn.onclick=()=>choose(x,y)
@@ -65,7 +70,7 @@ main select{width:100%;margin:12px 0;font-weight:650}
  for(const s of selects){
   for(const group of new Set(papers.map(p=>p.group))){
    const opt=document.createElement('optgroup');opt.label=group
-   papers.filter(p=>p.group===group).forEach(p=>opt.append(new Option(p.title,p.id)))
+   papers.filter(p=>p.group===group).forEach(p=>opt.append(new Option(p.history?p.title+" · "+p.original:p.title,p.id)))
    s.append(opt)
   }
   s.onchange=render
@@ -82,16 +87,16 @@ main select{width:100%;margin:12px 0;font-weight:650}
    box.querySelector('h2').textContent=p.title
    box.querySelector('small').textContent=p.original
    box.lastElementChild.innerHTML='<a href="../'+p.href+'">阅读解读 →</a>'+(p.source?'<a href="'+escape(p.source)+'">论文原文 ↗</a>':'')
-   url.searchParams.set(s.id,p.id.slice(7))
+   url.searchParams.set(s.id,short(p.id))
   })
-  document.querySelectorAll('#pairs button').forEach((btn,i)=>btn.setAttribute('aria-pressed',pairs[i].slice(1).every(id=>pair.some(p=>p.id==='papers/'+id))))
+  document.querySelectorAll('#pairs button').forEach((btn,i)=>btn.setAttribute('aria-pressed',pairs[i].slice(1).every(id=>pair.some(p=>p.id===full(id)))))
   document.querySelector('#diff').innerHTML=[['研究问题','problem'],['核心方法','method'],['评测证据','results','data'],['适用边界','limits','end']].map(([label,key,anchor])=>
    '<div class="row"><b>'+label+'</b>'+pair.map(p=>'<div>'+escape(p[key])+(anchor&&p[anchor]?' <a href="../'+p.href+'#'+p[anchor]+'">查看依据 →</a>':'')+'</div>').join('')+'</div>').join('')
   history.replaceState(null,'',url)
  }
  const query=new URLSearchParams(location.search), x=query.get('a'),y=query.get('b')
- if(x!==y&&[x,y].every(id=>byId.has('papers/'+id)))choose(x,y)
+ if(full(x)!==full(y)&&[x,y].every(id=>byId.has(full(id))))choose(x,y)
  else if(pairs.length) choose(...pairs[0].slice(1))
- else choose(...papers.slice(0,2).map(p=>p.id.slice(7)))
+ else choose(...papers.slice(0,2).map(p=>short(p.id)))
 })()
 </script></body></html>

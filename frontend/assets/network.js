@@ -96,7 +96,7 @@
     const node = {
       id, title:clean(item.title), type, topic:clean(item.topic),
       href:archive ? item.href : source, summary:clean(archive ? item.summary : item.guide),
-      tags:labels(item), scope,
+      tags:labels(item), scope, reviewHref:item.reviewHref, question:clean(item.question),
       source, article:https(item.article), date:clean(item.date)
     }
     nodes.push(node)
@@ -105,7 +105,7 @@
     if (linkKey) bySource.set(linkKey,node)
     neighbors.set(id,new Set())
   }
-  for (const review of window.REVIEWS || []) add(review,true)
+  for (const review of window.REVIEWS || []) if(!review.history) add(review,true)
   for (const item of window.HISTORY_INDEX?.nodes || []) add(item,true,'history')
   for (const item of window.RADAR?.items || []) add(item,false)
 

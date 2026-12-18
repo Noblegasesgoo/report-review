@@ -5,7 +5,7 @@
   const collapse=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_‐‑–—-]+/g,'')
   const records=entries.map(item=>({
     item,type:item.dataset.type,topic:item.dataset.topic,year:item.closest('.year').dataset.year,
-    terms:collapse(item.id+' '+[...item.children].filter(e=>e.tagName!=='DETAILS').map(e=>e.textContent).join(' ')+item.querySelector('h3 a').href)
+    terms:collapse(item.id+' '+[...item.children].filter(e=>e.tagName!=='DETAILS').map(e=>e.textContent).join(' ')+item.querySelector('.links a[target]').href)
   }))
   const params=new URL(location.href).searchParams
   const types={'':'全部',papers:'论文',reports:'技术报告',posts:'技术博文',x:'X 原帖'}

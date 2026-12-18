@@ -286,7 +286,7 @@
     $('info').innerHTML=`<div class="row"><span class="badge ${n.type}">${types[n.type]} · ${candidate?'雷达候选':n.scope==='history'?'发展史':'正式归档'}</span><small>${esc(n.date)}</small><button id="return">↑ 看图</button></div>
       <h2>${esc(n.title)}</h2><p>${esc(n.summary)}</p>
       ${[...new Set([n.topic,...(n.tags||[])])].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
-      <div class="row actions">${link(n.href,candidate?n.type==='x'?'查看原帖':'查看原文':n.scope==='history'?'定位时间线':'阅读解读')}${n.source&&n.source!==n.href?link(n.source,n.type==='x'?'原帖':n.type==='papers'?'论文':'原文'):''}
+      <div class="row actions">${n.reviewHref?link(n.reviewHref,'阅读解读'):''}${link(n.href,candidate?n.type==='x'?'查看原帖':'查看原文':n.scope==='history'?'定位时间线':'阅读解读')}${n.source&&n.source!==n.href?link(n.source,n.type==='x'?'原帖':n.type==='papers'?'论文':'原文'):''}
       ${n.article&&n.article!==n.href&&n.article!==n.source?link(n.article,'佐证文章'):''}
       <button id="focus"  aria-pressed="${focus}">${focus?'退出聚焦':'聚焦邻居'}</button></div>
       <h3>直接关联 · ${neighbors.length}</h3>
@@ -382,7 +382,7 @@
     const q=norm($('query').value.trim())
     const results=$('results')
     results.hidden=!q
-    const matches=base.filter(n=>norm([n.id,n.title,n.topic,n.date,n.source,...(n.tags||[])].join(' ')).includes(q))
+    const matches=base.filter(n=>norm([n.id,n.title,n.question,n.topic,n.date,n.source,...(n.tags||[])].join(' ')).includes(q))
     results.innerHTML=matches.map(n=>`<button data-id="${esc(n.id)}">${types[n.type]}${n.scope==='radar'?' · 候选':''} · ${esc(n.title)}</button>`).join('')||'<p>没有匹配结果。可调整筛选或加入雷达候选。</p>'
   }
   $('query').oninput=search

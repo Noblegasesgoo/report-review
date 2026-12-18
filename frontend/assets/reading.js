@@ -8,7 +8,8 @@
   const reviews = window.REVIEWS || [];
   const current = reviews.find(item => item.id === script.dataset.article);
   const url = (path) => new URL(path, root).href;
-  const byHref = key => reviews.find(r=>r.href === key);
+  const byPath = new Map(reviews.map(r=>[r.href,r]));
+  const byHref = key => byPath.get(key);
   const percent = n => Math.max(0,Math.min(Number(n)||0,100));
   function read(key, empty) {
     if (fallback.has(key)) return fallback.get(key);
@@ -27,14 +28,14 @@
     if (!data || typeof data!=='object' || Array.isArray(data)) return {};
     return Object.fromEntries(Object.entries(data).filter(([k,v])=>byHref(k) && v && typeof v==='object'));
   }
-  function record(key) {
-    const data = records()[key] || {};
+  function record(key, all=records()) {
+    const data = all[key] || {};
     return {progress:percent(data.progress),position:percent(data.position),
       note:typeof data.note==='string' ? data.note : '',updated:Number(data.updated)||0};
   }
   function update(key,patch) {
     const all = records();
-    all[key] = {...record(key), updated:Date.now(), ...patch};
+    all[key] = {...record(key,all), updated:Date.now(), ...patch};
     return write(DATA,all);
   }
   function starred() {

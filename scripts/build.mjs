@@ -2,6 +2,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, r
 import { join } from 'node:path'
 import {fileURLToPath} from 'node:url'
 import '../editor/model.js'
+import { guidePages, readGuides } from './guides.mjs'
 import { feed } from './feed.mjs'
 import { getHistory, historyPage, historyCSV } from './history.mjs'
 
@@ -12,7 +13,7 @@ export function publicArchive(root=project){
 }
 const read=file=>readFileSync(file,'utf8')
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const label={papers:'论文',x:'X 技术拆解',reports:'技术报告',news:'行业前沿'}
+const label={papers:'论文',x:'X 技术拆解',posts:'技术博文',reports:'技术报告',news:'行业前沿'}
 const json=value=>JSON.stringify(value,null,2).replaceAll('<','\\u003c')
 const paragraphs=s=>s.split(/\n{2,}/).map(p=>'<p>'+escape(p).replaceAll('\n','<br>')+'</p>').join('\n')
 function card(a){
@@ -23,6 +24,7 @@ function card(a){
       <div class="copy">
         <div class="meta"><span>${escape(a.topic)}</span>${ref}</div>
         <h2><a href="${a.id}/index.html">${escape(a.title)}</a></h2>
+        ${a.history?'<div class="work">'+escape(a.original)+'</div>':''}
         <p>${escape(a.summary)}</p>
       </div>
     </article>`
@@ -77,13 +79,26 @@ export function stage(root=project,state=publicArchive(root)){
     }
     const {articles,relations}=catalog(state)
     const history=getHistory(root,{articles,relations})
+    const guides=readGuides(root,history.nodes)
+    for(const {id,body} of guidePages(guides,articles,history.relations)){
+      mkdirSync(join(target,id),{recursive:true})
+      writeFileSync(join(target,id,'index.html'),body)
+    }
+    const byId=new Map(guides.map(({article})=>[article.id,article]))
+    for(const node of history.nodes){
+      const article=byId.get(node.id)
+      node.reviewHref=article.href
+      node.question=article.title
+    }
+    const cards=[...state.articles,...byId.values()].sort((a,b)=>b.date.localeCompare(a.date))
+    const reviews=catalog({articles:cards,relations}).articles
     const timeline=join(target,'history/index.html')
     writeFileSync(join(target,'history/sources.csv'),historyCSV(history))
     writeFileSync(join(target,'history/sources.json'),json(history)+'\n')
     writeFileSync(timeline,historyPage(read(timeline),history,{articles,relations}))
     writeFileSync(join(target,'assets/history.js'),'window.HISTORY_INDEX = '+json(history)+';\n')
-    writeFileSync(join(target,'index.html'),home.replaceAll('%%HISTORY%%',String(history.nodes.length)).replace('<!-- catalog -->',()=>state.articles.map(card).join('\n')))
-    writeFileSync(join(target,'assets/catalog.js'),'window.REVIEWS = '+json(articles)+';\nwindow.ARCHIVE_RELATIONS = '+json(relations)+';\n')
+    writeFileSync(join(target,'index.html'),home.replaceAll('%%HISTORY%%',String(history.nodes.length)).replace('<!-- catalog -->',()=>cards.map(card).join('\n')))
+    writeFileSync(join(target,'assets/catalog.js'),'window.REVIEWS = '+json(reviews)+';\nwindow.ARCHIVE_RELATIONS = '+json(relations)+';\n')
     writeFileSync(join(target,'feed.xml'),feed(articles))
     writeFileSync(join(target,'.nojekyll'),'')
     return {discard,publish(){
@@ -99,5 +114,5 @@ if(import.meta.main){
   const state=publicArchive()
   stage(project,state).publish()
   const history=JSON.parse(read(join(project,'dist/history/sources.json')))
-  console.log('dist 已更新，'+state.articles.length+' 篇解读，'+history.nodes.length+' 份史料，'+(state.relations.length+history.relations.length)+' 条标注关系。')
+  console.log('dist 已更新，'+(state.articles.length+history.nodes.length)+' 篇解读，其中发展史 '+history.nodes.length+' 篇，'+(state.relations.length+history.relations.length)+' 条标注关系。')
 }

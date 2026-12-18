@@ -11,12 +11,14 @@ const ids = Array.from(catalog, article => article.id);
 test('文章、速读和深入研究入口一一对应', () => {
   const publicIds = JSON.parse(readFileSync(new URL('../content/archive.json',import.meta.url),'utf8')).articles.map(a=>a.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(publicIds.sort(), [...ids].sort());
+  const historyIds = JSON.parse(read('history/sources.json')).nodes.map(n=>n.id);
+  assert.deepEqual([...publicIds,...historyIds].sort(), [...ids].sort());
+  assert.deepEqual(Array.from(catalog).filter(a=>a.history).map(a=>a.id).sort(), historyIds.sort());
   for (const article of catalog) {
     const html = read(article.href);
     assert.equal(html.split('data-article="' + article.id + '"').length, 2, article.id);
     assert.ok(html.includes('id="' + article.deep + '"'), article.id);
-    assert.equal(new Date(article.date).toISOString().slice(0, 10), article.date);
+    assert.equal(new Date(article.date).toISOString().slice(0, article.history ? article.date.length : 10), article.date);
   }
 });
 
@@ -28,7 +30,7 @@ test('专题路线引用有效，全部上架文章都进入全站关系图', ()
   runInNewContext(read('assets/catalog.js')+'\n'+read('assets/history.js')+'\n'+read('radar/data.js')+'\n'+read('assets/network.js'),data);
   const graph = data.window.ARCHIVE_GRAPH;
   const all = new Set(Array.from(graph.nodes,n=>n.id));
-  assert.deepEqual(Array.from(graph.nodes).filter(n=>n.scope==='archive').map(n=>n.id).sort(),[...ids].sort());
+  assert.deepEqual(Array.from(graph.nodes).filter(n=>n.scope!=='radar').map(n=>n.id).sort(),[...ids].sort());
   for (const edge of graph.edges) {
     assert.ok(all.has(edge.from)&&all.has(edge.to)&&edge.from!==edge.to&&edge.reason);
   }

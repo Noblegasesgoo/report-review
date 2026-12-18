@@ -7,7 +7,9 @@
   'x/always-on-agents':{group:'智能体',demo:'lab',problem:'什么样的失败值得启动一次云端任务？'},
   'x/x-algorithm':{group:'推荐',demo:'s1',problem:'回复概率和权重如何改变帖子排序？'}
  }
- const papers=window.REVIEWS.filter(p=>entries[p.id]).map(p=>({...p,...entries[p.id]}))
+ const papers=window.REVIEWS.filter(p=>entries[p.id]||p.history).map(p=>({...p,
+    ...(entries[p.id]||{group:p.topic,problem:p.focus,demo:p.deep})
+ }))
  const bar=(name,value,max=100,suffix='%',color='#245bef')=>
   '<div>'+name+'<b>'+value+suffix+'</b><div class="track"><i style="width:'+100*value/max+'%;background:'+color+'"></i></div></div>'
  const teal='#078578'
@@ -126,7 +128,7 @@
   const type=$('type').value,q=$('search').value.toLowerCase().trim(),group=$('filter').value
   const found=papers.filter(p=>(!type||type===p.type)&&(!group||group===p.group)&&[p.name,p.title,p.original,p.problem,p.topic,p.arxiv].join(' ').toLowerCase().includes(q))
   $('count').textContent=found.length+' 项实验'
-  $('list').innerHTML=found.map(p=>'<a class="card" href="../'+p.href+'#'+p.demo+'"><span class="tag">'+({x:'X',reports:'技术报告',papers:'论文'}[p.type])+' · '+p.group+'</span><strong>'+escape(p.title)+'</strong><p>'+p.problem+'</p><small>前往演示 →</small></a>').join('')||'没有匹配项，请更换关键词或方向。'
+  $('list').innerHTML=found.map(p=>'<a class="card" href="../'+p.href+'#'+p.demo+'"><span class="tag">'+({x:'X',reports:'技术报告',posts:'技术博文',papers:'论文'}[p.type])+' · '+escape(p.group)+'</span><strong>'+escape(p.title)+'</strong><p>'+escape(p.problem)+'</p><small>前往演示 →</small></a>').join('')||'没有匹配项，请更换关键词或方向。'
  }
  $('search').oninput=search;$('filter').onchange=search;$('type').onchange=search;search()
 })()

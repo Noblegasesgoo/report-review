@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%title%% · %%original%% · 报告解读</title>
+<meta name="description" content="%%summary%%">
+<style>%%css%%</style>
+<link rel="stylesheet" href="../../assets/reading.css">
+<script defer src="../../assets/catalog.js"></script>
+<script defer src="../../assets/reading.js" data-article="history/%%slug%%"></script>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 660 370" fill="none" stroke="currentColor" aria-hidden="true">
+    <defs><path id="wave" d="M0 200 C210 385 288 -72 475 102 S735 335 780 152"/></defs>
+    <use href="#wave" transform="translate(0 0) rotate(-16.0 360 120)"/>
+    <use href="#wave" transform="translate(3 6) rotate(-14.75 360 120)"/>
+    <use href="#wave" transform="translate(6 12) rotate(-13.5 360 120)"/>
+    <use href="#wave" transform="translate(9 18) rotate(-12.25 360 120)"/>
+    <use href="#wave" transform="translate(12 24) rotate(-11.0 360 120)"/>
+    <use href="#wave" transform="translate(15 30) rotate(-9.75 360 120)"/>
+    <use href="#wave" transform="translate(18 36) rotate(-8.5 360 120)"/>
+    <use href="#wave" transform="translate(21 42) rotate(-7.25 360 120)"/>
+    <use href="#wave" transform="translate(24 48) rotate(-6.0 360 120)"/>
+    <use href="#wave" transform="translate(27 54) rotate(-4.75 360 120)"/>
+    <use href="#wave" transform="translate(30 60) rotate(-3.5 360 120)"/>
+    <use href="#wave" transform="translate(33 66) rotate(-2.25 360 120)"/>
+    <use href="#wave" transform="translate(36 72) rotate(-1.0 360 120)"/>
+    <use href="#wave" transform="translate(39 78) rotate(0.25 360 120)"/>
+    <use href="#wave" transform="translate(42 84) rotate(1.5 360 120)"/>
+    <use href="#wave" transform="translate(45 90) rotate(2.75 360 120)"/>
+    <use href="#wave" transform="translate(48 96) rotate(4.0 360 120)"/>
+    <use href="#wave" transform="translate(51 102) rotate(5.25 360 120)"/>
+    <use href="#wave" transform="translate(54 108) rotate(6.5 360 120)"/>
+    <use href="#wave" transform="translate(57 114) rotate(7.75 360 120)"/>
+    <use href="#wave" transform="translate(60 120) rotate(9.0 360 120)"/>
+    <use href="#wave" transform="translate(63 126) rotate(10.25 360 120)"/>
+    <use href="#wave" transform="translate(66 132) rotate(11.5 360 120)"/>
+    <use href="#wave" transform="translate(69 138) rotate(12.75 360 120)"/>
+    <use href="#wave" transform="translate(72 144) rotate(14.0 360 120)"/>
+    <use href="#wave" transform="translate(75 150) rotate(15.25 360 120)"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow"><a href="../index.html#%%slug%%">大语言模型发展史</a> / %%label%% · %%topic%% <time>%%date%%</time></div>
+    <h1>%%title%%</h1>
+    <a class="original" href="%%source%%" target="_blank" rel="noopener noreferrer">%%original%% ↗</a>
+    <p class="lead">%%summary%%</p>
+    <div class="tags">%%tags%%</div>
+  </div>
+</header>
+<nav aria-label="文章导航"><div class="wrap">
+  <a href="../../index.html">← 解读目录</a>
+  <div class="chapters"><a href="#method">原理</a><a href="#experiment">动手试</a><a href="#evidence">原文依据</a><a href="#limits">边界</a><a href="#related">关联阅读</a></div>
+</div></nav>
+<main class="wrap">
+  <section id="method">
+    <h2><span>01</span>拆开看</h2>
+    <p>%%method%%</p>
+  </section>
+  <section id="experiment">
+    <h2><span>02</span>动手试一试</h2>
+    <p class="caption">教学示例，情境与数据为讲解而设。</p>
+    <div class="example">
+      <h3>%%scenario%%</h3>
+      <div id="switches" role="group" aria-label="选择对照方式" hidden>%%choices%%<button type="button" aria-pressed="false" aria-controls="outcome-0 outcome-1">并排看</button></div>
+      <div class="outcomes" aria-live="polite">%%outcomes%%</div>
+    </div>
+    %%lab%%
+  </section>
+  <section id="evidence">
+    <h2><span>03</span>%%evidenceTitle%%</h2>
+    <p>%%evidence%%</p>
+    <a class="reference" href="%%source%%" rel="noopener noreferrer" target="_blank"><small>查看原文 · %%host%% · %%date%%</small>%%original%% ↗</a>
+  </section>
+  <section id="limits">
+    <h2><span>04</span>结论的适用边界</h2>
+    <p>%%limits%%</p>
+  </section>
+  <section id="related">
+    <h2><span>05</span>关联阅读</h2>
+    <div class="bar-head"><p>共 %%linkCount%% 条关联</p><a href="../../topology/index.html#history/%%slug%%">在关系图中查看 →</a></div>
+    <ul>%%related%%</ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html#%%slug%%">← 回到时间线</a><a href="#">回到顶部 ↑</a></footer>
+<script>%%js%%</script>
+</body>
+</html>
