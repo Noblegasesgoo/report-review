@@ -396,6 +396,14 @@ window.RADAR = {
     },
     {
       "source": "hf",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "date": "2026-12-18",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "hf",
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
       "date": "2026-12-17",
       "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
