@@ -3,7 +3,7 @@
   const header = document.getElementById('site-header');
   if (!header) return;
   const root = new URL('../', document.currentScript.src);
-  const pages = [['','解读目录'],['radar','前沿雷达'],['graph','知识图谱'],['paths','学习路线'],['lab','实验室'],['compare','论文对比']];
+  const pages = [['','解读目录'],['history','模型史'],['radar','前沿雷达'],['topology','关系图'],['graph','主题图谱'],['paths','学习路线'],['lab','实验室'],['compare','论文对比']];
   const current = new URL(location.href).pathname.replace(/index\.html$/, '');
   function attrs(section) {
     const url = new URL((section ? section + '/' : '') + 'index.html',root);

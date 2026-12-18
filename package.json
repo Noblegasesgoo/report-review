@@ -1,0 +1,11 @@
+{
+  "name": "report-review",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.2.0" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node scripts/radar.mjs --check && node --test scripts/*.test.mjs",
+    "radar": "node scripts/radar.mjs && node scripts/build.mjs"
+  }
+}

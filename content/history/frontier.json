@@ -1,0 +1,1318 @@
+[
+  {
+    "slug": "deepseek-r1",
+    "date": "2025-01-22",
+    "type": "reports",
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "source": "https://arxiv.org/abs/2501.12948",
+    "topic": "推理",
+    "tags": [
+      "强化学习",
+      "可验证奖励",
+      "蒸馏"
+    ],
+    "summary": "对比直接强化学习的 R1-Zero 与引入冷启动数据的 R1，并用推理样本训练较小的稠密模型。",
+    "related": [
+      {
+        "to": "kimi-k15",
+        "kind": "训练对照",
+        "reason": "两份报告都扩大强化学习规模，可以对照长推理轨迹的生成与筛选方式。"
+      }
+    ]
+  },
+  {
+    "slug": "kimi-k15",
+    "date": "2025-01-22",
+    "type": "reports",
+    "title": "Kimi k1.5: Scaling Reinforcement Learning with LLMs",
+    "source": "https://arxiv.org/abs/2501.12599",
+    "topic": "推理",
+    "tags": [
+      "强化学习",
+      "长思维链",
+      "多模态"
+    ],
+    "summary": "把长上下文强化学习用于文本与视觉推理，并研究如何把长推理过程中的能力转移给短回答。",
+    "related": [
+      {
+        "to": "s1-scaling",
+        "kind": "预算对照",
+        "reason": "一个把长推理压缩成短回答，一个直接在生成时控制思考长度。"
+      }
+    ]
+  },
+  {
+    "slug": "hle",
+    "date": "2025-01-24",
+    "type": "papers",
+    "title": "Humanity's Last Exam",
+    "source": "https://arxiv.org/abs/2501.14249",
+    "topic": "评测",
+    "tags": [
+      "专家命题",
+      "跨学科",
+      "多模态"
+    ],
+    "summary": "由各学科专家设计难以直接检索答案的问题，包含纯文本与图文题，同时考察答题准确率和置信度。",
+    "related": [
+      {
+        "to": "supergpqa",
+        "kind": "评测对照",
+        "reason": "比较专家出题与大规模学科题库在问题难度、覆盖面和评分方式上的取舍。"
+      }
+    ]
+  },
+  {
+    "slug": "sft-rl",
+    "date": "2025-01-28",
+    "type": "papers",
+    "title": "SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training",
+    "source": "https://arxiv.org/abs/2501.17161",
+    "topic": "对齐",
+    "tags": [
+      "监督微调",
+      "强化学习",
+      "泛化"
+    ],
+    "summary": "在纸牌计算和视觉导航等受控任务里，比较监督微调与强化学习面对规则变化时的泛化表现。",
+    "related": [
+      {
+        "to": "rl-capacity",
+        "kind": "实验对照",
+        "reason": "一个改变任务规则观察迁移，另一个增加采样次数探查基础模型已有的解题能力。"
+      }
+    ]
+  },
+  {
+    "slug": "s1-scaling",
+    "date": "2025-01-31",
+    "type": "papers",
+    "title": "s1: Simple test-time scaling",
+    "source": "https://arxiv.org/abs/2501.19393",
+    "topic": "推理",
+    "tags": [
+      "推理预算",
+      "数据筛选",
+      "监督微调"
+    ],
+    "summary": "筛选一千个训练样例做监督微调，并在推理时通过提前结束或延长思考来调节计算预算。",
+    "related": [
+      {
+        "to": "limo",
+        "kind": "数据对照",
+        "reason": "两项研究都尝试少量示范，比较样本筛选标准和推理长度控制的作用。"
+      }
+    ]
+  },
+  {
+    "slug": "deep-research",
+    "date": "2025-02-02",
+    "type": "posts",
+    "title": "Introducing deep research",
+    "source": "https://openai.com/index/introducing-deep-research/",
+    "topic": "智能体",
+    "tags": [
+      "多步检索",
+      "引用溯源"
+    ],
+    "summary": "OpenAI 将多轮网页搜索、资料分析和带出处的报告整合成可委派的研究任务。",
+    "related": [
+      {
+        "to": "multi-research",
+        "kind": "系统对照",
+        "reason": "比较单个研究任务的检索过程与多个子任务并行查证的分工。"
+      }
+    ]
+  },
+  {
+    "slug": "vibe-coding",
+    "date": "2025-02-02",
+    "type": "x",
+    "title": "Andrej Karpathy 谈 Vibe Coding",
+    "source": "https://x.com/karpathy/status/1886192184808149383",
+    "topic": "工程",
+    "tags": [
+      "自然语言编程",
+      "快速原型"
+    ],
+    "summary": "Karpathy 用 Vibe Coding 描述一种主要通过自然语言表达需求、观察运行结果并持续试改的原型开发方式。",
+    "related": [
+      {
+        "to": "claude37",
+        "kind": "场景对照",
+        "reason": "把开发者描述的交互习惯与终端编程工具提供的代码修改能力对照起来。"
+      }
+    ]
+  },
+  {
+    "slug": "limo",
+    "date": "2025-02-05",
+    "type": "papers",
+    "title": "LIMO: Less is More for Reasoning",
+    "source": "https://arxiv.org/abs/2502.03387",
+    "topic": "推理",
+    "tags": [
+      "数学推理",
+      "示范筛选"
+    ],
+    "summary": "用少量精心筛选的数学解题示范微调模型，研究示范质量与模型已有知识如何共同影响表现。",
+    "related": [
+      {
+        "to": "deepseek-r1",
+        "kind": "方法对照",
+        "reason": "比较精选解题示范与可验证奖励分别向模型提供哪些学习信号。"
+      }
+    ]
+  },
+  {
+    "slug": "llada",
+    "date": "2025-02-14",
+    "type": "papers",
+    "title": "Large Language Diffusion Models",
+    "source": "https://arxiv.org/abs/2502.09992",
+    "topic": "语言建模",
+    "tags": [
+      "扩散模型",
+      "掩码预测",
+      "预训练"
+    ],
+    "summary": "LLaDA 通过随机掩码和反复去噪生成文本，展示扩散模型如何进行语言预训练和指令微调。",
+    "related": [
+      {
+        "to": "spec-spec",
+        "kind": "生成对照",
+        "reason": "前者改变文本生成次序，后者保留自回归验证并让草稿生成提前进行。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen25-vl",
+    "date": "2025-02-19",
+    "type": "reports",
+    "title": "Qwen2.5-VL Technical Report",
+    "source": "https://arxiv.org/abs/2502.13923",
+    "topic": "多模态",
+    "tags": [
+      "视觉语言",
+      "文档解析",
+      "视频理解"
+    ],
+    "summary": "引入动态分辨率与动态帧率处理，覆盖图像定位、文档解析和长视频时间定位。",
+    "related": [
+      {
+        "to": "qwen3-vl",
+        "kind": "版本演进",
+        "reason": "对照两代模型如何表示视频时间、处理长图文序列和定位目标。"
+      }
+    ]
+  },
+  {
+    "slug": "supergpqa",
+    "date": "2025-02-20",
+    "type": "papers",
+    "title": "SuperGPQA: Scaling LLM Evaluation across 285 Graduate Disciplines",
+    "source": "https://arxiv.org/abs/2502.14739",
+    "topic": "评测",
+    "tags": [
+      "研究生考试",
+      "跨学科",
+      "多项选择"
+    ],
+    "summary": "构建覆盖 285 个研究生学科的选择题评测，便于分学科考察模型的专业知识。",
+    "related": [
+      {
+        "to": "leaderboard-illusion",
+        "kind": "评测对照",
+        "reason": "学科题库有明确答案，偏好榜单依靠用户比较。两者对题目分布的敏感性不同。"
+      }
+    ]
+  },
+  {
+    "slug": "claude37",
+    "date": "2025-02-24",
+    "type": "posts",
+    "title": "Claude 3.7 Sonnet and Claude Code",
+    "source": "https://www.anthropic.com/news/claude-3-7-sonnet",
+    "topic": "推理",
+    "tags": [
+      "混合推理",
+      "编程助手"
+    ],
+    "summary": "Anthropic 在同一模型中提供普通回答与延长思考两种模式，并推出终端编程工具 Claude Code 的研究预览。",
+    "related": [
+      {
+        "to": "codex-cloud",
+        "kind": "产品对照",
+        "reason": "比较终端中的交互式编程与在远端沙箱里异步完成任务的工作流。"
+      }
+    ]
+  },
+  {
+    "slug": "search-r1",
+    "date": "2025-03-12",
+    "type": "papers",
+    "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+    "source": "https://arxiv.org/abs/2503.09516",
+    "topic": "检索增强",
+    "tags": [
+      "搜索引擎",
+      "强化学习",
+      "多步检索"
+    ],
+    "summary": "让模型在推理过程中主动调用搜索引擎，并通过强化学习练习何时发出查询、如何利用检索结果。",
+    "related": [
+      {
+        "to": "deep-research",
+        "kind": "系统对照",
+        "reason": "对照训练时的搜索反馈与产品中多轮浏览、引用来源的完整任务流程。"
+      }
+    ]
+  },
+  {
+    "slug": "dapo",
+    "date": "2025-03-18",
+    "type": "papers",
+    "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+    "source": "https://arxiv.org/abs/2503.14476",
+    "topic": "推理",
+    "tags": [
+      "强化学习",
+      "动态采样",
+      "长回答"
+    ],
+    "summary": "公开大规模推理强化学习的训练方案，讨论动态采样、非对称裁剪和超长回答处理等实现细节。",
+    "related": [
+      {
+        "to": "deepseek-r1",
+        "kind": "训练对照",
+        "reason": "从 R1 的整体训练路线深入到长回答训练中如何稳定更新策略。"
+      }
+    ]
+  },
+  {
+    "slug": "gemma3",
+    "date": "2025-03-25",
+    "type": "reports",
+    "title": "Gemma 3 Technical Report",
+    "source": "https://arxiv.org/abs/2503.19786",
+    "topic": "多模态",
+    "tags": [
+      "开放权重",
+      "局部注意力",
+      "视觉语言"
+    ],
+    "summary": "介绍从 1B 到 27B 的模型系列，结合局部与全局注意力降低长上下文成本，较大版本支持图像输入。",
+    "related": [
+      {
+        "to": "gemma4",
+        "kind": "版本演进",
+        "reason": "比较两代开放权重模型面向不同设备和输入模态的配置选择。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen25-omni",
+    "date": "2025-03-26",
+    "type": "reports",
+    "title": "Qwen2.5-Omni Technical Report",
+    "source": "https://arxiv.org/abs/2503.20215",
+    "topic": "多模态",
+    "tags": [
+      "语音生成",
+      "实时交互",
+      "音视频"
+    ],
+    "summary": "用 Thinker 和 Talker 分担内容推理与语音生成，让同一系统处理文字、图像、音频和视频输入。",
+    "related": [
+      {
+        "to": "qwen3-omni",
+        "kind": "版本演进",
+        "reason": "对照两代系统如何在理解语义的同时减少语音输出等待。"
+      }
+    ]
+  },
+  {
+    "slug": "paperbench",
+    "date": "2025-04-02",
+    "type": "papers",
+    "title": "PaperBench: Evaluating AI's Ability to Replicate AI Research",
+    "source": "https://arxiv.org/abs/2504.01848",
+    "topic": "评测",
+    "tags": [
+      "论文复现",
+      "智能体",
+      "自动评分"
+    ],
+    "summary": "把机器学习论文复现拆成可独立评分的任务，检查智能体能否写出代码、运行实验并复现结果。",
+    "related": [
+      {
+        "to": "nanochat-round1",
+        "kind": "任务对照",
+        "reason": "复现一项既定研究与自动寻找更优训练配置，对实验记录和验收条件有不同要求。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-grm",
+    "date": "2025-04-03",
+    "type": "papers",
+    "title": "Inference-Time Scaling for Generalist Reward Modeling",
+    "source": "https://arxiv.org/abs/2504.02495",
+    "topic": "对齐",
+    "tags": [
+      "奖励模型",
+      "推理预算",
+      "偏好评估"
+    ],
+    "summary": "让奖励模型生成评判过程，再利用多个候选判断和元奖励信号改善开放回答的比较。",
+    "related": [
+      {
+        "to": "gpt5-card",
+        "kind": "评估对照",
+        "reason": "比较一般回答质量的偏好判断与安全场景中对回答边界的判断。"
+      }
+    ]
+  },
+  {
+    "slug": "toolrl",
+    "date": "2025-04-16",
+    "type": "papers",
+    "title": "ToolRL: Reward is All Tool Learning Needs",
+    "source": "https://arxiv.org/abs/2504.13958",
+    "topic": "智能体",
+    "tags": [
+      "工具调用",
+      "奖励设计",
+      "强化学习"
+    ],
+    "summary": "把工具选择和参数生成拆成可评分的环节，比较不同奖励粒度与训练安排对调用准确性的影响。",
+    "related": [
+      {
+        "to": "tools-agents",
+        "kind": "工程对照",
+        "reason": "一边改变模型收到的奖励，另一边改变工具接口，分别定位调用失败的原因。"
+      }
+    ]
+  },
+  {
+    "slug": "o3-o4",
+    "date": "2025-04-16",
+    "type": "posts",
+    "title": "Introducing OpenAI o3 and o4-mini",
+    "source": "https://openai.com/index/introducing-o3-and-o4-mini/",
+    "topic": "推理",
+    "tags": [
+      "工具调用",
+      "视觉推理"
+    ],
+    "summary": "把网页搜索、代码执行和图像分析纳入推理过程，由模型选择何时组合工具完成问题。",
+    "related": [
+      {
+        "to": "toolrl",
+        "kind": "方法对照",
+        "reason": "从产品演示里的工具选择，追问训练时怎样给选工具和写参数分别打分。"
+      }
+    ]
+  },
+  {
+    "slug": "rl-capacity",
+    "date": "2025-04-18",
+    "type": "papers",
+    "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+    "source": "https://arxiv.org/abs/2504.13837",
+    "topic": "推理",
+    "tags": [
+      "强化学习",
+      "多次采样",
+      "能力边界"
+    ],
+    "summary": "通过增加每道题的采样次数，检验可验证奖励强化学习究竟提高了正确答案的出现概率，还是扩大了可解题目范围。",
+    "related": [
+      {
+        "to": "dapo",
+        "kind": "评测对照",
+        "reason": "把训练后的单次答对率和多次采样能否找到解分开看，能更细致地解读强化学习收益。"
+      }
+    ]
+  },
+  {
+    "slug": "leaderboard-illusion",
+    "date": "2025-04-29",
+    "type": "papers",
+    "title": "The Leaderboard Illusion",
+    "source": "https://arxiv.org/abs/2504.20879",
+    "topic": "评测",
+    "tags": [
+      "人类偏好",
+      "榜单偏差",
+      "可复现性"
+    ],
+    "summary": "分析公开竞技榜中模型提交、测试机会和数据获取差异，讨论这些差异如何影响名次的可比性。",
+    "related": [
+      {
+        "to": "hle",
+        "kind": "评测对照",
+        "reason": "将人类偏好排名与专家题目的客观得分对读，辨别各自能够支持的能力判断。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen3",
+    "date": "2025-05-14",
+    "type": "reports",
+    "title": "Qwen3 Technical Report",
+    "source": "https://arxiv.org/abs/2505.09388",
+    "topic": "推理",
+    "tags": [
+      "开放权重",
+      "混合推理",
+      "混合专家"
+    ],
+    "summary": "介绍稠密与混合专家模型，允许同一模型切换思考和非思考模式，并调节推理预算。",
+    "related": [
+      {
+        "to": "claude37",
+        "kind": "机制对照",
+        "reason": "两套系统都提供快速回答与延长思考的选择，比较开发者能控制的预算参数。"
+      }
+    ]
+  },
+  {
+    "slug": "codex-cloud",
+    "date": "2025-05-16",
+    "type": "posts",
+    "title": "Introducing Codex",
+    "source": "https://openai.com/index/introducing-codex/",
+    "topic": "工程",
+    "tags": [
+      "编程智能体",
+      "沙箱",
+      "并行任务"
+    ],
+    "summary": "把代码仓库装入隔离云端环境，让多个编程任务并行运行，并通过测试记录和代码差异供人检查。",
+    "related": [
+      {
+        "to": "cloud-fleet",
+        "kind": "场景延伸",
+        "reason": "把一次远程代码修改扩展到多项并发工作，比较任务拆分和审查成本。"
+      }
+    ]
+  },
+  {
+    "slug": "bagel",
+    "date": "2025-05-20",
+    "type": "papers",
+    "title": "Emerging Properties in Unified Multimodal Pretraining",
+    "source": "https://arxiv.org/abs/2505.14683",
+    "topic": "多模态",
+    "tags": [
+      "图像生成",
+      "视觉理解",
+      "统一预训练"
+    ],
+    "summary": "BAGEL 在统一框架中联合学习多模态理解与生成，研究交错图文和视频数据对图像编辑等能力的影响。",
+    "related": [
+      {
+        "to": "qwen25-vl",
+        "kind": "能力对照",
+        "reason": "区分模型理解图中内容、指出区域以及按指令生成新画面所需要的训练目标。"
+      }
+    ]
+  },
+  {
+    "slug": "multi-research",
+    "date": "2025-06-13",
+    "type": "posts",
+    "title": "How we built our multi-agent research system",
+    "source": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "topic": "智能体",
+    "tags": [
+      "多智能体",
+      "研究助手",
+      "任务分解"
+    ],
+    "summary": "Anthropic 介绍如何让主智能体拆解问题、安排子智能体并行搜索，再整合证据，同时分析协调与令牌成本。",
+    "related": [
+      {
+        "to": "tools-agents",
+        "kind": "工程延伸",
+        "reason": "子任务能否顺利检索，取决于每个智能体看到的工具接口和返回结果。"
+      }
+    ]
+  },
+  {
+    "slug": "gemini25",
+    "date": "2025-07-07",
+    "type": "reports",
+    "title": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities",
+    "source": "https://arxiv.org/abs/2507.06261",
+    "topic": "多模态",
+    "tags": [
+      "长上下文",
+      "推理",
+      "智能体"
+    ],
+    "summary": "技术报告介绍 Gemini 2.5 Pro 和 Flash，分别讨论长上下文、多模态推理与工具使用的评测。",
+    "related": [
+      {
+        "to": "gemini3",
+        "kind": "版本演进",
+        "reason": "沿着图文理解、推理和工具操作三条线对照模型报告与下一代产品演示。"
+      }
+    ]
+  },
+  {
+    "slug": "cot-monitor",
+    "date": "2025-07-15",
+    "type": "papers",
+    "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety",
+    "source": "https://arxiv.org/abs/2507.11473",
+    "topic": "对齐",
+    "tags": [
+      "思维链",
+      "可监测性",
+      "安全评测"
+    ],
+    "summary": "讨论通过观察模型思维链识别异常行为的机会与限制，指出训练方式可能改变推理过程的可监测性。",
+    "related": [
+      {
+        "to": "gpt55-card",
+        "kind": "安全评测",
+        "reason": "从思维链能暴露什么风险出发，查看系统卡怎样组织部署前的行为评估。"
+      }
+    ]
+  },
+  {
+    "slug": "kimi-k2",
+    "date": "2025-07-28",
+    "type": "reports",
+    "title": "Kimi K2: Open Agentic Intelligence",
+    "source": "https://arxiv.org/abs/2507.20534",
+    "topic": "智能体",
+    "tags": [
+      "混合专家",
+      "工具调用",
+      "开放权重"
+    ],
+    "summary": "介绍万亿级总参数的混合专家模型，使用 MuonClip 优化器稳定训练，并合成多步工具交互轨迹。",
+    "related": [
+      {
+        "to": "kimi-k25",
+        "kind": "版本演进",
+        "reason": "比较纯文本工具调用与加入视觉输入、多智能体协作后的任务组织方式。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt5-card",
+    "date": "2025-08-07",
+    "type": "reports",
+    "title": "GPT-5 System Card",
+    "source": "https://openai.com/index/gpt-5-system-card/",
+    "topic": "对齐",
+    "tags": [
+      "模型路由",
+      "安全评测",
+      "安全回答"
+    ],
+    "summary": "系统卡说明实时路由如何在快速回答与深度推理之间选择，并介绍如何在遵守安全边界时尽量保留有用信息。",
+    "related": [
+      {
+        "to": "gpt55-card",
+        "kind": "版本演进",
+        "reason": "对照两份系统卡评估的风险类型、测试方法与部署措施。"
+      }
+    ]
+  },
+  {
+    "slug": "glm45",
+    "date": "2025-08-08",
+    "type": "reports",
+    "title": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+    "source": "https://arxiv.org/abs/2508.06471",
+    "topic": "智能体",
+    "tags": [
+      "混合专家",
+      "编程",
+      "推理"
+    ],
+    "summary": "GLM-4.5 将智能体、推理与编程作为联合训练目标，介绍不同规模混合专家模型的训练和评测。",
+    "related": [
+      {
+        "to": "glm5",
+        "kind": "版本演进",
+        "reason": "从单项代码与工具任务，追踪到跨多个步骤完成软件工程工作的评测。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt-oss",
+    "date": "2025-08-08",
+    "type": "reports",
+    "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+    "source": "https://arxiv.org/abs/2508.10925",
+    "topic": "模型架构",
+    "tags": [
+      "开放权重",
+      "混合专家",
+      "推理预算"
+    ],
+    "summary": "模型卡说明 120B 与 20B 两款开放权重模型的混合专家架构、推理强度设置、工具调用格式及安全评测。",
+    "related": [
+      {
+        "to": "olmo3",
+        "kind": "开放程度",
+        "reason": "对照权重、训练代码、数据与各阶段检查点分别开放到了哪一步。"
+      }
+    ]
+  },
+  {
+    "slug": "tools-agents",
+    "date": "2025-09-11",
+    "type": "posts",
+    "title": "Writing effective tools for AI agents",
+    "source": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+    "topic": "工程",
+    "tags": [
+      "工具设计",
+      "评测",
+      "上下文管理"
+    ],
+    "summary": "用真实任务评测工具接口，讨论怎样划分工具职责、设计参数和限制返回内容，让智能体少走弯路。",
+    "related": [
+      {
+        "to": "context-engineering",
+        "kind": "工程延伸",
+        "reason": "工具返回的数据会占用模型上下文，比较源头裁剪与后续压缩的区别。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-omni",
+    "date": "2025-09-22",
+    "type": "reports",
+    "title": "Qwen3-Omni Technical Report",
+    "source": "https://arxiv.org/abs/2509.17765",
+    "topic": "多模态",
+    "tags": [
+      "实时语音",
+      "混合专家",
+      "音视频"
+    ],
+    "summary": "采用混合专家结构处理跨模态理解和语音输出，并通过多码本预测与流式合成降低首包等待。",
+    "related": [
+      {
+        "to": "qwen3-vl",
+        "kind": "模型分工",
+        "reason": "比较实时语音输出与长视频视觉理解对时间表示和延迟的不同要求。"
+      }
+    ]
+  },
+  {
+    "slug": "context-engineering",
+    "date": "2025-09-29",
+    "type": "posts",
+    "title": "Effective context engineering for AI agents",
+    "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "topic": "工程",
+    "tags": [
+      "上下文管理",
+      "记忆",
+      "任务分解"
+    ],
+    "summary": "整理智能体长任务中的信息选择策略，包括按需检索、压缩历史、外部笔记和子智能体分工。",
+    "related": [
+      {
+        "to": "long-harness",
+        "kind": "工程演进",
+        "reason": "把信息筛选原则落实为跨会话的进度记录、功能清单和验证流程。"
+      }
+    ]
+  },
+  {
+    "slug": "agentic-context",
+    "date": "2025-10-06",
+    "type": "papers",
+    "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+    "source": "https://arxiv.org/abs/2510.04618",
+    "topic": "智能体",
+    "tags": [
+      "上下文管理",
+      "经验积累",
+      "反思"
+    ],
+    "summary": "ACE 把上下文当作可更新的操作手册，通过生成、反思和整理保留任务经验，减少整段重写时的信息丢失。",
+    "related": [
+      {
+        "to": "context-engineering",
+        "kind": "方法对照",
+        "reason": "将工程中筛选上下文的原则，与自动更新操作手册的具体流程逐步对照。"
+      }
+    ]
+  },
+  {
+    "slug": "skills",
+    "date": "2025-10-16",
+    "type": "posts",
+    "title": "Introducing Agent Skills",
+    "source": "https://www.anthropic.com/news/skills",
+    "topic": "智能体",
+    "tags": [
+      "按需加载",
+      "工具设计",
+      "工作流"
+    ],
+    "summary": "把领域指令、脚本和参考资料封装为技能，在任务需要时加载相关内容，便于复用工作流程。",
+    "related": [
+      {
+        "to": "context-engineering",
+        "kind": "设计对照",
+        "reason": "技能按需展开是上下文管理的一种具体做法，可以对照哪些资料应常驻、哪些可以延迟加载。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-ocr",
+    "date": "2025-10-21",
+    "type": "papers",
+    "title": "DeepSeek-OCR: Contexts Optical Compression",
+    "source": "https://arxiv.org/abs/2510.18234",
+    "topic": "多模态",
+    "tags": [
+      "文档解析",
+      "视觉压缩",
+      "长上下文"
+    ],
+    "summary": "把长文本渲染成图像并编码为视觉令牌，研究不同压缩比例下文字还原的准确度。",
+    "related": [
+      {
+        "to": "qwen25-vl",
+        "kind": "文档对照",
+        "reason": "一边关心页面文字能压缩到多短，一边关心文档中的布局与目标位置能否读准。"
+      }
+    ]
+  },
+  {
+    "slug": "gemini3",
+    "date": "2025-11-18",
+    "type": "posts",
+    "title": "Introducing Gemini 3",
+    "source": "https://blog.google/products/gemini/gemini-3/",
+    "topic": "多模态",
+    "tags": [
+      "推理",
+      "视觉理解",
+      "智能体"
+    ],
+    "summary": "Google 公布 Gemini 3 的多模态推理和编程能力，并通过交互式界面生成、开发工具等展示模型的应用方式。",
+    "related": [
+      {
+        "to": "gemini4-neon",
+        "kind": "版本演进",
+        "reason": "对照从交互演示到生产任务，展示与评测对完成时间提出的不同要求。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-vl",
+    "date": "2025-11-26",
+    "type": "reports",
+    "title": "Qwen3-VL Technical Report",
+    "source": "https://arxiv.org/abs/2511.21631",
+    "topic": "多模态",
+    "tags": [
+      "视觉语言",
+      "长上下文",
+      "时间定位"
+    ],
+    "summary": "介绍长图文上下文、跨层视觉特征融合与视频时间戳表示，覆盖文档理解和视觉智能体任务。",
+    "related": [
+      {
+        "to": "kimi-k25",
+        "kind": "能力对照",
+        "reason": "从长视频和界面理解进一步比较如何把视觉线索转成操作步骤。"
+      }
+    ]
+  },
+  {
+    "slug": "long-harness",
+    "date": "2025-11-26",
+    "type": "posts",
+    "title": "Effective harnesses for long-running agents",
+    "source": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+    "topic": "工程",
+    "tags": [
+      "跨会话",
+      "自动测试",
+      "编程智能体"
+    ],
+    "summary": "用初始化智能体准备环境，再让后续会话逐项实现功能，借助进度文件、版本记录和端到端测试恢复任务状态。",
+    "related": [
+      {
+        "to": "harness-engineering",
+        "kind": "工程演进",
+        "reason": "一篇解释不同会话如何交接，另一篇把约束和反馈落实到整个代码仓库。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-v32",
+    "date": "2025-12-02",
+    "type": "reports",
+    "title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models",
+    "source": "https://arxiv.org/abs/2512.02556",
+    "topic": "模型架构",
+    "tags": [
+      "稀疏注意力",
+      "强化学习",
+      "智能体"
+    ],
+    "summary": "通过稀疏注意力降低长上下文计算开销，并介绍大规模强化学习和智能体任务合成流程。",
+    "related": [
+      {
+        "to": "deepseek-v4",
+        "kind": "版本演进",
+        "reason": "比较两次发布如何处理长上下文成本，以及长任务中的工具调用。"
+      }
+    ]
+  },
+  {
+    "slug": "mistral3",
+    "date": "2025-12-02",
+    "type": "posts",
+    "title": "Introducing Mistral 3",
+    "source": "https://mistral.ai/news/mistral-3",
+    "topic": "模型架构",
+    "tags": [
+      "开放权重",
+      "混合专家",
+      "端侧模型"
+    ],
+    "summary": "Mistral 同时推出小型 Ministral 3 系列和采用混合专家架构的 Large 3，覆盖本地设备与大型部署场景。",
+    "related": [
+      {
+        "to": "gemma4",
+        "kind": "部署对照",
+        "reason": "比较开放模型家族如何在设备内存、模型规模与可用能力之间作取舍。"
+      }
+    ]
+  },
+  {
+    "slug": "olmo3",
+    "date": "2025-12-15",
+    "type": "reports",
+    "title": "Olmo 3",
+    "source": "https://arxiv.org/abs/2512.13961",
+    "topic": "预训练",
+    "tags": [
+      "开放训练",
+      "训练数据",
+      "检查点"
+    ],
+    "summary": "公开 7B 与 32B 模型从预训练到后训练的多阶段流程，提供数据、代码和中间检查点，便于追踪能力形成过程。",
+    "related": [
+      {
+        "to": "sft-rl",
+        "kind": "训练对照",
+        "reason": "把阶段性检查点与受控训练实验一起看，区分监督微调和强化学习带来的变化。"
+      }
+    ]
+  },
+  {
+    "slug": "mhc",
+    "date": "2025-12-31",
+    "type": "papers",
+    "title": "mHC: Manifold-Constrained Hyper-Connections",
+    "source": "https://arxiv.org/abs/2512.24880",
+    "topic": "模型架构",
+    "tags": [
+      "残差连接",
+      "训练稳定性"
+    ],
+    "summary": "把多条残差流之间的混合矩阵约束到双随机矩阵集合，研究如何在扩展信息通路时保持深层训练稳定。",
+    "related": [
+      {
+        "to": "engram",
+        "kind": "架构对照",
+        "reason": "前者改变层间信息传递，后者增加可查表的记忆通路，观察两者各自增加的计算开销。"
+      }
+    ]
+  },
+  {
+    "slug": "agent-sdk",
+    "date": "2026-01-08",
+    "type": "x",
+    "title": "Nader Dabit 的 Claude Agent SDK 实践指南",
+    "source": "https://x.com/dabit3/status/2009131298250428923",
+    "topic": "智能体",
+    "tags": [
+      "工具调用",
+      "智能体开发"
+    ],
+    "summary": "从开发者视角介绍如何用 Claude Agent SDK 构建可调用工具执行任务的智能体。",
+    "related": [
+      {
+        "to": "skills",
+        "kind": "工程对照",
+        "reason": "比较搭建智能体执行流程与封装可复用的领域操作各自解决的问题。"
+      }
+    ]
+  },
+  {
+    "slug": "engram",
+    "date": "2026-01-12",
+    "type": "papers",
+    "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+    "source": "https://arxiv.org/abs/2601.07372",
+    "topic": "模型架构",
+    "tags": [
+      "条件记忆",
+      "稀疏计算",
+      "查表"
+    ],
+    "summary": "Engram 用可扩展的查表机制存放常见片段的表示，研究固定参数预算下如何在条件记忆和条件计算之间分配容量。",
+    "related": [
+      {
+        "to": "kimi-k2",
+        "kind": "架构对照",
+        "reason": "把按片段查记忆与按令牌选专家并列，比较两种稀疏机制激活的参数和计算量。"
+      }
+    ]
+  },
+  {
+    "slug": "kimi-k25",
+    "date": "2026-02-02",
+    "type": "reports",
+    "title": "Kimi K2.5: Visual Agentic Intelligence",
+    "source": "https://arxiv.org/abs/2602.02276",
+    "topic": "多模态",
+    "tags": [
+      "视觉编程",
+      "多智能体",
+      "开放权重"
+    ],
+    "summary": "在联合图文训练基础上扩展视觉编程与智能体能力，研究由协调模型动态分派多个子任务的协作方式。",
+    "related": [
+      {
+        "to": "multi-research",
+        "kind": "协作对照",
+        "reason": "比较训练得到的任务分派策略与研究系统中主智能体安排并行搜索的工程方案。"
+      }
+    ]
+  },
+  {
+    "slug": "harness-engineering",
+    "date": "2026-02-11",
+    "type": "posts",
+    "title": "Harness engineering: leveraging Codex in an agent-first world",
+    "source": "https://openai.com/index/harness-engineering/",
+    "topic": "工程",
+    "tags": [
+      "代码仓库",
+      "反馈循环",
+      "智能体"
+    ],
+    "summary": "OpenAI 以团队项目为例，解释如何让仓库文档、自动化检查和可观测工具承担引导编程智能体的工作。",
+    "related": [
+      {
+        "to": "vibe-coding",
+        "kind": "工程对照",
+        "reason": "比较依靠运行效果反复试改与依靠可执行约束维护长期项目各自适用的情境。"
+      }
+    ]
+  },
+  {
+    "slug": "openclaw-x",
+    "date": "2026-02-11",
+    "type": "x",
+    "title": "Nader Dabit 拆解 OpenClaw",
+    "source": "https://x.com/dabit3/status/2021387483364151451",
+    "topic": "智能体",
+    "tags": [
+      "消息入口",
+      "工具调用",
+      "智能体架构"
+    ],
+    "summary": "从消息应用、智能体和工具三者的连接方式出发，逐步解释个人智能助手怎样接收请求并执行操作。",
+    "related": [
+      {
+        "to": "agent-sdk",
+        "kind": "架构对照",
+        "reason": "对照接入消息渠道的网关和处理工具调用的开发框架分别承担哪些职责。"
+      }
+    ]
+  },
+  {
+    "slug": "glm5",
+    "date": "2026-02-17",
+    "type": "reports",
+    "title": "GLM-5: from Vibe Coding to Agentic Engineering",
+    "source": "https://arxiv.org/abs/2602.15763",
+    "topic": "智能体",
+    "tags": [
+      "软件工程",
+      "稀疏注意力",
+      "强化学习"
+    ],
+    "summary": "把评测重点扩展到长期软件工程任务，报告稀疏注意力与异步强化学习基础设施的设计。",
+    "related": [
+      {
+        "to": "harness-engineering",
+        "kind": "工程对照",
+        "reason": "将模型本身的训练改进与仓库中的测试、文档和反馈机制分开评估。"
+      }
+    ]
+  },
+  {
+    "slug": "spec-spec",
+    "date": "2026-03-03",
+    "type": "papers",
+    "title": "Speculative Speculative Decoding",
+    "source": "https://arxiv.org/abs/2603.03251",
+    "topic": "工程",
+    "tags": [
+      "投机解码",
+      "并行计算",
+      "推理延迟"
+    ],
+    "summary": "在目标模型验证当前草稿时，提前为可能的验证结果生成后续草稿，以额外计算换取更短的串行等待。",
+    "related": [
+      {
+        "to": "deepseek-v32",
+        "kind": "加速对照",
+        "reason": "一个压缩生成步骤之间的等待，另一个减少单次注意力计算涉及的候选位置。"
+      }
+    ]
+  },
+  {
+    "slug": "cloud-fleet",
+    "date": "2026-03-03",
+    "type": "x",
+    "title": "Nader Dabit 谈如何组织云端编程智能体",
+    "source": "https://x.com/dabit3/status/2028905998560436502",
+    "topic": "工程",
+    "tags": [
+      "云端执行",
+      "异步任务",
+      "团队协作"
+    ],
+    "summary": "从一次远程编程任务讲到团队同时运行多个云端智能体，关注任务分派与成果检查。",
+    "related": [
+      {
+        "to": "long-harness",
+        "kind": "实践对照",
+        "reason": "不同任务并行时如何分工，同一任务跨会话时如何交接，可以分别拆解。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt54",
+    "date": "2026-03-05",
+    "type": "posts",
+    "title": "Introducing GPT-5.4",
+    "source": "https://openai.com/index/introducing-gpt-5-4/",
+    "topic": "智能体",
+    "tags": [
+      "计算机操作",
+      "专业任务",
+      "编程"
+    ],
+    "summary": "将编码、推理和计算机操作结合，让模型能通过应用界面处理需要跨工具完成的专业任务。",
+    "related": [
+      {
+        "to": "o3-o4",
+        "kind": "能力演进",
+        "reason": "比较直接调用工具与通过屏幕和输入操作软件分别要求模型识别哪些状态。"
+      }
+    ]
+  },
+  {
+    "slug": "nanochat-round1",
+    "date": "2026-03-09",
+    "type": "x",
+    "title": "Karpathy 公布 nanochat 首轮自动研究结果",
+    "source": "https://x.com/karpathy/status/2031135152349524125",
+    "topic": "预训练",
+    "tags": [
+      "自动实验",
+      "训练预算",
+      "实验评估"
+    ],
+    "summary": "nanochat 项目的训练纪录表将这条帖子列为首轮自动研究结果，便于把自动找到的改动与前后训练纪录对照。",
+    "related": [
+      {
+        "to": "harness-engineering",
+        "kind": "实验对照",
+        "reason": "比较训练实验的固定评测指标与软件工程中的多项自动检查，观察反馈如何决定下一轮修改。"
+      }
+    ]
+  },
+  {
+    "slug": "gemma4",
+    "date": "2026-04-02",
+    "type": "posts",
+    "title": "Gemma 4",
+    "source": "https://deepmind.google/blog/gemma-4-byte-for-byte-the-most-capable-open-models/",
+    "topic": "模型架构",
+    "tags": [
+      "开放权重",
+      "端侧部署",
+      "多模态"
+    ],
+    "summary": "Google 发布面向不同算力条件的开放模型，覆盖设备端运行与更大规模的推理和多模态任务。",
+    "related": [
+      {
+        "to": "gpt-oss",
+        "kind": "部署对照",
+        "reason": "比较不同开放权重系列在输入模态和硬件要求上的定位。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt55-card",
+    "date": "2026-04-23",
+    "type": "reports",
+    "title": "GPT-5.5 System Card",
+    "source": "https://openai.com/index/gpt-5-5-system-card/",
+    "topic": "对齐",
+    "tags": [
+      "部署评测",
+      "红队测试",
+      "推理预算"
+    ],
+    "summary": "系统卡说明部署前安全评测与定向红队测试，并说明同一底层模型采用更高推理预算时，部分评估结果如何用于 Pro 版本。",
+    "related": [
+      {
+        "to": "rl-capacity",
+        "kind": "评测对照",
+        "reason": "增加推理算力可能改变成功率，比较能力实验与安全评测中怎样控制计算预算。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-v4",
+    "date": "2026-04-24",
+    "type": "posts",
+    "title": "DeepSeek V4 Preview Release",
+    "source": "https://api-docs.deepseek.com/news/news260424",
+    "topic": "模型架构",
+    "tags": [
+      "长上下文",
+      "开放权重",
+      "混合专家"
+    ],
+    "summary": "DeepSeek 推出 V4-Pro 和 V4-Flash 预览版，提供百万令牌上下文，并列出两个版本的总参数量和单次激活规模。",
+    "related": [
+      {
+        "to": "deepseek-flash1214",
+        "kind": "版本演进",
+        "reason": "比较长输入容量和长任务执行效率，区分能读多少材料与完成任务需要多久。"
+      }
+    ]
+  },
+  {
+    "slug": "opus5",
+    "date": "2026-07-24",
+    "type": "posts",
+    "title": "Introducing Claude Opus 5",
+    "source": "https://www.anthropic.com/news/claude-opus-5",
+    "topic": "智能体",
+    "tags": [
+      "软件工程",
+      "知识工作",
+      "计算机操作"
+    ],
+    "summary": "Anthropic 用软件工程、企业流程和计算机操作等任务评估模型，展示在不同成本预算下完成整项工作的表现。",
+    "related": [
+      {
+        "to": "gpt54",
+        "kind": "系统对照",
+        "reason": "对照两家报告中的计算机操作示例，确认成功标准是否覆盖多步工作流。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt6-sol",
+    "date": "2026-09-22",
+    "type": "posts",
+    "title": "Introducing GPT-6 Sol and Luna",
+    "source": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "topic": "工程",
+    "tags": [
+      "推理成本",
+      "缓存",
+      "模型分层"
+    ],
+    "summary": "将 GPT-6 系列扩展到不同速度和成本档位，介绍推理基础设施和缓存如何影响服务价格与吞吐。",
+    "related": [
+      {
+        "to": "gpt63-astra",
+        "kind": "产品对照",
+        "reason": "把低延迟与低成本的目标同长时间执行专业任务的要求并列，比较模型选择依据。"
+      }
+    ]
+  },
+  {
+    "slug": "gemini4-neon",
+    "date": "2026-11-18",
+    "type": "posts",
+    "title": "Introducing Gemini 4 Neon",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "topic": "智能体",
+    "tags": [
+      "软件工程",
+      "科学任务",
+      "端到端延迟"
+    ],
+    "summary": "Google 从软件开发、知识工作和科学分析展示模型，强调完成整个工作流程所需的时间以及执行控制。",
+    "related": [
+      {
+        "to": "opus5",
+        "kind": "评测对照",
+        "reason": "比较企业工作流中的成本和耗时指标，注意任务范围和工具环境是否一致。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt63-astra",
+    "date": "2026-12-11",
+    "type": "posts",
+    "title": "Introducing GPT-6.3 Astra",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "topic": "多模态",
+    "tags": [
+      "工程设计",
+      "视听理解",
+      "持续执行"
+    ],
+    "summary": "OpenAI 用软硬件工程、视觉设计和音频任务说明模型的综合工作能力，并介绍持续执行模式。",
+    "related": [
+      {
+        "to": "gemini4-neon",
+        "kind": "系统对照",
+        "reason": "比较两份发布说明如何衡量复杂工程任务的完成质量与执行时长。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-flash1214",
+    "date": "2026-12-14",
+    "type": "posts",
+    "title": "DeepSeek-V4.1-Flash-1214",
+    "source": "https://api-docs.deepseek.com/news/news261214",
+    "topic": "智能体",
+    "tags": [
+      "并行工具调用",
+      "长任务",
+      "工程评测"
+    ],
+    "summary": "这次更新聚焦长程任务，通过并行工具调用缩短部分任务的端到端耗时，并报告底层算子开发等工程评测。",
+    "related": [
+      {
+        "to": "multi-research",
+        "kind": "并行策略",
+        "reason": "区分同一智能体并行调用多个工具和把研究任务分派给多个智能体。"
+      }
+    ]
+  }
+]

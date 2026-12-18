@@ -11,6 +11,7 @@
  const bar=(name,value,max=100,suffix='%',color='#245bef')=>
   '<div>'+name+'<b>'+value+suffix+'</b><div class="track"><i style="width:'+100*value/max+'%;background:'+color+'"></i></div></div>'
  const teal='#078578'
+ const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const labs=[
   {
    name:'视觉剪枝',id:'rltr',anchor:'data',title:'剪掉九成视觉输入，能省多少计算？',
@@ -92,11 +93,11 @@
      '<p>每轮耗时 '+(300+cost)+' 秒，剩余 '+(budget-rounds*(300+cost))+' 秒。相比只算训练，少跑 '+(max-rounds)+' 轮。轮数只表示尝试机会，不保证指标提升。</p>'
    }
   }
- ]
+ ].filter(lab=>papers.some(p=>p.id===(lab.id.includes('/')?lab.id:'papers/'+lab.id)))
  function open(i){
   const lab=labs[i],paper=papers.find(p=>p.id===(lab.id.includes('/')?lab.id:'papers/'+lab.id))
   Array.from($('tabs').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
-  $('kind').textContent=(i?'教学模拟':'论文实测')+' · '+paper.name
+  $('kind').textContent=(paper.id!=='papers/rltr'?'教学模拟':'论文实测')+' · '+paper.name
   $('title').textContent=lab.title
   $('desc').textContent=lab.desc
   $('source').href='../'+paper.href+'#'+lab.anchor
@@ -118,13 +119,14 @@
   const btn=document.createElement('button')
   btn.textContent=name;btn.onclick=()=>open(i);$('tabs').append(btn)
  })
- open(0)
+ if(labs.length) open(0)
+ else $('desk').hidden=true
  for(const g of new Set(papers.map(p=>p.group)))$('filter').append(new Option(g))
  function search(){
   const type=$('type').value,q=$('search').value.toLowerCase().trim(),group=$('filter').value
   const found=papers.filter(p=>(!type||type===p.type)&&(!group||group===p.group)&&[p.name,p.title,p.original,p.problem,p.topic,p.arxiv].join(' ').toLowerCase().includes(q))
   $('count').textContent=found.length+' 项实验'
-  $('list').innerHTML=found.map(p=>'<a class="card" href="../'+p.href+'#'+p.demo+'"><span class="tag">'+({x:'X',reports:'技术报告',papers:'论文'}[p.type])+' · '+p.group+'</span><strong>'+p.title+'</strong><p>'+p.problem+'</p><small>前往演示 →</small></a>').join('')||'没有匹配项，请更换关键词或方向。'
+  $('list').innerHTML=found.map(p=>'<a class="card" href="../'+p.href+'#'+p.demo+'"><span class="tag">'+({x:'X',reports:'技术报告',papers:'论文'}[p.type])+' · '+p.group+'</span><strong>'+escape(p.title)+'</strong><p>'+p.problem+'</p><small>前往演示 →</small></a>').join('')||'没有匹配项，请更换关键词或方向。'
  }
  $('search').oninput=search;$('filter').onchange=search;$('type').onchange=search;search()
 })()

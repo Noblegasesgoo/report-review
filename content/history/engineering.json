@@ -1,0 +1,650 @@
+[
+  {
+    "slug": "megatron-lm",
+    "date": "2019-09-17",
+    "type": "papers",
+    "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+    "source": "https://arxiv.org/abs/1909.08053",
+    "topic": "工程",
+    "tags": [
+      "张量并行",
+      "分布式训练",
+      "模型切分"
+    ],
+    "summary": "把注意力和前馈层里的大矩阵运算拆到多张显卡上，安排通信位置，让单个模型层也能跨卡训练。",
+    "related": [
+      {
+        "to": "zero-memory",
+        "kind": "并行策略",
+        "reason": "Megatron 拆分层内计算，ZeRO 分摊训练状态。对照单卡分别少做了哪些运算、少存了哪些数据。"
+      }
+    ]
+  },
+  {
+    "slug": "zero-memory",
+    "date": "2019-10-04",
+    "type": "papers",
+    "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+    "source": "https://arxiv.org/abs/1910.02054",
+    "topic": "工程",
+    "tags": [
+      "显存优化",
+      "分布式训练",
+      "状态分片"
+    ],
+    "summary": "将优化器状态、梯度和模型参数分阶段分摊到数据并行的多个进程中，减少每张显卡重复保存的内容。",
+    "related": [
+      {
+        "to": "bloom",
+        "kind": "训练实践",
+        "reason": "把分片原理放到大规模多语模型训练中，追踪显存、跨卡通信与可用批量之间的约束。"
+      }
+    ]
+  },
+  {
+    "slug": "rmsnorm",
+    "date": "2019-10-16",
+    "type": "papers",
+    "title": "Root Mean Square Layer Normalization",
+    "source": "https://arxiv.org/abs/1910.07467",
+    "topic": "模型架构",
+    "tags": [
+      "归一化",
+      "训练效率"
+    ],
+    "summary": "直接按激活值的均方根缩放，省去减均值的步骤，研究保留尺度归一化能否维持训练稳定性。",
+    "related": [
+      {
+        "to": "llama",
+        "kind": "架构应用",
+        "reason": "对照均方根归一化的公式和它在大语言模型每个子层之前的使用位置。"
+      }
+    ]
+  },
+  {
+    "slug": "mqa",
+    "date": "2019-11-06",
+    "type": "papers",
+    "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+    "source": "https://arxiv.org/abs/1911.02150",
+    "topic": "模型架构",
+    "tags": [
+      "多查询注意力",
+      "键值缓存",
+      "访存开销"
+    ],
+    "summary": "让多个查询头共用一套键和值。逐步生成时，模型需要从显存反复读取的历史数据随之减少。",
+    "related": [
+      {
+        "to": "gqa",
+        "kind": "方法演进",
+        "reason": "对照全部查询头共享和分组共享两种设计，观察键值头数量如何改变缓存大小与模型质量。"
+      }
+    ]
+  },
+  {
+    "slug": "swiglu",
+    "date": "2020-02-12",
+    "type": "papers",
+    "title": "GLU Variants Improve Transformer",
+    "source": "https://arxiv.org/abs/2002.05202",
+    "topic": "模型架构",
+    "tags": [
+      "门控机制",
+      "前馈网络"
+    ],
+    "summary": "比较多种门控前馈层，包括让一条投影经过 Swish 激活后与另一条投影逐元素相乘的 SwiGLU。",
+    "related": [
+      {
+        "to": "llama",
+        "kind": "架构应用",
+        "reason": "对照门控前馈层的两路投影与实际模型选用的中间层宽度，分析参数预算如何分配。"
+      }
+    ]
+  },
+  {
+    "slug": "rope",
+    "date": "2021-04-20",
+    "type": "papers",
+    "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+    "source": "https://arxiv.org/abs/2104.09864",
+    "topic": "模型架构",
+    "tags": [
+      "旋转位置编码",
+      "相对位置"
+    ],
+    "summary": "按令牌所在位置旋转查询和键向量，使两者点积包含相对位置差的信息。",
+    "related": [
+      {
+        "to": "transformer-2017",
+        "kind": "位置编码",
+        "reason": "把位置加到输入向量和在注意力中旋转查询与键，会让位置信息在不同环节参与计算。"
+      }
+    ]
+  },
+  {
+    "slug": "gptq",
+    "date": "2022-10-31",
+    "type": "papers",
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "source": "https://arxiv.org/abs/2210.17323",
+    "topic": "工程",
+    "tags": [
+      "权重量化",
+      "误差补偿",
+      "低比特推理"
+    ],
+    "summary": "根据少量校准输入估算逐层量化的误差，在压缩一部分权重后调整其余权重，以减小层输出的变化。",
+    "related": [
+      {
+        "to": "awq",
+        "kind": "量化对照",
+        "reason": "一种依次补偿权重舍入误差，另一种观察输入激活后选择通道缩放，比较两者需要的校准信息。"
+      }
+    ]
+  },
+  {
+    "slug": "smoothquant",
+    "date": "2022-11-18",
+    "type": "papers",
+    "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+    "source": "https://arxiv.org/abs/2211.10438",
+    "topic": "工程",
+    "tags": [
+      "激活量化",
+      "通道缩放",
+      "整数计算"
+    ],
+    "summary": "通过等价的逐通道缩放，把一部分激活值异常大的量化难点转移到权重，使权重和激活都能使用八位整数计算。",
+    "related": [
+      {
+        "to": "llm-int8",
+        "kind": "量化对照",
+        "reason": "对比单独处理异常值与预先平滑异常通道，观察推理时是否仍需混合精度计算。"
+      }
+    ]
+  },
+  {
+    "slug": "vicuna",
+    "date": "2023-03-30",
+    "type": "posts",
+    "title": "Vicuna: An Open-Source Chatbot",
+    "source": "https://www.lmsys.org/blog/2023-03-30-vicuna/",
+    "topic": "对齐",
+    "tags": [
+      "多轮对话",
+      "监督微调",
+      "开放模型"
+    ],
+    "summary": "利用用户在 ShareGPT 分享的约七万段对话微调 LLaMA，并尝试让 GPT-4 对不同助手的回答打分。",
+    "related": [
+      {
+        "to": "stanford",
+        "kind": "数据对照",
+        "reason": "比较真实用户多轮对话与模型生成的单轮指令，观察两者分别提供了哪些上下文。"
+      }
+    ]
+  },
+  {
+    "slug": "openassistant",
+    "date": "2023-04-14",
+    "type": "papers",
+    "title": "OpenAssistant Conversations -- Democratizing Large Language Model Alignment",
+    "source": "https://arxiv.org/abs/2304.07327",
+    "topic": "对齐",
+    "tags": [
+      "众包数据",
+      "偏好标注",
+      "多语对话"
+    ],
+    "summary": "通过志愿者协作收集多语言对话树和回答排序，让研究者能从同一问题的多条回复中学习偏好。",
+    "related": [
+      {
+        "to": "vicuna",
+        "kind": "数据对照",
+        "reason": "对照用户分享的既有聊天记录与专门采集的分支对话，辨别哪些数据可以直接支持回答排序。"
+      }
+    ]
+  },
+  {
+    "slug": "evalplus",
+    "date": "2023-05-02",
+    "type": "papers",
+    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+    "source": "https://arxiv.org/abs/2305.01210",
+    "topic": "评测",
+    "tags": [
+      "代码生成",
+      "单元测试",
+      "程序正确性"
+    ],
+    "summary": "EvalPlus 用模型生成与变异方法扩充测试输入，构建 HumanEval+，揭示能通过原测试却在额外用例中出错的程序。",
+    "related": [
+      {
+        "to": "codex-2021",
+        "kind": "评测扩展",
+        "reason": "保持编程题和候选代码不变，只增加测试输入，就能检查通过率对测试覆盖面的依赖。"
+      }
+    ]
+  },
+  {
+    "slug": "ceval",
+    "date": "2023-05-15",
+    "type": "papers",
+    "title": "C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models",
+    "source": "https://arxiv.org/abs/2305.08322",
+    "topic": "评测",
+    "tags": [
+      "中文评测",
+      "考试题",
+      "学科知识"
+    ],
+    "summary": "C-Eval 按初中、高中、大学和专业等级组织中文选择题，覆盖 52 个学科，支持分难度查看模型表现。",
+    "related": [
+      {
+        "to": "mmlu-2020",
+        "kind": "评测扩展",
+        "reason": "对照英文多学科题库与按中国教育阶段组织的题库，区分语言差异和课程范围差异。"
+      }
+    ]
+  },
+  {
+    "slug": "gqa",
+    "date": "2023-05-22",
+    "type": "papers",
+    "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+    "source": "https://arxiv.org/abs/2305.13245",
+    "topic": "模型架构",
+    "tags": [
+      "分组查询",
+      "键值缓存",
+      "推理加速"
+    ],
+    "summary": "将查询头分组，让组内共享键和值，并给出从已有多头注意力检查点继续训练的转换方法。",
+    "related": [
+      {
+        "to": "deepseek-v2",
+        "kind": "缓存对照",
+        "reason": "一种减少独立键值头的数量，一种存储压缩后的潜在表示。比较每个历史令牌需要缓存什么。"
+      }
+    ]
+  },
+  {
+    "slug": "awq",
+    "date": "2023-06-01",
+    "type": "papers",
+    "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "source": "https://arxiv.org/abs/2306.00978",
+    "topic": "工程",
+    "tags": [
+      "权重量化",
+      "激活统计",
+      "端侧部署"
+    ],
+    "summary": "从校准输入的激活分布识别对结果影响较大的权重通道，借助等价缩放减轻低比特权重量化误差。",
+    "related": [
+      {
+        "to": "smoothquant",
+        "kind": "量化对照",
+        "reason": "两者都利用通道缩放，分别考察只压缩权重与同时压缩权重和激活时的优化目标。"
+      }
+    ]
+  },
+  {
+    "slug": "cmmlu",
+    "date": "2023-06-15",
+    "type": "papers",
+    "title": "CMMLU: Measuring massive multitask language understanding in Chinese",
+    "source": "https://arxiv.org/abs/2306.09212",
+    "topic": "评测",
+    "tags": [
+      "中文评测",
+      "本土知识",
+      "学科知识"
+    ],
+    "summary": "用覆盖 67 个学科的中文题目评估基础知识和推理能力，纳入需要中国文化与社会背景的内容。",
+    "related": [
+      {
+        "to": "ceval",
+        "kind": "题库对照",
+        "reason": "对照两套中文题库的学科组成和本土知识要求，判断同一模型分数差异可能来自哪里。"
+      }
+    ]
+  },
+  {
+    "slug": "position-interpolation",
+    "date": "2023-06-27",
+    "type": "papers",
+    "title": "Extending Context Window of Large Language Models via Positional Interpolation",
+    "source": "https://arxiv.org/abs/2306.15595",
+    "topic": "模型架构",
+    "tags": [
+      "长上下文",
+      "位置插值",
+      "旋转位置编码"
+    ],
+    "summary": "把更长序列的位置索引按比例压回原训练范围，配合短期微调扩展已有模型的上下文窗口。",
+    "related": [
+      {
+        "to": "rope",
+        "kind": "方法演进",
+        "reason": "从旋转角如何随位置变化入手，推导插值为何能避免直接使用训练范围以外的位置。"
+      }
+    ]
+  },
+  {
+    "slug": "webarena",
+    "date": "2023-07-25",
+    "type": "papers",
+    "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+    "source": "https://arxiv.org/abs/2307.13854",
+    "topic": "评测",
+    "tags": [
+      "网页操作",
+      "智能体",
+      "环境反馈"
+    ],
+    "summary": "搭建可复现的购物、论坛和代码托管等网站环境，根据任务完成后的实际状态判断网页智能体是否成功。",
+    "related": [
+      {
+        "to": "react",
+        "kind": "评测延伸",
+        "reason": "将推理与行动交替进行的方式放入有状态网站，检查点击和填写操作是否真正改变了目标页面。"
+      }
+    ]
+  },
+  {
+    "slug": "agentbench",
+    "date": "2023-08-07",
+    "type": "papers",
+    "title": "AgentBench: Evaluating LLMs as Agents",
+    "source": "https://arxiv.org/abs/2308.03688",
+    "topic": "评测",
+    "tags": [
+      "智能体",
+      "多步决策",
+      "交互环境"
+    ],
+    "summary": "在操作系统、数据库、网页和游戏等八类环境中测试语言模型执行多步任务的能力，并分析决策失败模式。",
+    "related": [
+      {
+        "to": "webarena",
+        "kind": "范围对照",
+        "reason": "一套评测横跨多类交互环境，另一套深入真实风格的网站，比较环境跨度与任务细节的取舍。"
+      }
+    ]
+  },
+  {
+    "slug": "longbench",
+    "date": "2023-08-28",
+    "type": "papers",
+    "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+    "source": "https://arxiv.org/abs/2308.14508",
+    "topic": "评测",
+    "tags": [
+      "长上下文",
+      "中英双语",
+      "多任务评测"
+    ],
+    "summary": "把中英文长文问答、摘要、代码补全等任务放进统一评测，检查模型在不同任务里能否利用长输入。",
+    "related": [
+      {
+        "to": "lost-middle",
+        "kind": "评测对照",
+        "reason": "把多任务得分和证据位置实验结合起来，区分能接收长输入与能稳定找出关键信息。"
+      }
+    ]
+  },
+  {
+    "slug": "yarn",
+    "date": "2023-08-31",
+    "type": "papers",
+    "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+    "source": "https://arxiv.org/abs/2309.00071",
+    "topic": "模型架构",
+    "tags": [
+      "长上下文",
+      "频率缩放",
+      "旋转位置编码"
+    ],
+    "summary": "YaRN 针对不同旋转频率选择不同程度的位置缩放，并调整注意力尺度，减少扩展长窗口所需的微调开销。",
+    "related": [
+      {
+        "to": "position-interpolation",
+        "kind": "方法演进",
+        "reason": "比较统一压缩位置索引与按频率分别调整，追踪两种方法对近邻位置分辨率的影响。"
+      }
+    ]
+  },
+  {
+    "slug": "baichuan2",
+    "date": "2023-09-19",
+    "type": "reports",
+    "title": "Baichuan 2: Open Large-scale Language Models",
+    "source": "https://arxiv.org/abs/2309.10305",
+    "topic": "预训练",
+    "tags": [
+      "中文模型",
+      "开放权重",
+      "训练检查点"
+    ],
+    "summary": "报告百川第二代 7B 与 13B 模型的语料处理、预训练和对齐方案，并提供训练中间检查点供研究。",
+    "related": [
+      {
+        "to": "qwen",
+        "kind": "模型对照",
+        "reason": "对照同期中英文模型的语料、分词和能力评测，区分基础模型与聊天版本的变化。"
+      }
+    ]
+  },
+  {
+    "slug": "streamingllm",
+    "date": "2023-09-29",
+    "type": "papers",
+    "title": "Efficient Streaming Language Models with Attention Sinks",
+    "source": "https://arxiv.org/abs/2309.17453",
+    "topic": "工程",
+    "tags": [
+      "流式推理",
+      "注意力汇聚",
+      "键值缓存"
+    ],
+    "summary": "在滑动窗口之外保留少量开头令牌的键和值，利用注意力集中到初始位置的现象稳定持续生成。",
+    "related": [
+      {
+        "to": "longbench",
+        "kind": "能力边界",
+        "reason": "滑动缓存能持续接收输入，长文问答却可能要求找回已经移出窗口的证据。"
+      }
+    ]
+  },
+  {
+    "slug": "tensorrt-llm",
+    "date": "2023-10-19",
+    "type": "posts",
+    "title": "Optimizing Inference on Large Language Models with NVIDIA TensorRT-LLM, Now Publicly Available",
+    "source": "https://developer.nvidia.com/blog/optimizing-inference-on-llms-with-tensorrt-llm-now-publicly-available/",
+    "topic": "工程",
+    "tags": [
+      "推理服务",
+      "连续批处理",
+      "量化"
+    ],
+    "summary": "NVIDIA 公开 TensorRT-LLM 推理库，说明如何让新请求在其他序列仍在生成时加入批次，并结合优化算子提高吞吐。",
+    "related": [
+      {
+        "to": "vllm",
+        "kind": "系统对照",
+        "reason": "连续批处理决定何时加入新请求，分页缓存决定怎样为变长序列分配显存。"
+      }
+    ]
+  },
+  {
+    "slug": "olmo",
+    "date": "2024-02-01",
+    "type": "reports",
+    "title": "OLMo: Accelerating the Science of Language Models",
+    "source": "https://arxiv.org/abs/2402.00838",
+    "topic": "预训练",
+    "tags": [
+      "开放训练",
+      "训练数据",
+      "可复现性"
+    ],
+    "summary": "除模型权重外，发布预训练数据、训练与评测代码、日志和中间检查点，方便复查模型怎样随训练变化。",
+    "related": [
+      {
+        "to": "olmo3",
+        "kind": "版本演进",
+        "reason": "对照两代公开材料，查看可追踪的训练过程如何从基础预训练扩展到推理和后训练阶段。"
+      }
+    ]
+  },
+  {
+    "slug": "kivi",
+    "date": "2024-02-05",
+    "type": "papers",
+    "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+    "source": "https://arxiv.org/abs/2402.02750",
+    "topic": "工程",
+    "tags": [
+      "键值缓存",
+      "低比特量化",
+      "长上下文"
+    ],
+    "summary": "观察键和值的异常值分布差异，对键按通道、对值按令牌进行低比特量化，并保留一部分近期高精度缓存。",
+    "related": [
+      {
+        "to": "vllm",
+        "kind": "缓存对照",
+        "reason": "对照降低每个缓存元素的位宽与减少显存分配碎片，两种方法节省的是不同部分的空间。"
+      }
+    ]
+  },
+  {
+    "slug": "yi",
+    "date": "2024-03-07",
+    "type": "reports",
+    "title": "Yi: Open Foundation Models by 01.AI",
+    "source": "https://arxiv.org/abs/2403.04652",
+    "topic": "预训练",
+    "tags": [
+      "中文模型",
+      "长上下文",
+      "视觉语言"
+    ],
+    "summary": "从 6B 和 34B 两个预训练模型出发，扩展对话、长上下文、增加深度以及视觉语言等多个版本。",
+    "related": [
+      {
+        "to": "baichuan2",
+        "kind": "模型对照",
+        "reason": "从基础模型规模、训练材料公开程度和后续任务版本三个角度比较两套开放模型。"
+      }
+    ]
+  },
+  {
+    "slug": "osworld",
+    "date": "2024-04-11",
+    "type": "papers",
+    "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "source": "https://arxiv.org/abs/2404.07972",
+    "topic": "评测",
+    "tags": [
+      "桌面操作",
+      "多模态智能体",
+      "执行验证"
+    ],
+    "summary": "在真实计算机环境中设置开放式任务，让智能体操作桌面应用与文件，并用执行脚本核验结果。",
+    "related": [
+      {
+        "to": "webarena",
+        "kind": "环境扩展",
+        "reason": "从浏览器内任务扩展到跨应用桌面任务，观察界面定位与结果验收需要增加哪些信息。"
+      }
+    ]
+  },
+  {
+    "slug": "swe-agent",
+    "date": "2024-05-06",
+    "type": "papers",
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "source": "https://arxiv.org/abs/2405.15793",
+    "topic": "工程",
+    "tags": [
+      "编程智能体",
+      "工具接口",
+      "软件修复"
+    ],
+    "summary": "为智能体设计浏览仓库、查找文件、编辑代码与查看反馈的专用接口，研究工具设计怎样改变软件修复表现。",
+    "related": [
+      {
+        "to": "swe-bench",
+        "kind": "任务应用",
+        "reason": "从真实仓库问题和回归测试出发，检查智能体的文件定位、修改与验证步骤是否闭合。"
+      }
+    ]
+  },
+  {
+    "slug": "tau-bench",
+    "date": "2024-06-17",
+    "type": "papers",
+    "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+    "source": "https://arxiv.org/abs/2406.12045",
+    "topic": "评测",
+    "tags": [
+      "工具调用",
+      "多轮对话",
+      "规则遵循"
+    ],
+    "summary": "让智能体在客服对话中遵循业务规则并调用工具修改数据，同时用重复运行检验成功表现是否稳定。",
+    "related": [
+      {
+        "to": "tooltalk",
+        "kind": "评测扩展",
+        "reason": "比较工具调用序列和最终业务数据两种验收方式，分析正确参数是否必然带来正确结果。"
+      }
+    ]
+  },
+  {
+    "slug": "flashinfer",
+    "date": "2025-01-02",
+    "type": "papers",
+    "title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+    "source": "https://arxiv.org/abs/2501.01005",
+    "topic": "工程",
+    "tags": [
+      "注意力算子",
+      "推理服务",
+      "动态调度"
+    ],
+    "summary": "为不同缓存布局和请求长度提供可定制的注意力算子，结合负载调度处理批次中工作量不均的问题。",
+    "related": [
+      {
+        "to": "flashattention2",
+        "kind": "系统延伸",
+        "reason": "从单次注意力计算的硬件利用率，进一步看推理服务中变长请求与缓存布局怎样影响算子设计。"
+      }
+    ]
+  },
+  {
+    "slug": "minimax-m1",
+    "date": "2025-06-16",
+    "type": "reports",
+    "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+    "source": "https://arxiv.org/abs/2506.13585",
+    "topic": "推理",
+    "tags": [
+      "混合注意力",
+      "长上下文",
+      "开放权重"
+    ],
+    "summary": "结合混合专家与闪电注意力，支持百万令牌上下文，并研究在较长推理过程中减少计算开销的方法。",
+    "related": [
+      {
+        "to": "deepseek-r1",
+        "kind": "路线对照",
+        "reason": "将推理训练与长序列计算成本分开看，比较增加思考长度时两种模型需要承担的代价。"
+      }
+    ]
+  }
+]

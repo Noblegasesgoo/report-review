@@ -1,0 +1,78 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      revision:
+        description: Main commit created by the radar job
+        required: true
+        type: string
+
+permissions: {}
+
+# Regular pushes, manual runs and radar calls share the same deployment queue.
+concurrency:
+  group: report-review-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Noblegasesgoo/report-review' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build and test static site
+        run: npm test
+      - name: Check publication directory and skip superseded commits
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f dist/index.html
+          test -f dist/feed.xml
+          test -f dist/radar/data.js
+          test -z "$(find dist -type l -print -quit)"
+          for private in editor content scripts; do
+            test ! -e "dist/$private"
+          done
+          main="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [ "$(git rev-parse HEAD)" = "$main" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer main revision supersedes this build."
+          fi
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.check.outputs.ready == 'true'
+        with:
+          path: dist/
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish tested site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

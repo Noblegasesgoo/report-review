@@ -4,14 +4,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Script, runInNewContext } from 'node:vm';
 
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const read = file => readFileSync(new URL('../dist/' + file, import.meta.url), 'utf8');
 const { REVIEWS: catalog } = runInNewContext(read('assets/catalog.js') + '\nwindow', { window: {} });
 const ids = Array.from(catalog, article => article.id);
 
 test('文章、速读和深入研究入口一一对应', () => {
-  assert.ok(ids.length);
+  const publicIds = JSON.parse(readFileSync(new URL('../content/archive.json',import.meta.url),'utf8')).articles.map(a=>a.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(Object.keys(JSON.parse(read('scripts/briefs.json'))).sort(), [...ids].sort());
+  assert.deepEqual(publicIds.sort(), [...ids].sort());
   for (const article of catalog) {
     const html = read(article.href);
     assert.equal(html.split('data-article="' + article.id + '"').length, 2, article.id);
@@ -20,22 +20,31 @@ test('文章、速读和深入研究入口一一对应', () => {
   }
 });
 
-test('图谱和路线覆盖全部文章，对读关系的两端都有匹配节点', () => {
+test('专题路线引用有效，全部上架文章都进入全站关系图', () => {
   const { topics, comparisons, bridges } = runInNewContext(
     read('graph/topics.js') + '\n;({topics, comparisons, bridges})', { window: { REVIEWS: catalog } });
   const steps = Array.from(topics).flatMap(topic => topic.steps);
-  assert.deepEqual(steps.map(step => step.article.id).sort(), [...ids].sort());
+  const data = {window:{},URL};
+  runInNewContext(read('assets/catalog.js')+'\n'+read('assets/history.js')+'\n'+read('radar/data.js')+'\n'+read('assets/network.js'),data);
+  const graph = data.window.ARCHIVE_GRAPH;
+  const all = new Set(Array.from(graph.nodes,n=>n.id));
+  assert.deepEqual(Array.from(graph.nodes).filter(n=>n.scope==='archive').map(n=>n.id).sort(),[...ids].sort());
+  for (const edge of graph.edges) {
+    assert.ok(all.has(edge.from)&&all.has(edge.to)&&edge.from!==edge.to&&edge.reason);
+  }
+  assert.equal(graph.edges.filter(e=>!e.inferred).length,data.window.ARCHIVE_RELATIONS.length+data.window.HISTORY_INDEX.relations.length);
+  assert.ok(steps.every(step=>ids.includes(step.article.id)));
   const names = new Set(steps.map(step => step.short));
   assert.equal(names.size, steps.length);
   for (const [a, b] of [...comparisons, ...bridges]) {
-    assert.ok(a !== b && names.has(a) && names.has(b), a + ' / ' + b);
+    assert.ok(a !== b, a + ' / ' + b);
   }
 });
 
-test('每篇论文均可对比，实验、结果与局限的链接指向原文章节', () => {
+test('交互论文的对比链接指向原文对应章节', () => {
   const notes = runInNewContext(read('compare/notes.js') + '\nwindow.paperNotes', { window: {} });
-  const papers = Array.from(catalog).filter(article => article.type === 'papers');
-  assert.deepEqual(Object.keys(notes).sort(), papers.map(p => p.id).sort());
+  const papers = Array.from(catalog).filter(article => article.type === 'papers' && article.legacy);
+  assert.ok(papers.every(p=>notes[p.id]));
   for (const {id, href} of papers) {
     const html = read(href);
     for (const key of ['demo', 'data', 'end']) {
@@ -46,7 +55,7 @@ test('每篇论文均可对比，实验、结果与局限的链接指向原文�
 });
 
 test('各页引用的本地样式和脚本可读，脚本语法有效', () => {
-  const tools = ['graph','paths','lab','compare','shelf','radar'];
+  const tools = ['history','topology','graph','paths','lab','compare','shelf','radar'];
   const files = ['index.html', ...tools.map(t => t + '/index.html'), ...catalog.map(a => a.href)];
   const checked = new Set();
   for (const file of files) {

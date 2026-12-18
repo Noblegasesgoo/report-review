@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>内容管理 · 报告解读</title>
+<link rel="stylesheet" href="admin.css">
+<script defer src="model.js"></script>
+<script defer src="../frontend/radar/data.js"></script>
+<script defer src="admin.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap line">
+  <strong class="brand"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M2 9 16 16V38L2 30ZM21 16 37 8V30L21 38ZM7 6 20 0 33 6 20 12Z"/></svg>报告解读</strong>
+  <span class="pill">本地管理</span>
+  <a class="push" href="https://noblegasesgoo.github.io/report-review/topology/" target="_blank" rel="noopener noreferrer">线上拓扑 ↗</a>
+ </div>
+</header>
+<main class="wrap">
+ <section class="line intro">
+  <div><h1>内容工作台</h1><p>在本机编辑。修改只保留在内存中，离开前请导出或写回。</p></div>
+  <div class="line push">
+   <input type="file" hidden accept=".json,application/json" id="file">
+   <button id="open" class="primary">导入归档</button>
+   <button id="create" class="primary" hidden>＋ 新建文章</button>
+  </div>
+ </section>
+ <section class="panel" id="intro">
+  <h2>从本地文件开始</h2>
+  <p>选择项目里的 <code>content/archive.json</code>，或打开上次保存的私有备份。</p>
+  <p>公开归档仅含上架文章及其相互关系。要保留下架文章和草稿，请另外下载私有备份，放在项目外并切勿提交。</p>
+ </section>
+ <section class="panel" id="exports" hidden>
+  <div class="line">
+   <strong id="filename"></strong>
+   <span class="pill" id="stats"></span>
+   <div class="line push">
+    <button id="backup">下载私有备份</button>
+    <button id="download">下载公开归档</button>
+    <button class="primary" id="write" hidden>写回公开归档</button>
+   </div>
+  </div>
+  <p id="storage"></p>
+  <p>私有备份包含全部内容，请保存在项目外，切勿提交。公开归档仅含上架文章及其相互关系。</p>
+ </section>
+ <div id="notice" role="status" hidden></div>
+ <section id="workspace" hidden>
+  <nav class="line" aria-label="内容管理">
+   <button data-tab="articles">文章库 <span></span></button>
+   <button data-tab="relations">手工关系 <span></span></button>
+   <button data-tab="radar">雷达候选 <span></span></button>
+  </nav>
+  <div class="line filters">
+   <input id="search" aria-label="搜索" type="search">
+   <select id="type" aria-label="筛选类型"></select>
+   <select id="topic" aria-label="筛选主题"></select>
+   <select id="status" aria-label="筛选状态">
+    <option value="">全部状态</option><option value="up">已上架</option><option value="down">草稿或已下架</option><option value="legacy">原交互文章</option>
+   </select>
+   <button id="clear">清空筛选</button>
+  </div>
+  <div class="line caption"><span id="count" role="status"></span><span id="hint"></span></div>
+  <div id="items"></div>
+ </section>
+</main>
+<dialog id="preview" aria-label="文章详情">
+ <div class="bar line"><h2>文章详情</h2><button class="push" id="done">关闭</button></div>
+ <div class="scroll" id="detail"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="heading">
+ <form id="edit">
+  <div class="bar line"><h2 id="heading"></h2><button class="push" id="close" type="button" aria-label="关闭">×</button></div>
+  <div class="scroll">
+   <fieldset id="article">
+    <div class="columns">
+     <label class="wide">标题 *<input name="title" required autofocus></label>
+     <label>类型<select name="type"></select></label>
+     <label>主题 *<input name="topic" list="topics" required placeholder="选择或输入新主题"></label>
+     <label>收录日期<input name="date" type="date"></label>
+     <label>标签<input name="tags" placeholder="用逗号分隔多个标签"></label>
+     <label class="wide">一句话摘要<textarea name="summary" rows="2"></textarea></label>
+     <label class="wide"><span id="body-label">正文</span><textarea name="body" rows="7" placeholder="输入纯文本，空行分段"></textarea></label>
+     <label>来源链接<input name="source" type="url" pattern="https://.+" placeholder="https://…"></label>
+     <label>arXiv 编号<input name="arxiv" placeholder="如 2612.10406"></label>
+    </div>
+    <details><summary>三点速读</summary>
+     <input name="brief1" aria-label="速读第一点" placeholder="第一点">
+     <input name="brief2" aria-label="速读第二点" placeholder="第二点">
+     <input name="brief3" aria-label="速读第三点" placeholder="第三点">
+    </details>
+   </fieldset>
+   <fieldset id="relation">
+    <label id="from-label">起点文章<select name="from"></select></label>
+    <label><span id="target">另一篇文章</span><select name="to"></select></label>
+    <div id="meaning">
+     <label>关系类型<input name="kind" list="kinds" placeholder="选择或输入关系"></label>
+     <label>关联理由 *<textarea name="reason" rows="3" placeholder="两篇文章的联系是什么？"></textarea></label>
+     <p id="existing"></p>
+    </div>
+   </fieldset>
+   <fieldset id="publish">
+    <label class="check"><input type="checkbox" name="published">在站点上架</label>
+    <p>取消勾选可保存草稿或下架文章，内容仍保留在文章库。</p>
+   </fieldset>
+  </div>
+  <div id="warning" role="alert" hidden></div>
+  <div class="bar line">
+   <button type="button" id="remove" class="danger">删除</button>
+
+   <button type="button" id="cancel" class="push">取消</button>
+   <button class="primary" id="save">保存</button>
+  </div>
+ </form>
+</dialog>
+<datalist id="topics"></datalist>
+<datalist id="kinds"><option>主题相关</option><option>方法对比</option><option>应用</option><option>引用</option><option>补充</option></datalist>
+</body>
+</html>

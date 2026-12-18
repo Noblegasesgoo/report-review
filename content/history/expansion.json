@@ -1,0 +1,1722 @@
+[
+  {
+    "slug": "cot",
+    "date": "2022-01-28",
+    "type": "papers",
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "source": "https://arxiv.org/abs/2201.11903",
+    "topic": "推理",
+    "tags": [
+      "思维链",
+      "示例提示"
+    ],
+    "summary": "在提示示例中写出中间推理步骤，考察大模型在算术、常识与符号推理任务上的表现。",
+    "related": [
+      {
+        "to": "self-consistency",
+        "kind": "方法演进",
+        "reason": "先看一条推理路径怎样生成，再看多条路径如何汇总成答案。"
+      }
+    ]
+  },
+  {
+    "slug": "instructgpt",
+    "date": "2022-03-04",
+    "type": "papers",
+    "title": "Training language models to follow instructions with human feedback",
+    "source": "https://arxiv.org/abs/2203.02155",
+    "topic": "对齐",
+    "tags": [
+      "指令微调",
+      "人类反馈"
+    ],
+    "summary": "以人工示范训练初始策略，用人类排序拟合奖励模型，再通过强化学习优化指令遵循。",
+    "related": [
+      {
+        "to": "chatgpt",
+        "kind": "产品演进",
+        "reason": "对照单轮指令训练与多轮对话示范的采集方式。"
+      }
+    ]
+  },
+  {
+    "slug": "self-consistency",
+    "date": "2022-03-21",
+    "type": "papers",
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "source": "https://arxiv.org/abs/2203.11171",
+    "topic": "推理",
+    "tags": [
+      "路径采样",
+      "多数投票"
+    ],
+    "summary": "采样多条推理路径并汇总最终答案，让不同推导有机会指向同一个结果。",
+    "related": [
+      {
+        "to": "tree-of-thoughts",
+        "kind": "方法对比",
+        "reason": "前者先独立求解再投票，后者在生成途中评估和筛选分支。"
+      }
+    ]
+  },
+  {
+    "slug": "chinchilla",
+    "date": "2022-03-29",
+    "type": "papers",
+    "title": "Training Compute-Optimal Large Language Models",
+    "source": "https://arxiv.org/abs/2203.15556",
+    "topic": "预训练",
+    "tags": [
+      "计算预算",
+      "缩放规律"
+    ],
+    "summary": "在固定训练计算量下比较模型大小和数据量。作者用 Chinchilla 验证了缩小参数规模、增加训练词元的方案。",
+    "related": [
+      {
+        "to": "llama",
+        "kind": "训练取舍",
+        "reason": "比较训练计算最优点和面向大量推理请求的小模型训练策略。"
+      }
+    ]
+  },
+  {
+    "slug": "palm",
+    "date": "2022-04-05",
+    "type": "papers",
+    "title": "PaLM: Scaling Language Modeling with Pathways",
+    "source": "https://arxiv.org/abs/2204.02311",
+    "topic": "预训练",
+    "tags": [
+      "分布式训练",
+      "模型扩展"
+    ],
+    "summary": "借助 Pathways 跨多个 TPU 集群训练 5400 亿参数的稠密语言模型，并评估多语言、代码和推理能力。",
+    "related": [
+      {
+        "to": "palm2",
+        "kind": "系列演进",
+        "reason": "沿两代报告查看训练语料配比和多语言能力的变化。"
+      }
+    ]
+  },
+  {
+    "slug": "hh-rlhf",
+    "date": "2022-04-12",
+    "type": "papers",
+    "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
+    "source": "https://arxiv.org/abs/2204.05862",
+    "topic": "对齐",
+    "tags": [
+      "偏好建模",
+      "无害性"
+    ],
+    "summary": "分别采集有帮助和无害两类偏好数据，研究奖励模型及强化学习如何影响助手行为。",
+    "related": [
+      {
+        "to": "constitutional-ai",
+        "kind": "方法演进",
+        "reason": "对照人类直接判断无害性与模型依据原则提供反馈的流程。"
+      }
+    ]
+  },
+  {
+    "slug": "flamingo",
+    "date": "2022-04-29",
+    "type": "papers",
+    "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+    "source": "https://arxiv.org/abs/2204.14198",
+    "topic": "多模态",
+    "tags": [
+      "视觉语言",
+      "少样本学习"
+    ],
+    "summary": "通过交叉注意力连接冻结的视觉编码器与语言模型，支持图片、视频和文字交错输入的少样本任务。",
+    "related": [
+      {
+        "to": "llava",
+        "kind": "方法对比",
+        "reason": "比较交错图文上下文示例与视觉指令微调两种任务适配方式。"
+      }
+    ]
+  },
+  {
+    "slug": "opt",
+    "date": "2022-05-02",
+    "type": "papers",
+    "title": "OPT: Open Pre-trained Transformer Language Models",
+    "source": "https://arxiv.org/abs/2205.01068",
+    "topic": "预训练",
+    "tags": [
+      "开放权重",
+      "训练记录"
+    ],
+    "summary": "发布多个规模的解码器模型并公开训练记录，呈现大规模训练中的稳定性和基础设施问题。",
+    "related": [
+      {
+        "to": "bloom",
+        "kind": "开放实践",
+        "reason": "对读两组开放模型在数据披露、训练记录和模型获取条件上的安排。"
+      }
+    ]
+  },
+  {
+    "slug": "selection-inference",
+    "date": "2022-05-19",
+    "type": "papers",
+    "title": "Selection-Inference: Exploiting Large Language Models for Interpretable Logical Reasoning",
+    "source": "https://arxiv.org/abs/2205.09712",
+    "topic": "推理",
+    "tags": [
+      "逻辑推理",
+      "证据选择"
+    ],
+    "summary": "将逻辑问答拆成逐轮挑选前提与推断新结论，让中间推导有可追踪的证据来源。",
+    "related": [
+      {
+        "to": "cot",
+        "kind": "方法对比",
+        "reason": "比较自由生成推理文字与显式拆分前提选择和推断的做法。"
+      }
+    ]
+  },
+  {
+    "slug": "zero-cot",
+    "date": "2022-05-24",
+    "type": "papers",
+    "title": "Large Language Models are Zero-Shot Reasoners",
+    "source": "https://arxiv.org/abs/2205.11916",
+    "topic": "推理",
+    "tags": [
+      "零样本",
+      "思维链"
+    ],
+    "summary": "不提供解题示范，仅用分步思考提示生成推理，再提取答案，测试多项推理任务。",
+    "related": [
+      {
+        "to": "cot",
+        "kind": "提示对比",
+        "reason": "比较给出完整推理示范和只给分步指令的条件差异。"
+      }
+    ]
+  },
+  {
+    "slug": "flashattention",
+    "date": "2022-05-27",
+    "type": "papers",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "source": "https://arxiv.org/abs/2205.14135",
+    "topic": "工程",
+    "tags": [
+      "注意力",
+      "显存访问"
+    ],
+    "summary": "把注意力计算分块并结合在线归一化，减少高带宽显存读写，保持精确注意力计算。",
+    "related": [
+      {
+        "to": "flashattention2",
+        "kind": "算子演进",
+        "reason": "从减少显存读写进一步看线程块和线程束如何分工。"
+      }
+    ]
+  },
+  {
+    "slug": "emergence",
+    "date": "2022-06-15",
+    "type": "papers",
+    "title": "Emergent Abilities of Large Language Models",
+    "source": "https://arxiv.org/abs/2206.07682",
+    "topic": "评测",
+    "tags": [
+      "能力涌现",
+      "缩放规律"
+    ],
+    "summary": "汇总一些随模型规模扩大才在特定指标上明显改善的任务，提出涌现能力的经验性定义。",
+    "related": [
+      {
+        "to": "helm",
+        "kind": "评测视角",
+        "reason": "对照单个任务曲线与多指标评测，区分模型表现和指标选择的影响。"
+      }
+    ]
+  },
+  {
+    "slug": "llm-int8",
+    "date": "2022-08-15",
+    "type": "papers",
+    "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+    "source": "https://arxiv.org/abs/2208.07339",
+    "topic": "工程",
+    "tags": [
+      "低比特量化",
+      "混合精度"
+    ],
+    "summary": "把少数异常特征维度交给高精度计算，其余矩阵乘法用八位量化，降低大模型推理的权重存储需求。",
+    "related": [
+      {
+        "to": "qlora",
+        "kind": "方法演进",
+        "reason": "从推理权重量化延伸到量化基座上的参数高效微调。"
+      }
+    ]
+  },
+  {
+    "slug": "glm130b",
+    "date": "2022-10-05",
+    "type": "papers",
+    "title": "GLM-130B: An Open Bilingual Pre-trained Model",
+    "source": "https://arxiv.org/abs/2210.02414",
+    "topic": "预训练",
+    "tags": [
+      "中英双语",
+      "开放权重"
+    ],
+    "summary": "报告中英双语千亿参数模型的训练稳定性、双向建模和低比特推理实践。",
+    "related": [
+      {
+        "to": "chatglm",
+        "kind": "系列演进",
+        "reason": "跟踪双语基座如何发展出面向对话和工具调用的模型。"
+      }
+    ]
+  },
+  {
+    "slug": "react",
+    "date": "2022-10-06",
+    "type": "papers",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "source": "https://arxiv.org/abs/2210.03629",
+    "topic": "智能体",
+    "tags": [
+      "工具调用",
+      "环境反馈"
+    ],
+    "summary": "交替生成推理文字和行动，根据搜索或交互环境返回的观察更新下一步计划。",
+    "related": [
+      {
+        "to": "toolformer",
+        "kind": "方法对比",
+        "reason": "区分提示驱动的行动循环与通过训练学习何时调用接口。"
+      }
+    ]
+  },
+  {
+    "slug": "flan",
+    "date": "2022-10-20",
+    "type": "papers",
+    "title": "Scaling Instruction-Finetuned Language Models",
+    "source": "https://arxiv.org/abs/2210.11416",
+    "topic": "对齐",
+    "tags": [
+      "指令微调",
+      "多任务学习"
+    ],
+    "summary": "系统比较任务数量、模型规模和思维链训练数据对指令微调后泛化能力的影响。",
+    "related": [
+      {
+        "to": "stanford",
+        "kind": "数据对比",
+        "reason": "比较多任务指令集合与模型合成指令数据的来源和成本。"
+      }
+    ]
+  },
+  {
+    "slug": "bloom",
+    "date": "2022-11-09",
+    "type": "papers",
+    "title": "BLOOM: A 176B-Parameter Open-Access Multilingual Language Model",
+    "source": "https://arxiv.org/abs/2211.05100",
+    "topic": "预训练",
+    "tags": [
+      "多语言",
+      "开放权重"
+    ],
+    "summary": "BigScience 协作训练了 1760 亿参数语言模型，覆盖 46 种自然语言与 13 种编程语言，并记录语料治理过程。",
+    "related": [
+      {
+        "to": "glm130b",
+        "kind": "语料对比",
+        "reason": "比较覆盖大量语种和集中处理中英双语时的数据组织思路。"
+      }
+    ]
+  },
+  {
+    "slug": "helm",
+    "date": "2022-11-16",
+    "type": "papers",
+    "title": "Holistic Evaluation of Language Models",
+    "source": "https://arxiv.org/abs/2211.09110",
+    "topic": "评测",
+    "tags": [
+      "评测框架",
+      "鲁棒性"
+    ],
+    "summary": "以统一场景和指标评估语言模型，除准确率外还考察校准、鲁棒性、公平性和效率等维度。",
+    "related": [
+      {
+        "to": "mt-bench",
+        "kind": "评测演进",
+        "reason": "比较标准任务上的多指标评测与开放对话中的偏好裁判。"
+      }
+    ]
+  },
+  {
+    "slug": "chatgpt",
+    "date": "2022-11-30",
+    "type": "posts",
+    "title": "Introducing ChatGPT",
+    "source": "https://openai.com/index/chatgpt/",
+    "topic": "对齐",
+    "tags": [
+      "对话助手",
+      "人类反馈"
+    ],
+    "summary": "OpenAI 发布 ChatGPT 研究预览，介绍多轮对话示范、偏好比较和强化学习训练，并公开征集用户反馈。",
+    "related": [
+      {
+        "to": "claude",
+        "kind": "产品对比",
+        "reason": "比较两家助手首次公开介绍中的使用场景与反馈机制。"
+      }
+    ]
+  },
+  {
+    "slug": "chatgpt-post",
+    "date": "2022-11-30",
+    "type": "x",
+    "title": "Sam Altman 宣布 ChatGPT 上线",
+    "source": "https://x.com/sama/status/1598038815599661056",
+    "topic": "对齐",
+    "tags": [
+      "对话助手",
+      "产品发布"
+    ],
+    "summary": "Sam Altman 当天在社交平台宣布 ChatGPT 上线并邀请公众试用，留下研究预览开放时的发布记录。",
+    "related": [
+      {
+        "to": "chatgpt",
+        "kind": "同期发布",
+        "reason": "原帖给出试用入口，官方介绍说明训练方法和当时的局限。"
+      }
+    ]
+  },
+  {
+    "slug": "speculative",
+    "date": "2022-11-30",
+    "type": "papers",
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "source": "https://arxiv.org/abs/2211.17192",
+    "topic": "工程",
+    "tags": [
+      "投机解码",
+      "生成加速"
+    ],
+    "summary": "由较小模型提出多个候选词元，再由目标模型并行验证和校正，在保持目标分布的条件下减少串行调用。",
+    "related": [
+      {
+        "to": "vllm",
+        "kind": "系统对比",
+        "reason": "一篇减少串行解码步骤，另一篇改善多请求下的缓存利用率。"
+      }
+    ]
+  },
+  {
+    "slug": "constitutional-ai",
+    "date": "2022-12-15",
+    "type": "papers",
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "source": "https://arxiv.org/abs/2212.08073",
+    "topic": "对齐",
+    "tags": [
+      "模型反馈",
+      "原则监督"
+    ],
+    "summary": "让模型依据一组原则批评和改写回答，并用模型生成的偏好信号训练更无害的助手。",
+    "related": [
+      {
+        "to": "claude",
+        "kind": "研究与产品",
+        "reason": "将论文的原则监督流程与 Claude 发布时说明的助手训练目标对读。"
+      }
+    ]
+  },
+  {
+    "slug": "hyde",
+    "date": "2022-12-20",
+    "type": "papers",
+    "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+    "source": "https://arxiv.org/abs/2212.10496",
+    "topic": "检索增强",
+    "tags": [
+      "稠密检索",
+      "查询改写"
+    ],
+    "summary": "先依据查询生成假想文档，再把文档向量用于真实语料检索，减少对相关性标注的依赖。",
+    "related": [
+      {
+        "to": "contextual-retrieval",
+        "kind": "方法对比",
+        "reason": "前者在查询侧生成假想文本，后者在索引侧给每个片段补充上下文。"
+      }
+    ]
+  },
+  {
+    "slug": "icl-survey",
+    "date": "2022-12-31",
+    "type": "papers",
+    "title": "A Survey on In-context Learning",
+    "source": "https://arxiv.org/abs/2301.00234",
+    "topic": "上下文",
+    "tags": [
+      "上下文学习",
+      "少样本学习"
+    ],
+    "summary": "整理上下文学习中的示例选择、排列、提示格式与机制解释，区分提示内适配和参数更新。",
+    "related": [
+      {
+        "to": "flan",
+        "kind": "学习对照",
+        "reason": "对照在输入中添加任务示例与把任务示例用于训练的区别。"
+      }
+    ]
+  },
+  {
+    "slug": "karpathy",
+    "date": "2023-01-24",
+    "type": "x",
+    "title": "The hottest new programming language is English",
+    "source": "https://x.com/karpathy/status/1617979122625712128",
+    "topic": "语言建模",
+    "tags": [
+      "自然语言",
+      "提示工程"
+    ],
+    "summary": "Karpathy 把英语比作热门编程语言，用一句短评表达通过自然语言指挥模型的设想。",
+    "related": [
+      {
+        "to": "dspy",
+        "kind": "观点对照",
+        "reason": "将自然语言指令的直观比喻与可编译、可优化的模型调用程序对读。"
+      }
+    ]
+  },
+  {
+    "slug": "toolformer",
+    "date": "2023-02-09",
+    "type": "papers",
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "source": "https://arxiv.org/abs/2302.04761",
+    "topic": "智能体",
+    "tags": [
+      "工具调用",
+      "自监督学习"
+    ],
+    "summary": "用少量演示生成候选接口调用，按调用结果能否改善后续词元预测筛选训练数据。",
+    "related": [
+      {
+        "to": "mcp",
+        "kind": "分层对照",
+        "reason": "工具调用决策由模型学习，工具如何被发现和接入则是协议层的问题。"
+      }
+    ]
+  },
+  {
+    "slug": "llama-post",
+    "date": "2023-02-24",
+    "type": "x",
+    "title": "Guillaume Lample 发布首代 LLaMA",
+    "source": "https://x.com/GuillaumeLample/status/1629151231800115202",
+    "topic": "预训练",
+    "tags": [
+      "基础模型",
+      "权重发布"
+    ],
+    "summary": "LLaMA 论文作者 Guillaume Lample 宣布推出从 70 亿到 650 亿参数的四个模型，并概述与更大模型的基准比较。",
+    "related": [
+      {
+        "to": "llama",
+        "kind": "同期发布",
+        "reason": "从首发帖的性能概括回到论文，核对各项任务、模型规模和测试设置。"
+      }
+    ]
+  },
+  {
+    "slug": "llama",
+    "date": "2023-02-27",
+    "type": "papers",
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "source": "https://arxiv.org/abs/2302.13971",
+    "topic": "预训练",
+    "tags": [
+      "开放权重",
+      "训练数据"
+    ],
+    "summary": "Meta 使用公开可得的数据训练多个规模的基础模型，研究较小模型在充分训练后的能力。",
+    "related": [
+      {
+        "to": "llama2",
+        "kind": "系列演进",
+        "reason": "比较两代基座的数据规模和第二代新增的对话对齐流程。"
+      }
+    ]
+  },
+  {
+    "slug": "stanford",
+    "date": "2023-03-13",
+    "type": "posts",
+    "title": "Alpaca: A Strong, Replicable Instruction-Following Model",
+    "source": "https://crfm.stanford.edu/2023/03/13/alpaca.html",
+    "topic": "对齐",
+    "tags": [
+      "合成数据",
+      "指令微调"
+    ],
+    "summary": "斯坦福团队以约 5.2 万条模型生成的指令样本微调 LLaMA 7B，公开训练方案及局限。",
+    "related": [
+      {
+        "to": "llama",
+        "kind": "应用",
+        "reason": "从基础模型权重出发，追踪如何构造指令样本并训练指令助手。"
+      }
+    ]
+  },
+  {
+    "slug": "claude",
+    "date": "2023-03-14",
+    "type": "posts",
+    "title": "Introducing Claude",
+    "source": "https://www.anthropic.com/news/introducing-claude",
+    "topic": "对齐",
+    "tags": [
+      "对话助手",
+      "产品发布"
+    ],
+    "summary": "Anthropic 首次介绍 Claude 和较轻量的 Claude Instant，列出摘要、问答、编程等用途及早期合作案例。",
+    "related": [
+      {
+        "to": "claude3",
+        "kind": "系列演进",
+        "reason": "比较早期对话助手与后来按能力和速度分档的多模态系列。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt4",
+    "date": "2023-03-15",
+    "type": "reports",
+    "title": "GPT-4 Technical Report",
+    "source": "https://arxiv.org/abs/2303.08774",
+    "topic": "多模态",
+    "tags": [
+      "图文理解",
+      "能力评估"
+    ],
+    "summary": "报告 GPT-4 接收图像和文字、输出文字的能力，列出考试和基准结果、安全评估与局限，未披露完整训练配置。",
+    "related": [
+      {
+        "to": "gpt4o",
+        "kind": "系列演进",
+        "reason": "对照图文输入、文本输出与跨语音、图像和文本的统一模型。"
+      }
+    ]
+  },
+  {
+    "slug": "reflexion",
+    "date": "2023-03-20",
+    "type": "papers",
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "source": "https://arxiv.org/abs/2303.11366",
+    "topic": "智能体",
+    "tags": [
+      "反思",
+      "情景记忆"
+    ],
+    "summary": "把任务反馈转写为语言反思，存入记忆供后续尝试使用，无须在每轮尝试后更新模型权重。",
+    "related": [
+      {
+        "to": "react",
+        "kind": "方法演进",
+        "reason": "比较单次任务内利用环境观察和跨尝试保存经验两种反馈路径。"
+      }
+    ]
+  },
+  {
+    "slug": "hugginggpt",
+    "date": "2023-03-30",
+    "type": "papers",
+    "title": "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
+    "source": "https://arxiv.org/abs/2303.17580",
+    "topic": "智能体",
+    "tags": [
+      "模型编排",
+      "多模态工具"
+    ],
+    "summary": "让 ChatGPT 拆分用户任务、参考模型描述选择 Hugging Face 上的专用模型，再汇总执行结果。",
+    "related": [
+      {
+        "to": "llm-os",
+        "kind": "系统对照",
+        "reason": "对照模型统一调度外部能力的设想与具体的任务拆分、选择、执行流程。"
+      }
+    ]
+  },
+  {
+    "slug": "llm-survey",
+    "date": "2023-03-31",
+    "type": "papers",
+    "title": "A Survey of Large Language Models",
+    "source": "https://arxiv.org/abs/2303.18223",
+    "topic": "语言建模",
+    "tags": [
+      "研究综述",
+      "模型训练"
+    ],
+    "summary": "从预训练、适配、使用和能力评估等阶段梳理大语言模型研究，提供跨方法的术语与文献入口。",
+    "related": [
+      {
+        "to": "icl-survey",
+        "kind": "综述延伸",
+        "reason": "从通用模型使用方法深入到上下文示例设计和推断机制。"
+      }
+    ]
+  },
+  {
+    "slug": "generative-agents",
+    "date": "2023-04-07",
+    "type": "papers",
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "source": "https://arxiv.org/abs/2304.03442",
+    "topic": "智能体",
+    "tags": [
+      "社会模拟",
+      "记忆检索"
+    ],
+    "summary": "在小镇沙盒中让多个角色记录经历、检索记忆并据此反思和规划，观察个体与群体行为。",
+    "related": [
+      {
+        "to": "memgpt",
+        "kind": "记忆对比",
+        "reason": "比较按相关性提取经历与分层调度有限上下文的设计。"
+      }
+    ]
+  },
+  {
+    "slug": "llava",
+    "date": "2023-04-17",
+    "type": "papers",
+    "title": "Visual Instruction Tuning",
+    "source": "https://arxiv.org/abs/2304.08485",
+    "topic": "多模态",
+    "tags": [
+      "视觉指令",
+      "图文对齐"
+    ],
+    "summary": "用文本形式的图像描述等信息辅助生成视觉指令数据，连接视觉编码器和语言模型，训练多轮图文助手。",
+    "related": [
+      {
+        "to": "gpt4",
+        "kind": "方法对比",
+        "reason": "一篇展示多模态模型的任务表现，另一篇公开训练视觉指令助手的数据构造路径。"
+      }
+    ]
+  },
+  {
+    "slug": "mplug-owl",
+    "date": "2023-04-27",
+    "type": "papers",
+    "title": "mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality",
+    "source": "https://arxiv.org/abs/2304.14178",
+    "topic": "多模态",
+    "tags": [
+      "视觉语言",
+      "模块化训练"
+    ],
+    "summary": "分阶段训练视觉模块与语言侧适配组件，研究如何用图文对和指令数据扩展语言模型的多模态能力。",
+    "related": [
+      {
+        "to": "llava",
+        "kind": "训练对照",
+        "reason": "比较多模态连接模块及图文预训练、指令微调的分工。"
+      }
+    ]
+  },
+  {
+    "slug": "palm2",
+    "date": "2023-05-17",
+    "type": "reports",
+    "title": "PaLM 2 Technical Report",
+    "source": "https://arxiv.org/abs/2305.10403",
+    "topic": "预训练",
+    "tags": [
+      "多语言",
+      "推理能力"
+    ],
+    "summary": "报告 PaLM 2 在多语言、推理和编程任务上的评估，介绍训练数据、计算配置与训练目标的调整。",
+    "related": [
+      {
+        "to": "gemini",
+        "kind": "系列对照",
+        "reason": "比较以语言任务为中心的评测与原生多模态训练后的跨模态评测。"
+      }
+    ]
+  },
+  {
+    "slug": "tree-of-thoughts",
+    "date": "2023-05-17",
+    "type": "papers",
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "source": "https://arxiv.org/abs/2305.10601",
+    "topic": "推理",
+    "tags": [
+      "搜索",
+      "分支评估"
+    ],
+    "summary": "将候选思路组织成搜索树，结合模型评估、前瞻与回溯，在算二十四点等任务上检验搜索策略。",
+    "related": [
+      {
+        "to": "test-time",
+        "kind": "方法对比",
+        "reason": "把树搜索放入推理预算问题，考察额外计算应投入探索还是修正。"
+      }
+    ]
+  },
+  {
+    "slug": "qlora",
+    "date": "2023-05-23",
+    "type": "papers",
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "source": "https://arxiv.org/abs/2305.14314",
+    "topic": "工程",
+    "tags": [
+      "低比特量化",
+      "参数高效微调"
+    ],
+    "summary": "冻结四位量化的基座模型，通过反向传播训练低秩适配器，并引入双重量化和分页优化器降低内存需求。",
+    "related": [
+      {
+        "to": "llamafactory",
+        "kind": "工程应用",
+        "reason": "从量化适配器的训练方法转向可配置的微调工具链。"
+      }
+    ]
+  },
+  {
+    "slug": "dpo",
+    "date": "2023-05-29",
+    "type": "papers",
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "source": "https://arxiv.org/abs/2305.18290",
+    "topic": "对齐",
+    "tags": [
+      "偏好优化",
+      "奖励模型"
+    ],
+    "summary": "将特定奖励优化问题改写为偏好样本上的分类损失，可直接训练策略，省去单独训练奖励模型和在线强化学习的环节。",
+    "related": [
+      {
+        "to": "instructgpt",
+        "kind": "方法对比",
+        "reason": "追踪同样的偏好对怎样分别进入奖励模型训练和直接偏好损失。"
+      }
+    ]
+  },
+  {
+    "slug": "step-verification",
+    "date": "2023-05-31",
+    "type": "papers",
+    "title": "Let's Verify Step by Step",
+    "source": "https://arxiv.org/abs/2305.20050",
+    "topic": "推理",
+    "tags": [
+      "过程监督",
+      "数学推理"
+    ],
+    "summary": "在数学解题中比较逐步监督与最终答案监督，发布带中间步骤反馈的 PRM800K 数据集。",
+    "related": [
+      {
+        "to": "test-time",
+        "kind": "方法演进",
+        "reason": "了解逐步评分信号怎样用于推理阶段的候选搜索和筛选。"
+      }
+    ]
+  },
+  {
+    "slug": "mt-bench",
+    "date": "2023-06-09",
+    "type": "papers",
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "source": "https://arxiv.org/abs/2306.05685",
+    "topic": "评测",
+    "tags": [
+      "模型裁判",
+      "人类偏好"
+    ],
+    "summary": "用多轮对话题和匿名对战偏好研究强模型能否充当裁判，并分析位置、回答长度等偏差。",
+    "related": [
+      {
+        "to": "dpo",
+        "kind": "评测与训练",
+        "reason": "同样是成对偏好，分别用来评价模型和更新策略，需区分两类数据的用途。"
+      }
+    ]
+  },
+  {
+    "slug": "lost-middle",
+    "date": "2023-07-06",
+    "type": "papers",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "source": "https://arxiv.org/abs/2307.03172",
+    "topic": "上下文",
+    "tags": [
+      "长文本",
+      "信息定位"
+    ],
+    "summary": "在多文档问答和键值检索中改变证据位置，发现部分模型对位于长输入中部的关键信息利用较差。",
+    "related": [
+      {
+        "to": "gemini15",
+        "kind": "评测对照",
+        "reason": "比较不同长度、不同位置的证据检索与实际长文档问答，避免仅凭窗口大小推断能力。"
+      }
+    ]
+  },
+  {
+    "slug": "flashattention2",
+    "date": "2023-07-17",
+    "type": "papers",
+    "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+    "source": "https://arxiv.org/abs/2307.08691",
+    "topic": "工程",
+    "tags": [
+      "注意力",
+      "并行计算"
+    ],
+    "summary": "调整注意力算子的工作分配，减少非矩阵乘法操作和线程间通信，提升 GPU 利用率。",
+    "related": [
+      {
+        "to": "vllm",
+        "kind": "工程对照",
+        "reason": "区分单个注意力算子的执行效率与服务层并发请求的缓存管理。"
+      }
+    ]
+  },
+  {
+    "slug": "llama2",
+    "date": "2023-07-18",
+    "type": "papers",
+    "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "source": "https://arxiv.org/abs/2307.09288",
+    "topic": "对齐",
+    "tags": [
+      "开放权重",
+      "对话微调"
+    ],
+    "summary": "公开第二代基础模型和对话微调模型，说明监督微调、人类反馈强化学习与安全评测的具体安排。",
+    "related": [
+      {
+        "to": "llama3",
+        "kind": "系列演进",
+        "reason": "对照两代模型的预训练规模、后训练数据和安全评估。"
+      }
+    ]
+  },
+  {
+    "slug": "autogen",
+    "date": "2023-08-16",
+    "type": "papers",
+    "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+    "source": "https://arxiv.org/abs/2308.08155",
+    "topic": "智能体",
+    "tags": [
+      "多智能体",
+      "对话协作"
+    ],
+    "summary": "以可配置的对话角色组织语言模型、工具与人类参与者，展示多智能体分工解决任务的流程。",
+    "related": [
+      {
+        "to": "agents",
+        "kind": "设计对照",
+        "reason": "比较多角色对话与固定工作流，判断任务何时需要自主调度。"
+      }
+    ]
+  },
+  {
+    "slug": "code-llama",
+    "date": "2023-08-24",
+    "type": "papers",
+    "title": "Code Llama: Open Foundation Models for Code",
+    "source": "https://arxiv.org/abs/2308.12950",
+    "topic": "代码生成",
+    "tags": [
+      "代码补全",
+      "开放权重"
+    ],
+    "summary": "在 Llama 2 基础上继续训练代码模型，提供面向通用代码、Python 与指令任务的变体，支持部分模型的中间补全。",
+    "related": [
+      {
+        "to": "swe-bench",
+        "kind": "评测延伸",
+        "reason": "对照代码补全与跨文件修复真实仓库问题的任务要求。"
+      }
+    ]
+  },
+  {
+    "slug": "phi15",
+    "date": "2023-09-11",
+    "type": "reports",
+    "title": "Textbooks Are All You Need II: phi-1.5 technical report",
+    "source": "https://arxiv.org/abs/2309.05463",
+    "topic": "预训练",
+    "tags": [
+      "小型模型",
+      "合成数据"
+    ],
+    "summary": "将教材风格的合成数据扩展到常识推理，评估 13 亿参数 phi-1.5 在语言、代码和推理任务中的表现。",
+    "related": [
+      {
+        "to": "chinchilla",
+        "kind": "数据视角",
+        "reason": "把合成数据质量实验与训练词元数量的缩放研究分开理解。"
+      }
+    ]
+  },
+  {
+    "slug": "vllm",
+    "date": "2023-09-12",
+    "type": "papers",
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "source": "https://arxiv.org/abs/2309.06180",
+    "topic": "工程",
+    "tags": [
+      "推理服务",
+      "缓存管理"
+    ],
+    "summary": "PagedAttention 将键值缓存切成可按需分配和共享的块，vLLM 据此减少并发生成中的内存浪费。",
+    "related": [
+      {
+        "to": "deepseek-v2",
+        "kind": "方法对比",
+        "reason": "服务引擎优化缓存块的分配，模型架构则可压缩每个词元需要缓存的内容。"
+      }
+    ]
+  },
+  {
+    "slug": "llm-os",
+    "date": "2023-09-28",
+    "type": "x",
+    "title": "Karpathy 谈大模型作为操作系统内核",
+    "source": "https://x.com/karpathy/status/1707437820045062561",
+    "topic": "智能体",
+    "tags": [
+      "模型编排",
+      "系统设计"
+    ],
+    "summary": "Karpathy 将大模型比作操作系统内核，讨论由模型协调多模态输入输出与外部工具的可能性。",
+    "related": [
+      {
+        "to": "llm-os-spec",
+        "kind": "观点延伸",
+        "reason": "从内核比喻读到同一作者对上下文、处理器和文件系统的具体类比。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen",
+    "date": "2023-09-28",
+    "type": "reports",
+    "title": "Qwen Technical Report",
+    "source": "https://arxiv.org/abs/2309.16609",
+    "topic": "预训练",
+    "tags": [
+      "中英双语",
+      "开放权重"
+    ],
+    "summary": "报告通义千问早期基座和对话模型的训练与评测，涵盖多语言、代码、数学与工具使用。",
+    "related": [
+      {
+        "to": "qwen2",
+        "kind": "系列演进",
+        "reason": "比较初代双语能力与第二代更广的语言覆盖和模型规格。"
+      }
+    ]
+  },
+  {
+    "slug": "dspy",
+    "date": "2023-10-05",
+    "type": "papers",
+    "title": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+    "source": "https://arxiv.org/abs/2310.03714",
+    "topic": "工程",
+    "tags": [
+      "提示优化",
+      "模块化编程"
+    ],
+    "summary": "将语言模型调用写成声明式模块，根据任务指标优化提示和示例，减少逐段手写提示的工作。",
+    "related": [
+      {
+        "to": "agents",
+        "kind": "设计对照",
+        "reason": "比较模型调用流程如何被编译优化，以及哪些环节需要交给智能体动态决策。"
+      }
+    ]
+  },
+  {
+    "slug": "mistral",
+    "date": "2023-10-10",
+    "type": "papers",
+    "title": "Mistral 7B",
+    "source": "https://arxiv.org/abs/2310.06825",
+    "topic": "模型架构",
+    "tags": [
+      "滑动窗口",
+      "分组查询"
+    ],
+    "summary": "Mistral 7B 结合分组查询注意力和滑动窗口注意力，控制自回归推理时的缓存与计算需求。",
+    "related": [
+      {
+        "to": "mixtral",
+        "kind": "架构对照",
+        "reason": "比较稠密前馈层与稀疏专家路由在参数使用上的变化。"
+      }
+    ]
+  },
+  {
+    "slug": "swe-bench",
+    "date": "2023-10-10",
+    "type": "papers",
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "source": "https://arxiv.org/abs/2310.06770",
+    "topic": "评测",
+    "tags": [
+      "软件工程",
+      "代码修复"
+    ],
+    "summary": "把真实 GitHub 问题与对应仓库组织成评测任务，让模型生成补丁，再通过测试判断修复效果。",
+    "related": [
+      {
+        "to": "autogen",
+        "kind": "任务对照",
+        "reason": "以真实代码仓库为场景，思考多角色协作的结果怎样被自动验证。"
+      }
+    ]
+  },
+  {
+    "slug": "memgpt",
+    "date": "2023-10-12",
+    "type": "papers",
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "source": "https://arxiv.org/abs/2310.08560",
+    "topic": "智能体",
+    "tags": [
+      "分层记忆",
+      "长上下文"
+    ],
+    "summary": "借鉴操作系统的分层内存管理，让模型在有限上下文与外部存储之间调度信息，用于长对话和文档任务。",
+    "related": [
+      {
+        "to": "lost-middle",
+        "kind": "设计动机",
+        "reason": "并读长输入中的信息利用问题和主动换入相关内容的记忆机制。"
+      }
+    ]
+  },
+  {
+    "slug": "self-rag",
+    "date": "2023-10-17",
+    "type": "papers",
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "source": "https://arxiv.org/abs/2310.11511",
+    "topic": "检索增强",
+    "tags": [
+      "按需检索",
+      "自我批评"
+    ],
+    "summary": "训练模型生成控制检索和评价输出的反思标记，使检索时机、证据相关性与回答支持度进入生成流程。",
+    "related": [
+      {
+        "to": "hyde",
+        "kind": "方法对比",
+        "reason": "比较先生成检索查询与在生成过程中动态决定是否检索。"
+      }
+    ]
+  },
+  {
+    "slug": "llm-os-spec",
+    "date": "2023-11-11",
+    "type": "x",
+    "title": "Karpathy 的 LLM OS 规格草图",
+    "source": "https://x.com/karpathy/status/1723140519554105733",
+    "topic": "智能体",
+    "tags": [
+      "系统设计",
+      "上下文管理"
+    ],
+    "summary": "Karpathy 用操作系统规格的形式解释模型、上下文窗口和外部检索之间的关系。这是系统类比方案。",
+    "related": [
+      {
+        "to": "memgpt",
+        "kind": "观点与实现",
+        "reason": "对照概念图与有明确记忆读写操作的实验系统。"
+      }
+    ]
+  },
+  {
+    "slug": "tooltalk",
+    "date": "2023-11-15",
+    "type": "papers",
+    "title": "ToolTalk: Evaluating Tool-Usage in a Conversational Setting",
+    "source": "https://arxiv.org/abs/2311.10775",
+    "topic": "评测",
+    "tags": [
+      "工具调用",
+      "多轮对话"
+    ],
+    "summary": "通过多轮模拟对话检验助手能否依照用户需求调用正确工具，并考虑会改变外部状态的操作。",
+    "related": [
+      {
+        "to": "toolformer",
+        "kind": "评测延伸",
+        "reason": "比较训练时筛选有用调用的标准与多轮对话中验证工具使用的标准。"
+      }
+    ]
+  },
+  {
+    "slug": "mamba",
+    "date": "2023-12-01",
+    "type": "papers",
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "source": "https://arxiv.org/abs/2312.00752",
+    "topic": "模型架构",
+    "tags": [
+      "状态空间",
+      "序列建模"
+    ],
+    "summary": "让状态空间模型的部分参数随输入变化，结合硬件感知的扫描算法，实现序列长度上线性扩展的建模方案。",
+    "related": [
+      {
+        "to": "mistral",
+        "kind": "架构对照",
+        "reason": "比较递推状态与受限注意力窗口如何保存历史信息。"
+      }
+    ]
+  },
+  {
+    "slug": "mixpost",
+    "date": "2023-12-08",
+    "type": "x",
+    "title": "Mistral AI 发布 Mixtral 8×7B 权重",
+    "source": "https://x.com/MistralAI/status/1733150512395038967",
+    "topic": "模型架构",
+    "tags": [
+      "开放权重",
+      "混合专家"
+    ],
+    "summary": "Mistral AI 通过磁力链接发布 Mixtral 8×7B 模型文件。该帖记录权重分发，架构细节见随后论文。",
+    "related": [
+      {
+        "to": "mixtral",
+        "kind": "同期发布",
+        "reason": "将权重发布的时间与技术论文首次提交的时间分开核对。"
+      }
+    ]
+  },
+  {
+    "slug": "gemini",
+    "date": "2023-12-19",
+    "type": "papers",
+    "title": "Gemini: A Family of Highly Capable Multimodal Models",
+    "source": "https://arxiv.org/abs/2312.11805",
+    "topic": "多模态",
+    "tags": [
+      "原生多模态",
+      "模型系列"
+    ],
+    "summary": "介绍 Ultra、Pro 和 Nano 三种规模的 Gemini，报告联合处理文字、图像、音频和视频的评测。",
+    "related": [
+      {
+        "to": "gemini15",
+        "kind": "系列演进",
+        "reason": "追踪跨模态能力如何扩展到更长的音视频与文本输入。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-llm",
+    "date": "2024-01-05",
+    "type": "papers",
+    "title": "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+    "source": "https://arxiv.org/abs/2401.02954",
+    "topic": "预训练",
+    "tags": [
+      "开放权重",
+      "缩放规律"
+    ],
+    "summary": "介绍 DeepSeek 的 70 亿与 670 亿参数模型，讨论数据规模、模型大小和训练超参数的选择。",
+    "related": [
+      {
+        "to": "deepseek-v2",
+        "kind": "系列演进",
+        "reason": "比较稠密基座和稀疏专家模型如何分配训练与推理资源。"
+      }
+    ]
+  },
+  {
+    "slug": "mixtral",
+    "date": "2024-01-08",
+    "type": "papers",
+    "title": "Mixtral of Experts",
+    "source": "https://arxiv.org/abs/2401.04088",
+    "topic": "模型架构",
+    "tags": [
+      "混合专家",
+      "稀疏路由"
+    ],
+    "summary": "Mixtral 8×7B 的每个专家层为每个词元从八个前馈专家中选择两个，区分总参数规模与实际参与计算的参数。",
+    "related": [
+      {
+        "to": "deepseek-v2",
+        "kind": "架构对比",
+        "reason": "比较每层的专家划分、路由数量与共享专家设计。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseekmath",
+    "date": "2024-02-05",
+    "type": "papers",
+    "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "source": "https://arxiv.org/abs/2402.03300",
+    "topic": "推理",
+    "tags": [
+      "数学推理",
+      "强化学习"
+    ],
+    "summary": "构建数学预训练语料并提出组相对策略优化，以同一问题的多次采样结果作为相对基准，减少独立价值模型的需求。",
+    "related": [
+      {
+        "to": "step-verification",
+        "kind": "监督对照",
+        "reason": "区分奖励如何评价推理步骤与策略如何使用成组反馈更新。"
+      }
+    ]
+  },
+  {
+    "slug": "claude3",
+    "date": "2024-03-04",
+    "type": "posts",
+    "title": "Introducing the next generation of Claude",
+    "source": "https://www.anthropic.com/news/claude-3-family",
+    "topic": "多模态",
+    "tags": [
+      "视觉理解",
+      "模型系列"
+    ],
+    "summary": "Anthropic 介绍 Haiku、Sonnet 和 Opus 三档 Claude 3 模型，展示图表、照片和文档理解能力。",
+    "related": [
+      {
+        "to": "sonnet",
+        "kind": "系列演进",
+        "reason": "比较系列分档与下一代 Sonnet 的代码和视觉任务表现。"
+      }
+    ]
+  },
+  {
+    "slug": "gemini15",
+    "date": "2024-03-08",
+    "type": "papers",
+    "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+    "source": "https://arxiv.org/abs/2403.05530",
+    "topic": "上下文",
+    "tags": [
+      "长上下文",
+      "多模态检索"
+    ],
+    "summary": "报告 Gemini 1.5 在超长文本、视频和音频中的定位与理解实验，区分合成检索测试和长文档应用。",
+    "related": [
+      {
+        "to": "graph-rag",
+        "kind": "方法对比",
+        "reason": "对照直接读取长输入和先把文档组织成主题图两条路径。"
+      }
+    ]
+  },
+  {
+    "slug": "gemma",
+    "date": "2024-03-13",
+    "type": "papers",
+    "title": "Gemma: Open Models Based on Gemini Research and Technology",
+    "source": "https://arxiv.org/abs/2403.08295",
+    "topic": "预训练",
+    "tags": [
+      "开放权重",
+      "小型模型"
+    ],
+    "summary": "Google 介绍基于 Gemini 研究与技术训练的 20 亿和 70 亿参数开放模型，提供预训练和指令微调版本。",
+    "related": [
+      {
+        "to": "gemini",
+        "kind": "系列关联",
+        "reason": "比较开放的小型文本模型与覆盖多模态任务的 Gemini 产品系列。"
+      }
+    ]
+  },
+  {
+    "slug": "llamafactory",
+    "date": "2024-03-20",
+    "type": "papers",
+    "title": "LlamaFactory: Unified Efficient Fine-Tuning of 100+ Language Models",
+    "source": "https://arxiv.org/abs/2403.13372",
+    "topic": "工程",
+    "tags": [
+      "微调框架",
+      "训练工具"
+    ],
+    "summary": "统一多种语言模型的训练接口，把监督微调、偏好优化、低秩适配与量化等选项集成进同一工具。",
+    "related": [
+      {
+        "to": "dpo",
+        "kind": "工程应用",
+        "reason": "把偏好损失的数学目标与训练工具要求的成对数据格式联系起来。"
+      }
+    ]
+  },
+  {
+    "slug": "internlm2",
+    "date": "2024-03-26",
+    "type": "reports",
+    "title": "InternLM2 Technical Report",
+    "source": "https://arxiv.org/abs/2403.17297",
+    "topic": "预训练",
+    "tags": [
+      "书生浦语",
+      "长上下文"
+    ],
+    "summary": "介绍 InternLM2 的数据清洗、分阶段预训练和对齐方案，报告长文本、推理与工具使用表现。",
+    "related": [
+      {
+        "to": "qwen2",
+        "kind": "模型对比",
+        "reason": "对照两个开放模型家族如何组织多阶段训练和长文本评测。"
+      }
+    ]
+  },
+  {
+    "slug": "graph-rag",
+    "date": "2024-04-24",
+    "type": "papers",
+    "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+    "source": "https://arxiv.org/abs/2404.16130",
+    "topic": "检索增强",
+    "tags": [
+      "知识图谱",
+      "全局摘要"
+    ],
+    "summary": "从文本中抽取实体关系并生成图社区摘要，面向需要概括整个语料库的提问合并多组中间回答。",
+    "related": [
+      {
+        "to": "self-rag",
+        "kind": "方法对比",
+        "reason": "一项工作改变语料的索引与聚合方式，另一项工作改变模型的检索决策。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-v2",
+    "date": "2024-05-07",
+    "type": "papers",
+    "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "source": "https://arxiv.org/abs/2405.04434",
+    "topic": "模型架构",
+    "tags": [
+      "混合专家",
+      "潜在注意力"
+    ],
+    "summary": "结合细粒度专家路由与多头潜在注意力，通过压缩键值表示减少生成时的缓存需求。",
+    "related": [
+      {
+        "to": "deepseek-v3",
+        "kind": "系列演进",
+        "reason": "从第二代注意力和专家架构继续看第三代的负载均衡与混合精度训练。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt4o",
+    "date": "2024-05-13",
+    "type": "posts",
+    "title": "Hello GPT-4o",
+    "source": "https://openai.com/index/hello-gpt-4o/",
+    "topic": "多模态",
+    "tags": [
+      "语音交互",
+      "统一模型"
+    ],
+    "summary": "OpenAI 介绍可跨文本、视觉和音频端到端训练的 GPT-4o，展示实时语音交互，并说明各项能力分阶段提供。",
+    "related": [
+      {
+        "to": "gemini",
+        "kind": "多模态对照",
+        "reason": "比较模型支持的输入输出模态与产品实际开放的能力。"
+      }
+    ]
+  },
+  {
+    "slug": "nemotron4",
+    "date": "2024-06-17",
+    "type": "reports",
+    "title": "Nemotron-4 340B Technical Report",
+    "source": "https://arxiv.org/abs/2406.11704",
+    "topic": "预训练",
+    "tags": [
+      "合成数据",
+      "奖励模型"
+    ],
+    "summary": "NVIDIA 介绍 Nemotron-4 340B 的基础、指令与奖励模型，以及生成、筛选合成对话数据的流程。",
+    "related": [
+      {
+        "to": "stanford",
+        "kind": "数据演进",
+        "reason": "比较早期合成指令微调与配有奖励模型的合成数据筛选流程。"
+      }
+    ]
+  },
+  {
+    "slug": "chatglm",
+    "date": "2024-06-18",
+    "type": "papers",
+    "title": "ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4 All Tools",
+    "source": "https://arxiv.org/abs/2406.12793",
+    "topic": "智能体",
+    "tags": [
+      "中英双语",
+      "工具调用"
+    ],
+    "summary": "回顾从 GLM-130B 到 GLM-4 的模型演进，介绍对话训练及将搜索、代码和绘图等工具整合到助手的方法。",
+    "related": [
+      {
+        "to": "toolformer",
+        "kind": "工具对照",
+        "reason": "比较自监督构造调用样本和在通用助手中整合多类外部工具。"
+      }
+    ]
+  },
+  {
+    "slug": "sonnet",
+    "date": "2024-06-21",
+    "type": "posts",
+    "title": "Claude 3.5 Sonnet",
+    "source": "https://www.anthropic.com/news/claude-3-5-sonnet",
+    "topic": "多模态",
+    "tags": [
+      "代码生成",
+      "视觉理解"
+    ],
+    "summary": "Anthropic 介绍 Claude 3.5 Sonnet 的代码和视觉能力，并展示用 Artifacts 在对话旁查看和修改生成内容。",
+    "related": [
+      {
+        "to": "swe-bench",
+        "kind": "评测视角",
+        "reason": "将厂商介绍中的代码修改任务与公开仓库修复评测的任务定义对照。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen2",
+    "date": "2024-07-15",
+    "type": "reports",
+    "title": "Qwen2 Technical Report",
+    "source": "https://arxiv.org/abs/2407.10671",
+    "topic": "预训练",
+    "tags": [
+      "多语言",
+      "混合专家"
+    ],
+    "summary": "介绍 Qwen2 的多种稠密模型和混合专家模型，报告多语言、长上下文、数学与代码任务表现。",
+    "related": [
+      {
+        "to": "qwen25",
+        "kind": "系列演进",
+        "reason": "比较后续版本如何调整预训练数据与后训练流程。"
+      }
+    ]
+  },
+  {
+    "slug": "llama3",
+    "date": "2024-07-31",
+    "type": "papers",
+    "title": "The Llama 3 Herd of Models",
+    "source": "https://arxiv.org/abs/2407.21783",
+    "topic": "预训练",
+    "tags": [
+      "开放权重",
+      "大规模训练"
+    ],
+    "summary": "介绍包含 4050 亿参数模型的 Llama 3 系列，覆盖训练基础设施、数据处理、对齐与多语言评估。",
+    "related": [
+      {
+        "to": "deepseek-v3",
+        "kind": "架构对比",
+        "reason": "对读大型稠密模型与稀疏专家模型的训练系统，区分总参数和激活参数。"
+      }
+    ]
+  },
+  {
+    "slug": "test-time",
+    "date": "2024-08-06",
+    "type": "papers",
+    "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+    "source": "https://arxiv.org/abs/2408.03314",
+    "topic": "推理",
+    "tags": [
+      "推理预算",
+      "自我修正"
+    ],
+    "summary": "比较搜索候选答案和逐次修改答案等测试时计算策略，发现不同难度的问题适合不同的预算分配。",
+    "related": [
+      {
+        "to": "o1",
+        "kind": "研究与产品",
+        "reason": "把论文中的预算分配实验与 o1 公布的推理时间曲线对读，避免据此反推未披露算法。"
+      }
+    ]
+  },
+  {
+    "slug": "o1",
+    "date": "2024-09-12",
+    "type": "posts",
+    "title": "Learning to reason with LLMs",
+    "source": "https://openai.com/index/learning-to-reason-with-llms/",
+    "topic": "推理",
+    "tags": [
+      "强化学习",
+      "推理预算"
+    ],
+    "summary": "OpenAI 介绍 o1 的强化学习训练，分别展示增加训练计算和增加回答前推理计算时的表现变化。",
+    "related": [
+      {
+        "to": "deepseekmath",
+        "kind": "训练对照",
+        "reason": "比较公开数学推理训练方案与 o1 披露的训练目标，区分可复核算法和产品描述。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen25-coder",
+    "date": "2024-09-18",
+    "type": "reports",
+    "title": "Qwen2.5-Coder Technical Report",
+    "source": "https://arxiv.org/abs/2409.12186",
+    "topic": "代码生成",
+    "tags": [
+      "代码模型",
+      "合成数据"
+    ],
+    "summary": "介绍 Qwen2.5-Coder 的代码语料构造、预训练与指令微调，评估代码生成、推理和修复任务。",
+    "related": [
+      {
+        "to": "code-llama",
+        "kind": "训练对照",
+        "reason": "比较两代不同代码模型如何混合自然语言、源代码与合成样本。"
+      }
+    ]
+  },
+  {
+    "slug": "contextual-retrieval",
+    "date": "2024-09-19",
+    "type": "posts",
+    "title": "Introducing Contextual Retrieval",
+    "source": "https://www.anthropic.com/news/contextual-retrieval",
+    "topic": "检索增强",
+    "tags": [
+      "上下文补全",
+      "混合检索"
+    ],
+    "summary": "Anthropic 在切块前后的索引流程中为片段生成文档背景说明，再结合向量与关键词检索，测试重排的额外收益。",
+    "related": [
+      {
+        "to": "graph-rag",
+        "kind": "索引对照",
+        "reason": "比较保留单个片段的文档背景与为整个实体社区生成摘要。"
+      }
+    ]
+  },
+  {
+    "slug": "mcp",
+    "date": "2024-11-25",
+    "type": "posts",
+    "title": "Introducing the Model Context Protocol",
+    "source": "https://www.anthropic.com/news/model-context-protocol",
+    "topic": "智能体",
+    "tags": [
+      "工具协议",
+      "外部数据"
+    ],
+    "summary": "Anthropic 发布模型上下文协议和参考实现，用统一的客户端与服务器接口连接助手、数据源和工具。",
+    "related": [
+      {
+        "to": "agents",
+        "kind": "工程应用",
+        "reason": "对照工具接口如何接入，以及工作流怎样选择和组合已接入的工具。"
+      }
+    ]
+  },
+  {
+    "slug": "agents",
+    "date": "2024-12-19",
+    "type": "posts",
+    "title": "Building effective agents",
+    "source": "https://www.anthropic.com/engineering/building-effective-agents",
+    "topic": "智能体",
+    "tags": [
+      "工作流",
+      "工具编排"
+    ],
+    "summary": "Anthropic 区分预设代码路径的工作流与模型自主决定步骤的智能体，整理路由、并行和评估改写等设计模式。",
+    "related": [
+      {
+        "to": "react",
+        "kind": "设计演进",
+        "reason": "从交替推理与行动的循环，进一步讨论何时应限制决策路径和设置停止条件。"
+      }
+    ]
+  },
+  {
+    "slug": "qwen25",
+    "date": "2024-12-19",
+    "type": "reports",
+    "title": "Qwen2.5 Technical Report",
+    "source": "https://arxiv.org/abs/2412.15115",
+    "topic": "预训练",
+    "tags": [
+      "开放权重",
+      "指令微调"
+    ],
+    "summary": "报告 Qwen2.5 的预训练数据扩充、分阶段后训练和系列能力评测，涵盖数学、代码与结构化输出。",
+    "related": [
+      {
+        "to": "qwen25-coder",
+        "kind": "系列关联",
+        "reason": "区分通用模型的代码能力与代码专用模型的训练和评测。"
+      }
+    ]
+  },
+  {
+    "slug": "deepseek-v3",
+    "date": "2024-12-27",
+    "type": "reports",
+    "title": "DeepSeek-V3 Technical Report",
+    "source": "https://arxiv.org/abs/2412.19437",
+    "topic": "工程",
+    "tags": [
+      "混合专家",
+      "混合精度"
+    ],
+    "summary": "在稀疏专家架构上引入无辅助损失的负载均衡策略和多词元预测训练目标，并披露低精度训练与通信优化。",
+    "related": [
+      {
+        "to": "speculative",
+        "kind": "训练与推理",
+        "reason": "对读多词元预测模块用于生成候选的思路和投机解码的目标模型验证机制。"
+      }
+    ]
+  }
+]

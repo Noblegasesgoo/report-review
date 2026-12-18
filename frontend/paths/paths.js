@@ -1,3 +1,6 @@
+if(!topics.length){
+  document.querySelector('main').innerHTML='<h1>暂无学习专题</h1><a href="../topology/index.html">查看全部归档关系 →</a>'
+}else{
 const storageKey='report-review:paths:v1'
 let transient=false, current, done=new Set()
 function warn(){
@@ -97,3 +100,4 @@ window.addEventListener('hashchange',showPath)
 for(const event of ['storage','pageshow','focus'])window.addEventListener(event,()=>{restore();update();readings()})
 restore()
 showPath()
+}

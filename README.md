@@ -1,6 +1,6 @@
 # 报告解读
 
-用中文交互演示读懂 **AI 论文、技术报告和 X 上的工程实践**，通过行业周报追踪一手发布。每篇解读都可以在本地独立打开。
+通过中文交互解读、发展史时间线和全站关系图，阅读 **大语言模型论文、技术报告、工程博客与 X 原帖**。所有公开页面都由静态文件组成。
 
 ## 在线访问
 
@@ -8,6 +8,8 @@
 
 | 功能 | 使用方式 |
 |---|---|
+| [大语言模型发展史](https://noblegasesgoo.github.io/report-review/history/) | 按时期、研究方向和资料类型查找原文、阅读导读和对照相关工作。可下载 [CSV 目录](https://noblegasesgoo.github.io/report-review/history/sources.csv) 或 [JSON 与关联记录](https://noblegasesgoo.github.io/report-review/history/sources.json)。 |
+| [全站拓扑图](https://noblegasesgoo.github.io/report-review/topology/) | 同时查看正式解读、发展史与可选的雷达候选。支持「论文 ↔ X」、搜索、聚焦邻居、缩放和拖动。 |
 | [每日前沿雷达](https://noblegasesgoo.github.io/report-review/radar/) | 按来源、方向、日期或关键词筛选外部动态，查看导读和原始链接。 |
 | [知识图谱](https://noblegasesgoo.github.io/report-review/graph/) | 选中文章节点，查看同题研究和跨主题对读建议。连线表示编辑整理的主题关系。 |
 | [学习路线](https://noblegasesgoo.github.io/report-review/paths/) | 按智能体工程、检索与证据、推理策略、模型与加速、评测与可信度五条路线学习，逐步勾选练习。 |
@@ -17,9 +19,40 @@
 | [我的书架](https://noblegasesgoo.github.io/report-review/shelf/) | 继续上次的阅读，筛选收藏和已读内容，检索、编辑与导出笔记。 |
 | [RSS 订阅](https://noblegasesgoo.github.io/report-review/feed.xml) | 订阅已发布的中文解读和周报。雷达自动采集的候选条目单独展示。 |
 
-可直接打开根目录的 `index.html`。正文和原文演示可独立阅读，速读、导航和书架需要保留 `assets/`。收藏、笔记、阅读和练习进度只保存在当前浏览器。部分浏览器会隔离本地文件的存储，建议用线上站点或在仓库根目录运行 `python3 -m http.server 3000 --bind 127.0.0.1`，访问 [本地站点](http://127.0.0.1:3000/)。
+收藏、笔记、阅读和练习进度仅保存在当前浏览器。部分浏览器会隔离本地文件的存储，跨页续读建议使用线上站点。
 
-## 收录一览
+## 在本机手动管理
+
+1. 双击 [editor/index.html](editor/index.html)，点击「导入归档」，选择 [content/archive.json](content/archive.json)。编辑器直接在浏览器内运行。它也可以读取本地雷达快照并将候选带入表单。
+2. 新建论文、技术报告、X 解读或行业动态，填写主题、标签和正文。勾选「在站点上架」，可在新建时选择一篇关联文章，写下关系类型与理由。也可以单独在「手工关系」里连线。原有交互文章允许编辑元数据、添加编者按及下架，交互正文保留在 `content/pages/`。
+3. 修改先保存在内存里。要保留草稿、下架文章及其关系，请下载**私有备份**并保存在仓库外。重新导入备份可继续编辑。公开文件只含上架记录。支持文件写入的浏览器可确认后写回原文件，也可下载公开归档替换 `content/archive.json`。
+4. 把更新的公开归档提交到 `main` 后，GitHub Actions 会自动测试、生成并发布静态站点。每篇上架文章都自动成为一个图节点。未手工连线时，系统按共同标签与研究方向提出少量可解释的关联。没有匹配依据的节点单独保留。
+
+仓库是公开的。编辑器不会上传本地改动。请勿在任何已提交的文件中写入隐私信息或凭据。下架只会从后续生成的页面中移除条目，已公开的源码及历史仍可查阅。
+
+## 资料范围和维护方式
+
+- `content/history/` 保存大语言模型发展史精选资料。早期作品提供技术背景，随后收录架构、规模、训练、对齐、推理、评测、多模态、智能体及工程实践中的代表作。日期按可核实的版本记录。原始资料附简要中文导读，单独收录的交互解读可以深入阅读。
+- 添加史料可在相应 JSON 文件内增添一条记录。沿用现有 `slug`、`date`、`type`、`title`、`source`、`topic`、`tags`、`summary` 和 `related` 结构。每条需要唯一标识、可核对的 HTTPS 原文和至少一个有依据的关联。作者技术博文用 `posts`，X 原帖用 `x`，技术报告用 `reports`，论文用 `papers`。
+- `content/history/links.json` 保存跨时期和跨栏目关系。端点可以是资料标识或已有解读 ID。实线代表有对读理由的编辑标注，虚线代表主题推测。由连线本身无法推断作者之间存在引用关系。
+- 五条主题学习路线、交互实验和部分论文的详细比较卡由编辑单独维护。新增解读可使用速读、搜索、书架、RSS 和全站拓扑图，新增论文可用其速读内容参与基础对比。发展史和雷达候选不会自动推送至 RSS。
+
+## 本地构建与发布
+
+使用 Node.js 24.2 或更高版本。构建和测试只使用 Node 内置模块，无需安装依赖。
+
+```sh
+npm test
+npm run build
+```
+
+构建后打开 `dist/index.html`。若需要跨页存储，也可以运行 `python3 -m http.server 3000 --bind 127.0.0.1 --directory dist` 后访问 [本地预览](http://127.0.0.1:3000/)。公开站点和本机编辑器都不需要应用服务器或数据库。
+
+`frontend/` 为页面模板、交互脚本和公共样式。`scripts/` 负责生成目录、正文、发展史、下载文件、拓扑数据和 RSS，并执行一致性检查。[发布工作流](https://github.com/Noblegasesgoo/report-review/actions/workflows/pages.yml) 只上传 `dist/` 到 GitHub Pages。无需手动提交生成目录。
+
+
+
+## 首批交互解读
 
 | 分类 | 内容 | 链接 |
 |---|---|---|
@@ -52,108 +85,19 @@
 | 𝕏 技术拆解（LLM 智能体） | autoresearch：智能体跑一夜，哪些训练改动该留下？ | [在线阅读](https://noblegasesgoo.github.io/report-review/x/autoresearch/) |
 | 📰 行业前沿（行业动态） | AI 行业周报 · 2026.12.11–12.17：从仿真场景到全双工对话的 6 条进展 | [在线阅读](https://noblegasesgoo.github.io/report-review/news/2026-12-18/) |
 
-## 目录结构
-
-每篇解读或每期周报独占一个子目录，入口统一为 `index.html`。
-
-```
-├── index.html                   # 交互解读目录，可直接用浏览器打开
-├── assets/                      # 公共导航、阅读工具和生成的 catalog.js
-├── radar/                       # 每日候选快照和检索页面
-├── graph/                       # 知识图谱、主题和对读关系
-├── paths/                       # 学习路线
-├── lab/                         # 交互实验室
-├── compare/                     # 论文对比与实验锚点
-├── shelf/                       # 本地阅读记录与笔记
-├── feed.xml                     # 正式解读 RSS
-├── scripts/                     # 目录、速读、雷达、RSS 和测试
-├── reports/                     # 厂商技术报告解读
-│   └── kimi-k3/
-│       └── index.html           # Kimi K3 技术报告交互解读（单文件，零依赖）
-├── papers/                      # 学术论文解读
-│   ├── d-score/
-│   │   └── index.html           # D-Score 幻觉检测论文交互解读（单文件，零依赖）
-│   ├── agentic-distillation/
-│   │   └── index.html           # 长程规划「物理学」论文交互解读（单文件，零依赖）
-│   ├── reward-model-memory/
-│   │   └── index.html           # 奖励模型记忆机制论文交互解读（单文件，零依赖）
-│   ├── pivot-sparse-attention/
-│   │   └── index.html           # PIVOT 稀疏注意力索引论文交互解读（单文件，零依赖）
-│   ├── cader-long-video/
-│   │   └── index.html           # CADER 长视频理解论文交互解读（单文件，零依赖）
-│   ├── memchain-agent-memory/
-│   │   └── index.html           # MemChain 智能体记忆论文交互解读（单文件，零依赖）
-│   ├── invisible-reasoning/
-│   │   └── index.html           # 不可见推理论文交互解读（单文件，零依赖）
-│   ├── inference-time-controllers/
-│   │   └── index.html           # CALM 推理时控制器论文交互解读（单文件，零依赖）
-│   ├── specbox-agent-serving/
-│   │   └── index.html           # SpecBox 智能体沙箱调度论文交互解读（单文件，零依赖）
-│   ├── larec-latent-reasoning/
-│   │   └── index.html           # LaRec 潜推理推荐论文交互解读（单文件，零依赖）
-│   ├── cfg-diffusion-distillation/
-│   │   └── index.html           # CFG 扩散蒸馏论文交互解读（单文件，零依赖）
-│   ├── sol-attn-video/
-│   │   └── index.html           # Sol-Attn 视频生成稀疏注意力论文交互解读（单文件，零依赖）
-│   ├── mxattention-mxfp4/
-│   │   └── index.html           # MXAttention 量化论文交互解读（单文件，零依赖）
-│   ├── evidence-attribution/
-│   │   └── index.html           # 证据归因论文交互解读（单文件，零依赖）
-│   ├── decorag-documents/
-│   │   └── index.html           # DeCoRAG 文档理解论文交互解读（单文件，零依赖）
-│   ├── touch-vla/
-│   │   └── index.html           # τ 触觉 VLA 论文交互解读（单文件，零依赖）
-│   ├── cot-unfaithfulness/
-│   │   └── index.html           # CoT 不忠实检测论文交互解读（单文件，零依赖）
-│   ├── zero-mem/
-│   │   └── index.html           # Zero-Mem 智能体记忆论文交互解读（单文件，零依赖）
-│   ├── sample-more-reflect-less/
-│   │   └── index.html           # 重复采样 vs 自我反思论文交互解读（单文件，零依赖）
-│   ├── beyond-topk/
-│   │   └── index.html           # Beyond Top-K 可解释检索论文交互解读（单文件，零依赖）
-│   ├── answer-first-dllm/
-│   │   └── index.html           # dLLM 提交顺序论文交互解读（单文件，零依赖）
-│   ├── reasoning-on-demand/index.html
-│   └── rltr/index.html
-├── x/                           # X 技术拆解
-│   ├── x-algorithm/index.html
-│   ├── always-on-agents/index.html
-│   └── autoresearch/index.html
-├── news/                        # 行业前沿，按整理日期归档
-│   └── 2026-12-18/index.html
-├── README.md
-└── LICENSE                      # MIT
-```
-
-## 更新目录
-
-1. 添加单文件 HTML，在导航中链接 `../../index.html`。按现有格式将链接追加到「收录一览」表格末尾，首页按追加顺序倒排。
-2. 更新目录结构及下方收录说明。论文写出《原文标题》和 arXiv 编号。X 拆解链接原帖与可核对的作者文章或代码，区分示例和实测。周报按公开日期倒排，注明发布方、开放范围和一手来源。
-3. 在 `scripts/briefs.json` 添加收录日期、三段速读文案、深入研究的章节 ID 和标题。在 `graph/topics.js` 里把文章放到合适的学习步骤。论文还需在 `compare/notes.js` 添加对比卡片和章节锚点。
-4. 使用 Node.js 24.2 或更高版本执行下列命令。同步脚本会检查文章、更新首页和公共目录数据，给每篇文章接入阅读工具。首页短标题和插图可以在脚本的 `covers` 中调整。
-
-```sh
-node scripts/sync-index.mjs
-node scripts/feed.mjs
-node scripts/sync-index.mjs --check
-node scripts/feed.mjs --check
-node scripts/radar.mjs --check
-node --test scripts/*.test.mjs
-```
-
 ## 每日更新
 
 [Daily AI radar](https://github.com/Noblegasesgoo/report-review/actions/workflows/radar.yml) 计划每天北京时间 15:27 运行，也支持手动触发。任务读取 arXiv 的 cs.AI、cs.CL、cs.CV、cs.RO、cs.LG，按九个研究方向挑选候选，同时收集 OpenAI、Hugging Face 与 X 推荐算法开源项目的更新。
 
 X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接，以及 [NanoGPT 的训练纪录表](https://github.com/KellerJordan/modded-nanogpt#world-record-history) 和 [Simon Willison 的技术博客](https://simonwillison.net/) 引用的帖子。引用条目的标题取自对应的项目记录或博文。自动采集不读取 X 时间线，个别订阅源拒绝访问时会保留之前的记录。
 
-本地执行 `node scripts/radar.mjs` 可联网刷新快照。采集器只接受指定来源，去掉重复链接，每个来源最多保留 120 条。单个来源失败时保留历史并提示，全部失败时中止更新。导读中的自动分类和阅读提示基于标题关键词。工作流只会提交 `radar/data.js` 和 `feed.xml`，并对照线上文件检查 Pages 是否完成更新。
+本地执行 `npm run radar` 可联网刷新快照并重建静态站点。采集器只接受指定来源，去掉重复链接，每个来源最多保留 120 条。单个来源失败时保留历史并提示，全部失败时中止更新。导读中的自动分类和阅读提示基于标题关键词。雷达工作流只会提交更新后的 `frontend/radar/data.js`，有变化时调用同一套静态发布流程。
 
-## 当前收录
+## 首批解读的原始出处与演示说明
 
 ### Kimi K3 技术报告解读（`reports/kimi-k3/index.html`）
 
-基于 Moonshot AI 官方《Kimi K3: Open Frontier Intelligence》47 页技术报告制作的单文件交互页面，内容包括：
+基于 Moonshot AI 官方《Kimi K3: Open Frontier Intelligence》47 页技术报告制作的交互页面，可体验以下内容。
 
 - **数学基础 × 8 组交互动画**：词嵌入语义地图、注意力加权混合、Softmax 投票箱、SiTU-GLU 激活函数曲线、梯度爆炸模拟、MoE 路由数学、MXFP4 量化画质对比、Scaling Law 曲线
 - **六大核心发明**：Stable LatentMoE（896 专家分诊台）、KDA + Gated MLA 混合注意力、注意力残差 AttnRes、MXFP4 原生量化、多教师 On-Policy 蒸馏、原生视觉 MoonViT-V2
@@ -164,7 +108,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### D-Score 论文解读（`papers/d-score/index.html`）
 
-基于 arXiv 论文《D-Score: A Spectral Hidden-State Signal for Hallucination Detection in Large Language Models》（arXiv:2607.24586，博洛尼亚大学）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《D-Score: A Spectral Hidden-State Signal for Hallucination Detection in Large Language Models》（arXiv:2607.24586，博洛尼亚大学）制作的交互页面，可体验以下内容。
 
 - **数学基础 × 1 组交互动画**：隐藏状态、奇异值分解（SVD）与奇异值谱的「尖」与「平」（衰减滑杆）
 - **核心方法 × 2 组交互动画**：正常 vs 幻觉文本的谱对比与 D-Score 实时计算（τ 滑杆 + 冲突方向演示）、判定阈值 D̄ 的松紧权衡（混淆计数实时更新）
@@ -173,7 +117,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### 长程规划「物理学」论文解读（`papers/agentic-distillation/index.html`）
 
-基于 arXiv 论文《The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation》（arXiv:2607.24720，中科院自动化所）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation》（arXiv:2607.24720，中科院自动化所）制作的交互页面，可体验以下内容。
 
 - **概念基础**：可控合成环境 Planning Gym（炼金/养殖/装配三域）、规划模式 vs 规划知识、GRPO vs OPD
 - **预训练三发现 × 3 组交互动画**：世界模型 CoT vs 直接作答对比演示、数据配比滑杆（pass@8 跳变真实数字）、误差复利曲线
@@ -182,7 +126,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### 奖励模型记忆机制论文解读（`papers/reward-model-memory/index.html`）
 
-基于 arXiv 论文《What do Reward Models Memorize?》（arXiv:2607.24484，阿姆斯特丹大学 ILLC + Google DeepMind）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《What do Reward Models Memorize?》（arXiv:2607.24484，阿姆斯特丹大学 ILLC + Google DeepMind）制作的交互页面，可体验以下内容。
 
 - **概念基础 × 2 组交互动画**：Bradley-Terry 偏好概率滑杆、反事实记忆 CM 计算五步流程演示
 - **核心方法**：TM×TG 记忆地图语义散点图（SAE 特征区域联动解读）、84 维特征 + SHAP 归因
@@ -191,7 +135,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### PIVOT 稀疏注意力索引论文解读（`papers/pivot-sparse-attention/index.html`）
 
-基于 arXiv 论文《PIVOT: Efficient Query-Group Indexing for Token-Level Sparse Attention》（arXiv:2607.24593，腾讯）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《PIVOT: Efficient Query-Group Indexing for Token-Level Sparse Attention》（arXiv:2607.24593，腾讯）制作的交互页面，可体验以下内容。
 
 - **三个观察 × 1 组交互动画**：相邻 query top-k 高度重叠、组大小 vs top-k 并集滑杆（论文实测数据）
 - **核心方法 × 1 组对比动画**：DSA 逐 query 扫描 / PIVOT-Reuse / PIVOT-Refine 三模式扫描计数对比
@@ -200,7 +144,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### CADER 长视频理解论文解读（`papers/cader-long-video/index.html`，多模态大模型）
 
-基于 arXiv 论文《CADER: Confidence-Aware Dynamic Evidence Reasoning for Long-Video Understanding》（arXiv:2607.24582）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《CADER: Confidence-Aware Dynamic Evidence Reasoning for Long-Video Understanding》（arXiv:2607.24582）制作的交互页面，可体验以下内容。
 
 - **概念基础 × 1 组交互动画**：帧采样与 token 预算、带温度 Softmax、logit margin 置信度（温度滑杆实时翻转「早退/进 Stage 2」判定）
 - **核心方法 × 3 组交互动画**：统一管线 vs CADER 分流对比、真实案例四步搜索流程动画、RGR vs 均匀采样帧密度对比
@@ -209,7 +153,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### MemChain 智能体记忆论文解读（`papers/memchain-agent-memory/index.html`，LLM 智能体）
 
-基于 arXiv 论文《MemChain: Learning Interpretable Memory Traces for Memory-Augmented LLM Agents》（arXiv:2607.24097，中科院自动化所等）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《MemChain: Learning Interpretable Memory Traces for Memory-Augmented LLM Agents》（arXiv:2607.24097，中科院自动化所等）制作的交互页面，可体验以下内容。
 
 - **概念基础 × 1 组对比动画**：「检索即证据」三大病灶（冗余/冲突/弱相关）vs MemChain 中介过滤
 - **核心方法 × 3 组交互动画**：五个记忆动作工作台（KEEP/DROP/MERGE/REFINE/ADD）、真实案例五步流程动画、TMPO 组相对优势滑杆演示
@@ -218,7 +162,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### 不可见推理论文解读（`papers/invisible-reasoning/index.html`，AI 安全与对齐）
 
-基于 arXiv 论文《Not All LLM Reasoning is Visible in the Chain-of-Thought》（arXiv:2607.22925，NYU/UMD/TogetherAI）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Not All LLM Reasoning is Visible in the Chain-of-Thought》（arXiv:2607.22925，NYU/UMD/TogetherAI）制作的交互页面，可体验以下内容。
 
 - **核心发现 × 5 组交互动画**：13 个前沿模型仅靠语义无关的填充 token 最高提升 13 个百分点、「类型反转」现象、激活补丁按层恢复率、隐藏约束满足率对比
 - **机理解剖**：有用信号分布在整个填充序列、于第 0–30 层建立；激活补丁、线性探针、注意力掩码三重证据
@@ -227,7 +171,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### CALM 推理时控制器论文解读（`papers/inference-time-controllers/index.html`，推理与思维链）
 
-基于 arXiv 论文《Training Language Models to Cooperate with Inference-Time Controllers》（arXiv:2607.23771，UMass Amherst & MERL）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Training Language Models to Cooperate with Inference-Time Controllers》（arXiv:2607.23771，UMass Amherst & MERL）制作的交互页面，可体验以下内容。
 
 - **核心问题**：后训练只针对单一固定交互模式优化，单控制器模型「换指挥」就断崖下跌（Debate 71.87% → CoT 40.86%）
 - **核心方法 × 4 组交互动画**：控制器 = 可复用推理模块的组合（6 种控制器流程动画）、单控制器 vs CALM 对比动画、GRPO 组内优势滑杆、ADAPTIVE 权重滑杆
@@ -236,7 +180,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### SpecBox 智能体沙箱调度论文解读（`papers/specbox-agent-serving/index.html`，LLM 智能体）
 
-基于 arXiv 论文《SpecBox: Speculative Sandbox Scheduling for Efficient LLM Agent Serving》（arXiv:2607.23933）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《SpecBox: Speculative Sandbox Scheduling for Efficient LLM Agent Serving》（arXiv:2607.23933）制作的交互页面，可体验以下内容。
 
 - **核心矛盾**：常驻沙箱内存爆炸 vs 按需冷启动 2~4 秒（重量级近 20 秒），QPS=20 时超 65% 的单步时间花在模型推理之外
 - **核心方法 × 4 组交互动画**：反应式 vs 投机式时间轴对比、双路由器流式预热流程、SDG 马尔可夫预取语义地图、带外传输载荷滑杆
@@ -245,7 +189,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### LaRec 潜推理推荐论文解读（`papers/larec-latent-reasoning/index.html`，推理与思维链）
 
-基于 arXiv 论文《LaRec: Unleashing LLM-based Latent Reasoning for Generative Recommendation》（arXiv:2607.24617，中科院大学 × 小红书）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《LaRec: Unleashing LLM-based Latent Reasoning for Generative Recommendation》（arXiv:2607.24617，中科院大学 × 小红书）制作的交互页面，可体验以下内容。
 
 - **核心问题 × 1 组对比动画**：显式 CoT 逐字生成 vs K=6 个潜向量「心里默想」的竞速对比
 - **核心方法 × 3 组交互动画**：InfoNCE 逐步对齐流程、语义空转 vs 过程方向对齐轨迹、高斯混合锚定探索滑杆
@@ -254,7 +198,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### CFG 扩散蒸馏论文解读（`papers/cfg-diffusion-distillation/index.html`，扩散模型）
 
-基于 arXiv 论文《Rethinking Classifier-Free Guidance in On-Policy Diffusion Distillation》（arXiv:2607.24731，阿里 Qwen 团队）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Rethinking Classifier-Free Guidance in On-Policy Diffusion Distillation》（arXiv:2607.24731，阿里 Qwen 团队）制作的交互页面，可体验以下内容。
 
 - **欠约束 × 2 组滑杆动画**：γ 旋钮下的合成速度过冲矢量图、e₊/e₋ 平面上的零损失直线——误差可互相补偿骗过损失函数
 - **NBA 失效模式 × 1 组对比动画**：教师负支持有特权信息时，正支误差降、负支误差升的拮抗动力学
@@ -263,7 +207,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### Sol-Attn 视频生成稀疏注意力论文解读（`papers/sol-attn-video/index.html`，视频生成）
 
-基于 arXiv 论文《Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification》（arXiv:2607.24027，NVIDIA）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification》（arXiv:2607.24027，NVIDIA）制作的交互页面，可体验以下内容。
 
 - **核心观察 × 1 组滑杆动画**：代理分数近似高斯分布，τ = μ + βσ 自适应阈值选块——top-k 太死板、top-p 看天吃饭
 - **核心方法 × 2 组动画**：稠密 vs 块稀疏网格对比、选路熔进 online softmax 的流式判决流程（未过线块原地复用做零阶泰勒近似）
@@ -272,7 +216,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### MXAttention 量化论文解读（`papers/mxattention-mxfp4/index.html`，高效推理与压缩）
 
-基于 arXiv 论文《MXAttention: Data-Free Optimal Scaling and Pre-Normalization Quantization for MXFP4 Attention》（arXiv:2607.24377，华为）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《MXAttention: Data-Free Optimal Scaling and Pre-Normalization Quantization for MXFP4 Attention》（arXiv:2607.24377，华为）制作的交互页面，可体验以下内容。
 
 - **两个隐形坑 × 2 组滑杆动画**：幂次缩放的截断-下溢跷跷板（溢出概率 ≈ 19.27%）、在线 softmax 两本账不一致导致行和 ≠ 1
 - **UOS × 1 组曲线动画**：2 的幂缩放的对数周期结构使最优边界与数据分布无关，闭式解 Q\*max = 7.25——零校准、零 QAT
@@ -281,7 +225,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### 证据归因论文解读（`papers/evidence-attribution/index.html`，多模态大模型）
 
-基于 arXiv 论文《Evidence Attribution in Visual Document Understanding without Coordinates or Region Labels》（arXiv:2607.24651）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Evidence Attribution in Visual Document Understanding without Coordinates or Region Labels》（arXiv:2607.24651）制作的交互页面，可体验以下内容。
 
 - **归因失效是接口伪影 × 1 组对比动画**：坐标接口下证据召回最高仅 8.1%、幻觉率 82–97%；换「逐字引用+检索定位」语言接口召回跃升至 25.9–46.9%
 - **引用-检索管线 × 1 组流程动画**：MinerU 切语义块 → 嵌入匹配 → 匈牙利算法一对一指派
@@ -290,7 +234,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### DeCoRAG 文档理解论文解读（`papers/decorag-documents/index.html`，检索增强生成）
 
-基于 arXiv 论文《DeCoRAG: Cognitive Decoupling and Semantic-Aware Cropping for Complex Document Understanding》（arXiv:2607.24554）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《DeCoRAG: Cognitive Decoupling and Semantic-Aware Cropping for Complex Document Understanding》（arXiv:2607.24554）制作的交互页面，可体验以下内容。
 
 - **视觉注意力沉没 × 1 组对比动画**：无引导时 VLM 注意力集体飘向图片左上角（COCR 3.49→0.80），28 条真值关系只抽出 8 条
 - **认知解耦三阶段 × 1 组流程动画**：全局语义锚定 → 双流 RAP-Crop 裁剪（形态学视觉流 + OCR 语义流）→ 带坐标对齐的局部抽取
@@ -299,7 +243,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### τ 触觉 VLA 论文解读（`papers/touch-vla/index.html`，具身智能与机器人）
 
-基于 arXiv 论文《τ: Learning Touch-Augmented Vision-Language-Action Models from Future Visual Supervision》（arXiv:2607.24485）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《τ: Learning Touch-Augmented Vision-Language-Action Models from Future Visual Supervision》（arXiv:2607.24485）制作的交互页面，可体验以下内容。
 
 - **小数据触觉 × 1 组流程动画**：触觉编码器 + 适配器把视觉式触觉翻成 VLA token，不动预训练 π0.5，每任务仅 100 条示教
 - **JEPA 式未来视觉监督 × 2 组动画**：以「手感+动作」预测未来视觉特征变化量，训练期分支推理时整体移除、零部署开销
@@ -308,7 +252,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### CoT 不忠实检测论文解读（`papers/cot-unfaithfulness/index.html`，AI 安全与对齐）
 
-基于 arXiv 论文《Two Regimes of Chain-of-Thought Unfaithfulness: Behavioral Detection Fails Where Models Are Wrong》（arXiv:2607.23458）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Two Regimes of Chain-of-Thought Unfaithfulness: Behavioral Detection Fails Where Models Are Wrong》（arXiv:2607.23458）制作的交互页面，可体验以下内容。
 
 - **核心发现 × 1 组锦标赛动画**：「答错了」单一信号（AUROC 0.696）击败所有专用不忠实检测器——69% 的不忠实 CoT 出现在答错样本上
 - **两个 regime × 1 组切换动画**：答对的世界信号中等有效（0.63–0.67），答错的世界全面失明——而那里正是不忠实的主场
@@ -317,7 +261,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### Zero-Mem 智能体记忆论文解读（`papers/zero-mem/index.html`，LLM 智能体）
 
-基于 arXiv 论文《Zero-Mem: Zero-Token Memory Operations for LLM Agents》（arXiv:2607.29377）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Zero-Mem: Zero-Token Memory Operations for LLM Agents》（arXiv:2607.29377）制作的交互页面，可体验以下内容。
 
 - **零 token 记忆操作 × 1 组范式对比动画**：除最终问答外，记忆构建/组织/路由/检索/校准全程零 LLM 调用、零 LLM token
 - **双视图非生成编目 × 2 组动画**：实体–上下文图（PPR 能量扩散流程动画）+ 时间层级，路由权重 ρ 滑杆实时翻转融合排名
@@ -326,7 +270,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### Sample More, Reflect Less 论文解读（`papers/sample-more-reflect-less/index.html`，推理与思维链）
 
-基于 arXiv 论文《Sample More, Reflect Less: Self-Refine and Reflexion Lose to Repeated Sampling at Equal Token Cost, from 1.5B to 7B》（arXiv:2607.28576）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Sample More, Reflect Less: Self-Refine and Reflexion Lose to Repeated Sampling at Equal Token Cost, from 1.5B to 7B》（arXiv:2607.28576）制作的交互页面，可体验以下内容。
 
 - **公平的账 × 1 组对比动画**：Self-Refine 7 次调用 vs 7 次独立采样，等 token 预算下 72.0% vs 78.3%
 - **成本-准确率曲线 × 1 组滑杆动画**：6 个设置可选，各方法散点按论文实测落位，低于基线曲线者红圈警示——36 组对比 0 胜 10 负
@@ -335,7 +279,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### Beyond Top-K 可解释检索论文解读（`papers/beyond-topk/index.html`，检索增强生成）
 
-基于 arXiv 论文《Beyond Top-K: Replacing Black-Box Retrieval with Interpretable Agentic Operations》（arXiv:2608.06305）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Beyond Top-K: Replacing Black-Box Retrieval with Interpretable Agentic Operations》（arXiv:2608.06305）制作的交互页面，可体验以下内容。
 
 - **切块的原罪 × 1 组滑杆动画**：数字的单位写在上方中位 13 行外的表头里（lakh 与 crore 差 100 倍），块大小 5 档切换看 unitless/yearless 实测破坏率——表感知「钢人」切块也救不了 27~30% 的结构性残差
 - **READ 方法 × 1 组流程动画**：不建向量索引，用 grep/outline/read 三个确定性操作按区间寻址，8 步真实轨迹逐步回放，每步都是可审计的行号
@@ -344,7 +288,7 @@ X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接
 
 ### Answer First, Reason Later 论文解读（`papers/answer-first-dllm/index.html`，推理与思维链）
 
-基于 arXiv 论文《Answer First, Reason Later: Commitment Order in Diffusion LLMs》（arXiv:2608.05687，首尔国立大学）制作的单文件交互页面，内容包括：
+基于 arXiv 论文《Answer First, Reason Later: Commitment Order in Diffusion LLMs》（arXiv:2608.05687，首尔国立大学）制作的交互页面，可体验以下内容。
 
 - **病理直击 × 2 组动画**：纯扩散 vs 半自回归提交顺序时间线对比、GSM8K 真实题目的「答案先冻结 + 推导回填」时间线回放（轨迹 15–24% 处写死答案时推理区 78.7% 仍被掩码）
 - **病因解剖**：EOS 压力（信念）跨解码器几乎相同（0.782 vs 0.766），EOS 承诺（行动）差 2 倍多——病灶在采样器可达性，不在模型信念

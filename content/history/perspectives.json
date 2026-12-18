@@ -1,0 +1,557 @@
+[
+  {
+    "slug": "perplexity",
+    "date": "1977-12",
+    "type": "papers",
+    "title": "Perplexity—a measure of the difficulty of speech recognition tasks",
+    "source": "https://doi.org/10.1121/1.2016299",
+    "topic": "语言建模",
+    "tags": [
+      "困惑度",
+      "语音识别",
+      "信息熵"
+    ],
+    "summary": "这篇会议摘要用困惑度衡量语音识别任务中词序列的预测难度。它把每一步的不确定性换算为等效的候选数量，便于比较不同语言约束。",
+    "related": [
+      {
+        "to": "shannon-1951",
+        "kind": "指标沿革",
+        "reason": "把猜下一个字符所需的信息量与等效候选数量联系起来，并注意按字符和按词计量会得到不同数值。"
+      }
+    ]
+  },
+  {
+    "slug": "brown-classes",
+    "date": "1992-12",
+    "type": "papers",
+    "title": "Class-Based n-gram Models of Natural Language",
+    "source": "https://aclanthology.org/J92-4003/",
+    "topic": "语言建模",
+    "tags": [
+      "统计语言模型",
+      "词类聚类",
+      "数据稀疏"
+    ],
+    "summary": "Brown 等人把词聚成类别，用类别序列及类内词概率估计词序列概率，让很少出现的词也能借用同类词的统计信息。",
+    "related": [
+      {
+        "to": "nnlm-2003",
+        "kind": "表示对比",
+        "reason": "离散词类和连续词向量都能让相似词共享信息，比较它们分别怎样表示词义相近的程度。"
+      }
+    ]
+  },
+  {
+    "slug": "kneser-ney",
+    "date": "1995",
+    "type": "papers",
+    "title": "Improved backing-off for M-gram language modeling",
+    "source": "https://doi.org/10.1109/ICASSP.1995.479394",
+    "topic": "语言建模",
+    "tags": [
+      "回退平滑",
+      "延续概率",
+      "低频词"
+    ],
+    "summary": "Kneser 和 Ney 调整高阶词串证据不足时使用的低阶概率估计。一个词能跟在多少种不同的历史之后，会影响它在新上下文中获得的概率。",
+    "related": [
+      {
+        "to": "brown-classes",
+        "kind": "稀疏性对策",
+        "reason": "用同类词共享计数与根据不同前文的种类估计概率，对集中出现在固定搭配中的词会怎样处理？"
+      }
+    ]
+  },
+  {
+    "slug": "smoothing-study",
+    "date": "1996-06",
+    "type": "papers",
+    "title": "An Empirical Study of Smoothing Techniques for Language Modeling",
+    "source": "https://aclanthology.org/P96-1041/",
+    "topic": "语言建模",
+    "tags": [
+      "平滑方法",
+      "交叉熵",
+      "对照实验"
+    ],
+    "summary": "Chen 和 Goodman 改变训练语料规模、语料来源与模型阶数，用测试集交叉熵比较多种平滑方法，展示方法排名如何随实验条件改变。",
+    "related": [
+      {
+        "to": "perplexity",
+        "kind": "指标解读",
+        "reason": "在分词和测试集相同的条件下，比较交叉熵与困惑度对平滑方法的排序。"
+      },
+      {
+        "to": "kneser-ney",
+        "kind": "目标对照",
+        "reason": "从不同上下文计数的设计出发，检查在不同语料量和模型阶数下应怎样评估平滑效果。"
+      }
+    ]
+  },
+  {
+    "slug": "nlp-from-scratch",
+    "date": "2011",
+    "type": "papers",
+    "title": "Natural Language Processing (Almost) from Scratch",
+    "source": "https://www.jmlr.org/papers/v12/collobert11a.html",
+    "topic": "预训练",
+    "tags": [
+      "词嵌入",
+      "多任务学习",
+      "无监督预训练"
+    ],
+    "summary": "Collobert 等人用无标注文本学习词表示，并用相近的神经网络结构处理词性标注、分块、命名实体识别和语义角色标注，考察任务间共享表示的效果。",
+    "related": [
+      {
+        "to": "elmo-2018",
+        "kind": "表示演进",
+        "reason": "从词表中查出的向量怎样随标注任务调整？再看上下文语言模型如何让同一个词在不同句子中得到不同表示。"
+      }
+    ]
+  },
+  {
+    "slug": "datasheets",
+    "date": "2018-03-23",
+    "type": "papers",
+    "title": "Datasheets for Datasets",
+    "source": "https://arxiv.org/abs/1803.09010",
+    "topic": "数据治理",
+    "tags": [
+      "数据说明书",
+      "数据来源",
+      "适用边界"
+    ],
+    "summary": "提出为数据集配套说明书，记录采集动机、组成、处理过程、使用限制与维护安排，让后续使用者能判断数据是否适合具体任务。",
+    "related": [
+      {
+        "to": "the-pile-2020",
+        "kind": "语料审查",
+        "reason": "对照大型开放语料的组成说明，检查来源、许可、预期用途和潜在缺口分别能否被追溯。"
+      }
+    ]
+  },
+  {
+    "slug": "summary-faithfulness",
+    "date": "2020-05-02",
+    "type": "papers",
+    "title": "On Faithfulness and Factuality in Abstractive Summarization",
+    "source": "https://arxiv.org/abs/2005.00661",
+    "topic": "评测",
+    "tags": [
+      "摘要幻觉",
+      "事实一致性",
+      "人工评价"
+    ],
+    "summary": "通过人工标注区分摘要中与原文矛盾的陈述和原文无法支持的补充信息，分析常用自动摘要指标与事实一致性的差距。",
+    "related": [
+      {
+        "to": "summarize-feedback-2020",
+        "kind": "评测对照",
+        "reason": "人更喜欢的摘要是否有充分原文依据？把整体偏好判断与逐项事实核查分开比较。"
+      }
+    ]
+  },
+  {
+    "slug": "stochastic-parrots",
+    "date": "2021-03",
+    "type": "papers",
+    "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+    "source": "https://courses.cs.washington.edu/courses/cse390hb/24sp/files/stochastic_parrots.pdf",
+    "topic": "安全",
+    "tags": [
+      "数据治理",
+      "资源成本",
+      "语言理解"
+    ],
+    "summary": "Bender 等人讨论扩大语言模型时的算力与环境成本、网络语料中的偏差，以及读者把流畅输出当作有意图表达的风险，主张增加语料策划与记录投入。",
+    "related": [
+      {
+        "to": "scaling-laws-2020",
+        "kind": "研究视角",
+        "reason": "把训练损失随规模下降的经验关系与资源、数据代表性及社会成本放在一起，区分不同研究实际衡量的收益。"
+      },
+      {
+        "to": "c4-audit",
+        "kind": "经验核查",
+        "reason": "用具体语料库的来源与过滤分析，检验对大规模网页数据代表性的担忧。"
+      }
+    ]
+  },
+  {
+    "slug": "c4-audit",
+    "date": "2021-04-18",
+    "type": "papers",
+    "title": "Documenting Large Webtext Corpora: A Case Study on the Colossal Clean Crawled Corpus",
+    "source": "https://arxiv.org/abs/2104.08758",
+    "topic": "数据治理",
+    "tags": [
+      "网页语料",
+      "过滤偏差",
+      "测试集污染"
+    ],
+    "summary": "追查 C4 英语语料的网页来源与过滤过程，发现机器生成文本、评测样本等内容，还分析了屏蔽词过滤对不同群体相关文本的影响。",
+    "related": [
+      {
+        "to": "t5-2019",
+        "kind": "数据溯源",
+        "reason": "把 T5 的语料构建步骤与 C4 样本审计逐项对应，判断清洗规则留下了哪些来源和内容。"
+      },
+      {
+        "to": "datasheets",
+        "kind": "记录规范",
+        "reason": "若要重现过滤造成的语料偏移，数据说明书需要记录哪些采集与清洗细节？"
+      }
+    ]
+  },
+  {
+    "slug": "dedup-training",
+    "date": "2021-07-14",
+    "type": "papers",
+    "title": "Deduplicating Training Data Makes Language Models Better",
+    "source": "https://arxiv.org/abs/2107.06499",
+    "topic": "训练数据",
+    "tags": [
+      "去重",
+      "训练记忆",
+      "测试集重叠"
+    ],
+    "summary": "测量训练语料中的重复长片段和近似重复样本，研究去重对逐字复现、训练效率及训练集与验证集重叠的影响。",
+    "related": [
+      {
+        "to": "memorization-2020",
+        "kind": "风险缓解",
+        "reason": "对照模型复现训练文本的观察结果，检查减少重复曝光能缓解哪些记忆现象。"
+      }
+    ]
+  },
+  {
+    "slug": "red-team-lm",
+    "date": "2022-02-07",
+    "type": "papers",
+    "title": "Red Teaming Language Models with Language Models",
+    "source": "https://arxiv.org/abs/2202.03286",
+    "topic": "安全",
+    "tags": [
+      "红队测试",
+      "自动评估",
+      "对话安全"
+    ],
+    "summary": "让一个语言模型生成测试问题，用分类器找出可能引发另一个模型有害回答的样本，比较不同生成策略能覆盖哪些失败情形。",
+    "related": [
+      {
+        "to": "realtoxicityprompts-2020",
+        "kind": "测试设计",
+        "reason": "比较从真实网页采样续写开头与主动生成对话问题，分析两种测试各自遗漏的风险。"
+      }
+    ]
+  },
+  {
+    "slug": "rome",
+    "date": "2022-02-10",
+    "type": "papers",
+    "title": "Locating and Editing Factual Associations in GPT",
+    "source": "https://arxiv.org/abs/2202.05262",
+    "topic": "可解释性",
+    "tags": [
+      "因果追踪",
+      "知识编辑",
+      "前馈网络"
+    ],
+    "summary": "在 GPT 系列模型中干预隐藏状态，研究事实关联在何处影响预测，并用秩一权重更新修改特定关联，测试改写能否泛化及是否波及邻近事实。",
+    "related": [
+      {
+        "to": "lora-2021",
+        "kind": "机制对照",
+        "reason": "同样使用低秩权重变化，单条事实编辑和下游任务适配在选层、目标与验证方式上有何差异？"
+      }
+    ]
+  },
+  {
+    "slug": "big-bench",
+    "date": "2022-06-09",
+    "type": "papers",
+    "title": "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models",
+    "source": "https://arxiv.org/abs/2206.04615",
+    "topic": "评测",
+    "tags": [
+      "多任务基准",
+      "模型规模",
+      "能力评估"
+    ],
+    "summary": "BIG-bench 汇集两百多项社区贡献的任务，比较多个模型家族及不同规模的表现，记录不同任务上平缓、突变或反常的得分曲线。",
+    "related": [
+      {
+        "to": "emergence",
+        "kind": "现象与定义",
+        "reason": "先看跨任务原始曲线，再看涌现研究如何定义小模型表现与大模型表现之间的落差。"
+      }
+    ]
+  },
+  {
+    "slug": "lm-calibration",
+    "date": "2022-07-11",
+    "type": "papers",
+    "title": "Language Models (Mostly) Know What They Know",
+    "source": "https://arxiv.org/abs/2207.05221",
+    "topic": "评测",
+    "tags": [
+      "置信度",
+      "自我评估",
+      "概率校准"
+    ],
+    "summary": "研究模型如何估计自己给出的答案是否正确，以及在作答前能否判断自己具备答题所需的知识。作者比较了不同提问方式和任务迁移时的校准表现。",
+    "related": [
+      {
+        "to": "truthfulqa-2021",
+        "kind": "可信度评测",
+        "reason": "把一道题是否答对与模型对答案的自信程度分别记录，检查高置信度是否也可能伴随流行误解。"
+      }
+    ]
+  },
+  {
+    "slug": "reward-overoptimization",
+    "date": "2022-10-19",
+    "type": "papers",
+    "title": "Scaling Laws for Reward Model Overoptimization",
+    "source": "https://arxiv.org/abs/2210.10760",
+    "topic": "对齐",
+    "tags": [
+      "奖励模型",
+      "过度优化",
+      "代理指标"
+    ],
+    "summary": "用一个固定的参考奖励模型模拟人类偏好，再训练较弱的代理模型。实验比较强化学习和多次采样筛选中，代理得分持续提高时参考得分怎样变化。",
+    "related": [
+      {
+        "to": "hh-rlhf",
+        "kind": "评估边界",
+        "reason": "把模拟参考奖励的可控实验与人类偏好数据上的实际对齐训练对照，区分代理得分和人类判断。"
+      }
+    ]
+  },
+  {
+    "slug": "self-instruct",
+    "date": "2022-12-20",
+    "type": "papers",
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "source": "https://arxiv.org/abs/2212.10560",
+    "topic": "合成数据",
+    "tags": [
+      "指令生成",
+      "样本过滤",
+      "指令微调"
+    ],
+    "summary": "从少量人工编写的种子任务出发，用语言模型生成新指令、输入和输出，过滤重复或无效样本后再用于微调。",
+    "related": [
+      {
+        "to": "flan-2021",
+        "kind": "数据来源",
+        "reason": "比较从已有任务编写指令与自动扩展指令集合，重点看任务多样性和质量由谁把关。"
+      }
+    ]
+  },
+  {
+    "slug": "selfcheckgpt",
+    "date": "2023-03-15",
+    "type": "papers",
+    "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+    "source": "https://arxiv.org/abs/2303.08896",
+    "topic": "评测",
+    "tags": [
+      "幻觉检测",
+      "多次采样",
+      "一致性"
+    ],
+    "summary": "SelfCheckGPT 比较同一问题多次生成的文本，用陈述间的一致性估计幻觉风险，适用于无法直接读取模型内部概率的场景。",
+    "related": [
+      {
+        "to": "summary-faithfulness",
+        "kind": "证据对比",
+        "reason": "多次回答一致与原始材料支持是两项不同判断。若模型反复给出同一错说法，两种评估会如何打分？"
+      },
+      {
+        "to": "wenghallucination",
+        "kind": "方法边界",
+        "reason": "把采样一致性与外部知识核查放在一起，区分风险提示和事实核验。"
+      }
+    ]
+  },
+  {
+    "slug": "pythia",
+    "date": "2023-04-03",
+    "type": "papers",
+    "title": "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling",
+    "source": "https://arxiv.org/abs/2304.01373",
+    "topic": "工程",
+    "tags": [
+      "开放模型",
+      "实验复现",
+      "训练检查点"
+    ],
+    "summary": "Pythia 提供多个规模的语言模型、训练过程中的密集检查点和重建数据顺序的工具，让研究者能对照参数规模及训练进度考察记忆和少样本表现。",
+    "related": [
+      {
+        "to": "olmo",
+        "kind": "开放程度",
+        "reason": "对照两个项目公开的训练语料、代码、模型权重和中间状态，判断能复查哪些训练过程。"
+      },
+      {
+        "to": "emergence-mirage",
+        "kind": "实验复现",
+        "reason": "对相同的训练检查点应用多种计分规则，可以怎样分离训练进程与评测指标的影响？"
+      }
+    ]
+  },
+  {
+    "slug": "emergence-mirage",
+    "date": "2023-04-28",
+    "type": "papers",
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "source": "https://arxiv.org/abs/2304.15004",
+    "topic": "评测",
+    "tags": [
+      "涌现争议",
+      "计分方式",
+      "连续指标"
+    ],
+    "summary": "作者在部分被视为涌现的任务上更换计分方式，展示严格匹配等离散指标可能让平缓的能力变化表现为分数突跃，并提出检验这一解释的方法。",
+    "related": [
+      {
+        "to": "emergence",
+        "kind": "结论辨析",
+        "reason": "固定模型输出后改用逐词或连续分数，检查曲线中的突跃来自预测行为还是计分规则。"
+      }
+    ]
+  },
+  {
+    "slug": "unfaithful-cot",
+    "date": "2023-05-07",
+    "type": "papers",
+    "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+    "source": "https://arxiv.org/abs/2305.04388",
+    "topic": "可解释性",
+    "tags": [
+      "思维链",
+      "解释忠实度",
+      "提示偏差"
+    ],
+    "summary": "在选择题提示中植入与解题无关的偏置信号，观察模型是否改变答案，以及写出的推理是否承认这种影响。部分解释会为受偏差影响的答案补充看似合理的理由。",
+    "related": [
+      {
+        "to": "cot",
+        "kind": "评估视角",
+        "reason": "让模型写出步骤可以改变答题表现，但这些步骤是否说明了答案真正受哪些线索影响，还需要单独测试。"
+      },
+      {
+        "to": "cot-monitor",
+        "kind": "监测边界",
+        "reason": "若模型写出的理由可能遗漏影响答案的线索，基于思维链的监测还须独立验证哪些假设？"
+      }
+    ]
+  },
+  {
+    "slug": "model-collapse",
+    "date": "2023-05-27",
+    "type": "papers",
+    "title": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
+    "source": "https://arxiv.org/abs/2305.17493",
+    "topic": "合成数据",
+    "tags": [
+      "模型坍缩",
+      "递归训练",
+      "长尾分布"
+    ],
+    "summary": "研究连续多代模型使用上一代生成数据训练时的分布变化。在作者测试的递归替换设置中，低概率样本逐渐消失，模型对原始分布的刻画随之退化。",
+    "related": [
+      {
+        "to": "self-instruct",
+        "kind": "使用条件",
+        "reason": "比较生成指令后进行筛选与多代替换训练语料，区分一次性数据扩充和长期反馈循环。"
+      }
+    ]
+  },
+  {
+    "slug": "alignment-tax",
+    "date": "2023-09-12",
+    "type": "papers",
+    "title": "Mitigating the Alignment Tax of RLHF",
+    "source": "https://arxiv.org/abs/2309.06256",
+    "topic": "对齐",
+    "tags": [
+      "对齐税",
+      "能力遗忘",
+      "权重平均"
+    ],
+    "summary": "作者在 OpenLLaMA-3B 上衡量偏好优化后原有任务能力的下降，比较多种缓解遗忘的方法，并考察在对齐前后模型权重之间做插值的效果。",
+    "related": [
+      {
+        "to": "instructgpt",
+        "kind": "方法对照",
+        "reason": "对照在偏好训练时混入预训练数据与训练后对权重插值，两者分别在何时干预能力回退？"
+      }
+    ]
+  },
+  {
+    "slug": "contamination-test",
+    "date": "2023-10-26",
+    "type": "papers",
+    "title": "Proving Test Set Contamination in Black Box Language Models",
+    "source": "https://arxiv.org/abs/2310.17623",
+    "topic": "评测",
+    "tags": [
+      "测试集污染",
+      "黑箱检验",
+      "样本顺序"
+    ],
+    "summary": "在测试样本可交换等假设下，比较模型对原始样本顺序和随机排列的似然，利用顺序记忆寻找测试集污染的统计证据。",
+    "related": [
+      {
+        "to": "dedup-training",
+        "kind": "证据对照",
+        "reason": "能访问训练数据时可以直接检查重叠；只能查询模型时，顺序检验依赖哪些额外假设？"
+      }
+    ]
+  },
+  {
+    "slug": "harmbench",
+    "date": "2024-02-06",
+    "type": "papers",
+    "title": "HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal",
+    "source": "https://arxiv.org/abs/2402.04249",
+    "topic": "安全",
+    "tags": [
+      "安全评测",
+      "拒答稳健性",
+      "红队测试"
+    ],
+    "summary": "HarmBench 统一有害行为测试集、模型拒答评估和判定流程，用于在较一致的条件下比较不同模型与安全训练方案的稳健性。",
+    "related": [
+      {
+        "to": "red-team-lm",
+        "kind": "评测演进",
+        "reason": "从自动寻找失败样本到跨模型比较，哪些任务范围和判定规则需要预先固定？"
+      }
+    ]
+  },
+  {
+    "slug": "collapse-accumulation",
+    "date": "2024-04-01",
+    "type": "papers",
+    "title": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data",
+    "source": "https://arxiv.org/abs/2404.01413",
+    "topic": "合成数据",
+    "tags": [
+      "模型坍缩",
+      "数据累积",
+      "对照实验"
+    ],
+    "summary": "作者比较每代用新数据替换旧数据和持续保留真实数据、累积合成数据两种设置。在所测条件下，累积策略可以避免替换式训练中观察到的性能坍缩。",
+    "related": [
+      {
+        "to": "model-collapse",
+        "kind": "结论辨析",
+        "reason": "把训练数据保留方式列为对照变量，再判断两篇论文对递归训练风险的结论为何不同。"
+      }
+    ]
+  }
+]

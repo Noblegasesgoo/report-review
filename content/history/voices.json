@@ -1,0 +1,463 @@
+[
+  {
+    "slug": "rnnkarpathy",
+    "date": "2015-05-21",
+    "type": "posts",
+    "title": "The Unreasonable Effectiveness of Recurrent Neural Networks",
+    "source": "https://karpathy.github.io/2015/05/21/rnn-effectiveness/",
+    "topic": "语言建模",
+    "tags": [
+      "循环网络",
+      "字符生成"
+    ],
+    "summary": "Karpathy 用剧本、源代码等样例展示字符级循环网络如何学习文本结构，并观察网络内部单元的响应。",
+    "related": [
+      {
+        "to": "gpt2illustrated",
+        "kind": "架构对照",
+        "reason": "对比循环隐藏状态与解码器自注意力如何利用已经生成的文本。"
+      }
+    ]
+  },
+  {
+    "slug": "illustrated",
+    "date": "2018-06-27",
+    "type": "posts",
+    "title": "The Illustrated Transformer",
+    "source": "https://jalammar.github.io/illustrated-transformer/",
+    "topic": "模型架构",
+    "tags": [
+      "自注意力",
+      "图解教程"
+    ],
+    "summary": "Jay Alammar 用翻译示例逐层图解编码器、解码器、多头注意力与位置编码，把矩阵运算对应到词之间的信息传递。",
+    "related": [
+      {
+        "to": "gpt2illustrated",
+        "kind": "教程延伸",
+        "reason": "从包含编码器和解码器的翻译模型，过渡到只保留解码器的生成模型。"
+      }
+    ]
+  },
+  {
+    "slug": "recipe",
+    "date": "2019-04-25",
+    "type": "posts",
+    "title": "A Recipe for Training Neural Networks",
+    "source": "https://karpathy.github.io/2019/04/25/recipe/",
+    "topic": "工程",
+    "tags": [
+      "训练调试",
+      "数据检查"
+    ],
+    "summary": "Karpathy 整理从检查数据、验证小样本拟合到调参的训练排错流程，强调先建立可解释的基线。",
+    "related": [
+      {
+        "to": "rnnkarpathy",
+        "kind": "实践对照",
+        "reason": "回看早期字符生成实验，理解检查数据和观察模型输出如何帮助排查训练问题。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt2illustrated",
+    "date": "2019-08-12",
+    "type": "posts",
+    "title": "The Illustrated GPT-2 (Visualizing Transformer Language Models)",
+    "source": "https://jalammar.github.io/illustrated-gpt2/",
+    "topic": "语言建模",
+    "tags": [
+      "自回归生成",
+      "掩码注意力"
+    ],
+    "summary": "Jay Alammar 逐步追踪 GPT-2 从输入词元到下一个词元的计算，解释因果掩码和单步生成时历史信息的重用。",
+    "related": [
+      {
+        "to": "vllm",
+        "kind": "原理到系统",
+        "reason": "从重用历史键值的必要性读到并发生成时的缓存分配。"
+      }
+    ]
+  },
+  {
+    "slug": "goodside",
+    "date": "2022-09-12",
+    "type": "x",
+    "title": "Riley Goodside 展示 GPT-3 的指令冲突",
+    "source": "https://x.com/goodside/status/1569128808308957185",
+    "topic": "安全",
+    "tags": [
+      "提示注入",
+      "指令边界"
+    ],
+    "summary": "Riley Goodside 发布例子，指出模型可能将待处理文本中的指令当作新的任务要求，偏离应用原本的意图。",
+    "related": [
+      {
+        "to": "willison",
+        "kind": "同期讨论",
+        "reason": "将原帖展示的现象与同日技术文章提出的提示注入概念对照。"
+      }
+    ]
+  },
+  {
+    "slug": "willison",
+    "date": "2022-09-12",
+    "type": "posts",
+    "title": "Prompt injection attacks against GPT-3",
+    "source": "https://simonwillison.net/2022/Sep/12/prompt-injection/",
+    "topic": "安全",
+    "tags": [
+      "提示注入",
+      "应用安全"
+    ],
+    "summary": "Simon Willison 将应用提示与外部输入混合带来的风险称为提示注入，讨论这类风险对模型应用的影响。",
+    "related": [
+      {
+        "to": "willison25",
+        "kind": "风险演进",
+        "reason": "从单次任务被误导进一步分析具备数据访问与外部通信能力的智能体风险。"
+      }
+    ]
+  },
+  {
+    "slug": "hf",
+    "date": "2022-12-09",
+    "type": "posts",
+    "title": "Illustrating Reinforcement Learning from Human Feedback (RLHF)",
+    "source": "https://huggingface.co/blog/rlhf",
+    "topic": "对齐",
+    "tags": [
+      "人类反馈",
+      "强化学习"
+    ],
+    "summary": "Hugging Face 作者用流程图说明从预训练模型出发，如何收集人类偏好、拟合奖励模型并更新生成策略。",
+    "related": [
+      {
+        "to": "instructgpt",
+        "kind": "原理与实验",
+        "reason": "把教程拆解的三个阶段对应到 InstructGPT 的具体数据和训练流程。"
+      }
+    ]
+  },
+  {
+    "slug": "wengprompt",
+    "date": "2023-03-15",
+    "type": "posts",
+    "title": "Prompt Engineering",
+    "source": "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
+    "topic": "语言建模",
+    "tags": [
+      "提示工程",
+      "少样本学习"
+    ],
+    "summary": "Lilian Weng 梳理示例选择、指令写法和中间推理等提示方法，说明不同任务如何组织输入。",
+    "related": [
+      {
+        "to": "zero-cot",
+        "kind": "方法延伸",
+        "reason": "对读综合提示策略与单独测试分步思考指令的零样本实验。"
+      }
+    ]
+  },
+  {
+    "slug": "huggingface",
+    "date": "2023-05-11",
+    "type": "posts",
+    "title": "Assisted Generation: a new direction toward low-latency text generation",
+    "source": "https://huggingface.co/blog/assisted-generation",
+    "topic": "工程",
+    "tags": [
+      "辅助生成",
+      "解码加速"
+    ],
+    "summary": "Hugging Face 展示让小模型提出候选、由大模型验证的实现，分析辅助模型的速度和命中情况如何影响整体延迟。",
+    "related": [
+      {
+        "to": "speculative",
+        "kind": "工程实现",
+        "reason": "将候选验证原理与实际生成接口中的延迟权衡联系起来。"
+      }
+    ]
+  },
+  {
+    "slug": "wengagent",
+    "date": "2023-06-23",
+    "type": "posts",
+    "title": "LLM Powered Autonomous Agents",
+    "source": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+    "topic": "智能体",
+    "tags": [
+      "任务规划",
+      "记忆管理",
+      "工具使用"
+    ],
+    "summary": "Lilian Weng 从规划、记忆和工具使用三个方面拆解自主智能体，整理任务分解、反思与外部检索的研究实例。",
+    "related": [
+      {
+        "to": "react",
+        "kind": "框架对照",
+        "reason": "把交替推理和行动放回完整智能体架构，辨认还需要哪些记忆与规划组件。"
+      }
+    ]
+  },
+  {
+    "slug": "huggingmoe",
+    "date": "2023-12-11",
+    "type": "posts",
+    "title": "Mixture of Experts Explained",
+    "source": "https://huggingface.co/blog/moe",
+    "topic": "模型架构",
+    "tags": [
+      "混合专家",
+      "负载均衡"
+    ],
+    "summary": "Hugging Face 作者从专家选择、容量与负载均衡讲解稀疏模型，区分每次计算的参数量和部署时需要容纳的权重。",
+    "related": [
+      {
+        "to": "mixtral",
+        "kind": "原理与实例",
+        "reason": "用混合专家教程解释 Mixtral 每个词元只激活部分专家的设计。"
+      }
+    ]
+  },
+  {
+    "slug": "deepmind",
+    "date": "2023-12-14",
+    "type": "posts",
+    "title": "FunSearch: Making new discoveries in mathematical sciences using Large Language Models",
+    "source": "https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/",
+    "topic": "推理",
+    "tags": [
+      "程序搜索",
+      "自动评估"
+    ],
+    "summary": "Google DeepMind 介绍如何让模型生成候选程序、由评估器筛选并循环改进，展示组合数学与装箱问题上的研究结果。",
+    "related": [
+      {
+        "to": "tree-of-thoughts",
+        "kind": "搜索对照",
+        "reason": "比较由外部程序验证候选解和由语言模型评估中间思路的反馈信号。"
+      }
+    ]
+  },
+  {
+    "slug": "anthropicfeatures",
+    "date": "2024-05-21",
+    "type": "posts",
+    "title": "Mapping the mind of a large language model",
+    "source": "https://www.anthropic.com/research/mapping-mind-language-model",
+    "topic": "可解释性",
+    "tags": [
+      "稀疏特征",
+      "模型分析"
+    ],
+    "summary": "Anthropic 在 Claude 3 Sonnet 的激活中提取可解释特征，并观察人为增强部分特征对生成行为的影响。",
+    "related": [
+      {
+        "to": "anthropiccircuits",
+        "kind": "方法演进",
+        "reason": "从找出与概念有关的单个特征，转向追踪多个特征共同影响回答的路径。"
+      }
+    ]
+  },
+  {
+    "slug": "wenghallucination",
+    "date": "2024-07-07",
+    "type": "posts",
+    "title": "Extrinsic Hallucinations in LLMs",
+    "source": "https://lilianweng.github.io/posts/2024-07-07-hallucination/",
+    "topic": "评测",
+    "tags": [
+      "事实核查",
+      "幻觉检测"
+    ],
+    "summary": "Lilian Weng 围绕生成内容与外部事实不符的问题，整理训练数据、评估方法和检索等缓解手段。",
+    "related": [
+      {
+        "to": "self-rag",
+        "kind": "方法延伸",
+        "reason": "把外部事实核验问题与检索后检查证据支持度的具体方法对应起来。"
+      }
+    ]
+  },
+  {
+    "slug": "qwenblog",
+    "date": "2024-09-19",
+    "type": "posts",
+    "title": "Qwen2.5: A Party of Foundation Models!",
+    "source": "https://qwenlm.github.io/blog/qwen2.5/",
+    "topic": "预训练",
+    "tags": [
+      "通义千问",
+      "开放权重"
+    ],
+    "summary": "通义千问团队介绍 Qwen2.5 通用、代码和数学模型的发布范围，列出不同尺寸和面向开发者的使用方式。",
+    "related": [
+      {
+        "to": "qwen25",
+        "kind": "发布与报告",
+        "reason": "发布帖说明当时开放的模型，后续报告补充训练数据和评测细节。"
+      }
+    ]
+  },
+  {
+    "slug": "v3post",
+    "date": "2024-12-26",
+    "type": "x",
+    "title": "DeepSeek 发布 V3",
+    "source": "https://x.com/deepseek_ai/status/1872242657348710721",
+    "topic": "工程",
+    "tags": [
+      "模型发布",
+      "推理服务"
+    ],
+    "summary": "DeepSeek 官方发布帖宣布 V3 上线，概述生成速度、接口兼容性与模型开放计划。",
+    "related": [
+      {
+        "to": "deepseek-v3",
+        "kind": "发布与报告",
+        "reason": "对照当日发布口径和随后提交的训练、系统与评测报告。"
+      }
+    ]
+  },
+  {
+    "slug": "willison24",
+    "date": "2024-12-31",
+    "type": "posts",
+    "title": "Things we learned about LLMs in 2024",
+    "source": "https://simonwillison.net/2024/Dec/31/llms-in-2024/",
+    "topic": "语言建模",
+    "tags": [
+      "年度回顾",
+      "模型应用"
+    ],
+    "summary": "Simon Willison 从开发者使用经历回顾模型成本、开放权重、多模态与编程工具的变化，汇集当年的实践观察。",
+    "related": [
+      {
+        "to": "gpt4o",
+        "kind": "应用观察",
+        "reason": "对照官方介绍的多模态能力和开发者回顾中的实际应用变化。"
+      }
+    ]
+  },
+  {
+    "slug": "qwenlong",
+    "date": "2025-01-27",
+    "type": "posts",
+    "title": "Qwen2.5-1M: Deploy Your Own Qwen with Context Length up to 1M Tokens",
+    "source": "https://qwenlm.github.io/blog/qwen2.5-1m/",
+    "topic": "上下文",
+    "tags": [
+      "长上下文",
+      "部署优化"
+    ],
+    "summary": "通义千问团队介绍百万词元上下文版本，说明长序列训练、推理框架改动和本地部署的硬件需求。",
+    "related": [
+      {
+        "to": "gemini15",
+        "kind": "长文本对照",
+        "reason": "对比两套百万级上下文方案的评测任务和公开部署条件。"
+      }
+    ]
+  },
+  {
+    "slug": "flashmla",
+    "date": "2025-02-24",
+    "type": "x",
+    "title": "DeepSeek 开源周首日发布 FlashMLA",
+    "source": "https://x.com/deepseek_ai/status/1893836827574030466",
+    "topic": "工程",
+    "tags": [
+      "潜在注意力",
+      "解码算子"
+    ],
+    "summary": "DeepSeek 公布面向 Hopper GPU 的多头潜在注意力解码内核，介绍变长序列和分页键值缓存支持。",
+    "related": [
+      {
+        "to": "deepseek-v2",
+        "kind": "工程实现",
+        "reason": "对照模型中的键值压缩设计与部署时处理不同请求长度的解码内核。"
+      }
+    ]
+  },
+  {
+    "slug": "qwenqwq",
+    "date": "2025-03-06",
+    "type": "posts",
+    "title": "QwQ-32B: Embracing the Power of Reinforcement Learning",
+    "source": "https://qwenlm.github.io/blog/qwq-32b/",
+    "topic": "推理",
+    "tags": [
+      "强化学习",
+      "数学推理"
+    ],
+    "summary": "通义千问团队介绍 QwQ-32B 分阶段强化学习，先以数学和代码的可验证反馈训练，再扩展到通用任务。",
+    "related": [
+      {
+        "to": "deepseekmath",
+        "kind": "方法对照",
+        "reason": "比较数学任务中的组相对优化与从可验证任务逐步扩展训练范围的做法。"
+      }
+    ]
+  },
+  {
+    "slug": "anthropiccircuits",
+    "date": "2025-03-27",
+    "type": "posts",
+    "title": "Tracing the thoughts of a large language model",
+    "source": "https://www.anthropic.com/research/tracing-thoughts-language-model",
+    "topic": "可解释性",
+    "tags": [
+      "归因图",
+      "推理机制"
+    ],
+    "summary": "Anthropic 用归因图研究 Claude 3.5 Haiku 生成回答时的内部路径，展示多语言、诗歌规划与推理案例，并说明方法覆盖有限。",
+    "related": [
+      {
+        "to": "cot",
+        "kind": "证据对照",
+        "reason": "对比模型写出的中间步骤与研究者通过内部激活追踪的计算过程。"
+      }
+    ]
+  },
+  {
+    "slug": "willison25",
+    "date": "2025-06-16",
+    "type": "posts",
+    "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+    "source": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+    "topic": "安全",
+    "tags": [
+      "智能体安全",
+      "权限管理"
+    ],
+    "summary": "Simon Willison 提出一个风险判断框架，关注智能体同时接触私人数据、不可信内容和外部通信时的泄露风险。",
+    "related": [
+      {
+        "to": "mcp",
+        "kind": "安全视角",
+        "reason": "评估工具与数据源接入后新增的权限组合，区分接口标准与应用授权。"
+      }
+    ]
+  },
+  {
+    "slug": "ctxpost",
+    "date": "2025-06-25",
+    "type": "x",
+    "title": "Karpathy 谈从提示工程到上下文工程",
+    "source": "https://x.com/karpathy/status/1937902205765607626",
+    "topic": "上下文",
+    "tags": [
+      "上下文工程",
+      "信息组织"
+    ],
+    "summary": "Karpathy 主张把工业应用中选择指令、样例、检索结果和工具信息的过程称为上下文工程，强调有限窗口里的信息配置。",
+    "related": [
+      {
+        "to": "wengprompt",
+        "kind": "观点延伸",
+        "reason": "从如何写好提示扩展到运行时如何组合多种信息来源。"
+      }
+    ]
+  }
+]

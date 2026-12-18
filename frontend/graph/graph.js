@@ -1,3 +1,6 @@
+if(!topics.length){
+  document.querySelector('main').innerHTML='<h1>暂无学习专题</h1><a href="../topology/index.html">查看全部归档关系 →</a>'
+}else{
 const allSteps=topics.flatMap(t=>t.steps)
 function drawEdges(){
   const box=el('tree').getBoundingClientRect()
@@ -39,7 +42,7 @@ function renderGraph(){
   })
   el('detail').innerHTML=`<span class="badge">${selected.label} · ${escapeText(a.topic)}</span>
     <h2>${escapeText(a.title)}</h2><p>${escapeText(a.summary)}</p>
-    <div class="actions"><a class="primary" href="../${escapeText(a.href)}">阅读解读 ↗</a><a href="../paths/index.html#${a.id}">在路线中定位</a></div>
+    <div class="actions"><a class="primary" href="../${escapeText(a.href)}">阅读解读 ↗</a><a href="../topology/index.html#${a.id}">查看全部关联</a><a href="../paths/index.html#${a.id}">在路线中定位</a></div>
     <h3>对读建议</h3>${peers.map(s=>related(s,peerReason(s))).join('')}${links.join('')}<button id="back-map">↑ 返回图谱</button>`
   el('back-map').onclick=()=>{
     const node=document.querySelector('.node[aria-current]')
@@ -79,3 +82,4 @@ window.addEventListener('DOMContentLoaded',revealSelection)
 if(location.hash==='#detail')history.replaceState(null,'','#agents')
 renderGraph()
 new ResizeObserver(drawEdges).observe(el('tree'))
+}

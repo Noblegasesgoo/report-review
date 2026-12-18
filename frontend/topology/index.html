@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全站拓扑图 · 报告解读</title>
+<meta name="description" content="从论文、X、报告与新闻的关联网络，找到值得对读的研究与原帖。">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="topology.css">
+<script defer src="../assets/site.js"></script>
+<script src="../assets/catalog.js"></script>
+<script src="../assets/history.js"></script>
+<script src="../radar/data.js"></script>
+<script src="../assets/network.js"></script>
+<script defer src="topology.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<div class="intro row">
+<div><h1>全站拓扑图</h1><p>沿连线探索论文、X、新闻和报告，点选节点查看关联依据。</p></div>
+<a href="../graph/index.html">按主题浏览知识图谱 →</a>
+</div>
+<div class="row tools">
+<div class="row filters">
+<button id="archive" aria-pressed="true">全部归档</button>
+<select id="collection" aria-label="筛选归档范围">
+<option value="all">全部年代和内容</option>
+<option value="archive">交互解读</option>
+<option value="history">模型发展史</option>
+<option value="early">历史 · 2012 及以前</option>
+<option value="neural">历史 · 2013 – 2016</option>
+<option value="pretrain">历史 · 2017 – 2021</option>
+<option value="expand">历史 · 2022 – 2024</option>
+<option value="recent">历史 · 2025 至今</option>
+</select>
+<button id="cross" aria-pressed="false">论文 ↔ X</button>
+<button id="radar" aria-pressed="false">＋ 雷达候选</button>
+</div>
+<div class="search">
+<label>
+<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input id="query" type="search" aria-label="搜索标题、主题或标签" placeholder="搜索标题、主题或标签" autocomplete="off">
+</label>
+<div id="results" hidden></div>
+</div>
+</div>
+<div class="layout">
+<section class="panel chart" aria-label="关联网络">
+<div class="row head">
+<strong id="count" role="status"></strong>
+<div class="row controls">
+<button id="minus" aria-label="缩小" title="缩小">−</button><span id="scale"></span><button id="plus" aria-label="放大" title="放大">＋</button>
+<button id="reset" title="清除筛选和聚焦，重置视图">重置</button>
+</div>
+</div>
+<div class="row legend">
+<span class="papers">论文</span><span class="x">X</span><span class="posts">博文</span><span class="reports">报告</span><span class="news">新闻</span>
+<span class="solid">已标注</span><span class="dashed">主题推测</span>
+</div>
+<div id="stage" tabindex="0" role="group" aria-label="网络画布。方向键切换节点，回车查看，按加减号缩放。">
+<div id="world"><svg id="edges" aria-hidden="true"></svg><div id="vertices"></div></div>
+<div id="empty" hidden></div>
+</div>
+<div class="row foot">
+<span>拖动画布 · 双指或滚轮缩放 · 方向键选点</span>
+<button id="locate">定位选中节点</button>
+</div>
+</section>
+<section class="panel info" aria-label="所选节点" id="info" tabindex="-1"></section>
+</div>
+<noscript>请启用 JavaScript 查看拓扑图。</noscript>
+</main>
+</body>
+</html>

@@ -1,0 +1,1774 @@
+[
+  {
+    "slug": "shannon-communication-1948",
+    "date": "1948-07",
+    "type": "papers",
+    "title": "A Mathematical Theory of Communication",
+    "source": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+    "topic": "语言建模",
+    "tags": [
+      "技术前史",
+      "信息论",
+      "序列近似"
+    ],
+    "summary": "香农在通信理论论文中用字母和词的不同阶统计分布逐步逼近英语，展示加入相邻符号的依赖关系如何让抽样文本更像自然语言。",
+    "related": [
+      {
+        "to": "shannon-1951",
+        "kind": "问题延续",
+        "reason": "1948 年用统计规律生成近似文本，1951 年让人预测后续字符，两种实验如何刻画语言中的冗余？"
+      }
+    ]
+  },
+  {
+    "slug": "turing-1950",
+    "date": "1950-10",
+    "type": "papers",
+    "title": "Computing Machinery and Intelligence",
+    "source": "https://www.cs.toronto.edu/~frank/csc2501/Readings/R1_Turing/Turing-1950.pdf",
+    "topic": "评测",
+    "tags": [
+      "技术前史",
+      "模仿游戏",
+      "交互评测"
+    ],
+    "summary": "图灵以模仿游戏讨论机器智能，设想评判者通过文字交互辨别回答者身份。这个思想实验把关注点放在可观察的交互表现上。",
+    "related": [
+      {
+        "to": "eliza-1966",
+        "kind": "技术前史",
+        "reason": "对照模仿游戏的判断条件与脚本化对话的实际机制，思考看似自然的回答能证明什么。"
+      }
+    ]
+  },
+  {
+    "slug": "shannon-1951",
+    "date": "1951-01",
+    "type": "papers",
+    "title": "Prediction and Entropy of Printed English",
+    "source": "https://languagelog.ldc.upenn.edu/myl/Shannon1950.pdf",
+    "topic": "语言建模",
+    "tags": [
+      "信息熵",
+      "字符预测"
+    ],
+    "summary": "香农让人逐个猜测英文文本中的下一个字符，用猜测结果估计语言的熵与冗余。实验展示了更长的上下文如何改变预测难度。",
+    "related": [
+      {
+        "to": "nnlm-2003",
+        "kind": "问题延续",
+        "reason": "从人猜下一个字符，到神经网络估计下一个词的概率，比较两种方法怎样量化预测的不确定性。"
+      }
+    ]
+  },
+  {
+    "slug": "eliza-1966",
+    "date": "1966-01",
+    "type": "papers",
+    "title": "ELIZA—A Computer Program for the Study of Natural Language Communication Between Man and Machine",
+    "source": "https://courses.cs.umbc.edu/undergraduate/CMSC471/papers/weizenbaum.eliza.1966.pdf",
+    "topic": "对话系统",
+    "tags": [
+      "技术前史",
+      "规则对话",
+      "模式匹配"
+    ],
+    "summary": "魏岑鲍姆介绍 ELIZA 如何依据关键词、分解规则和重组模板生成回复。论文以模拟心理咨询的脚本展示规则程序怎样维持对话。",
+    "related": [
+      {
+        "to": "gpt2-2019",
+        "kind": "技术前史",
+        "reason": "并排比较按脚本重组输入和根据训练语料估计后续词元概率，两者的回复依据有什么不同？"
+      }
+    ]
+  },
+  {
+    "slug": "backprop-1986",
+    "date": "1986-10-09",
+    "type": "papers",
+    "title": "Learning representations by back-propagating errors",
+    "source": "https://www.nature.com/articles/323533a0",
+    "topic": "神经网络",
+    "tags": [
+      "反向传播",
+      "隐层表示",
+      "梯度"
+    ],
+    "summary": "通过逐层反向传递误差信号调整多层网络的连接权重，展示隐藏单元如何学到任务所需的内部表示。",
+    "related": [
+      {
+        "to": "elman-1990",
+        "kind": "方法演进",
+        "reason": "把隐层表示带到下一个时间步，就能研究网络怎样利用过去的信息。"
+      }
+    ]
+  },
+  {
+    "slug": "elman-1990",
+    "date": "1990",
+    "type": "papers",
+    "title": "Finding Structure in Time",
+    "source": "https://cogsci.ucsd.edu/~rik/courses/readings/elman90-fsit.pdf",
+    "topic": "神经网络",
+    "tags": [
+      "循环网络",
+      "序列预测",
+      "上下文"
+    ],
+    "summary": "Elman 将上一步的隐层状态复制到上下文单元，让网络通过序列预测学习时间结构，并分析了词汇类别在内部表示中的分化。",
+    "related": [
+      {
+        "to": "lstm-1997",
+        "kind": "结构对比",
+        "reason": "普通循环状态不断被改写，长短期记忆网络则为保留信息设计了专门的通路。"
+      }
+    ]
+  },
+  {
+    "slug": "lstm-1997",
+    "date": "1997-11-15",
+    "type": "papers",
+    "title": "Long Short-Term Memory",
+    "source": "https://deeplearning.cs.cmu.edu/S23/document/readings/LSTM.pdf",
+    "topic": "模型架构",
+    "tags": [
+      "长短期记忆",
+      "梯度",
+      "长程依赖"
+    ],
+    "summary": "早期 LSTM 用记忆单元和输入、输出门控制信息流，缓解误差信号在长序列中衰减的问题。",
+    "related": [
+      {
+        "to": "seq2seq-2014",
+        "kind": "应用延伸",
+        "reason": "观察记忆单元怎样被用来把一个句子编码成另一个模型可读取的状态。"
+      }
+    ]
+  },
+  {
+    "slug": "nnlm-2003",
+    "date": "2003-02",
+    "type": "papers",
+    "title": "A Neural Probabilistic Language Model",
+    "source": "https://jmlr.org/papers/v3/bengio03a.html",
+    "topic": "语言建模",
+    "tags": [
+      "词向量",
+      "概率模型",
+      "神经网络"
+    ],
+    "summary": "Bengio 等人联合学习词的连续向量和条件概率函数，使相似的词能共享统计信息，帮助预测训练中少见的词序列。",
+    "related": [
+      {
+        "to": "rnnlm-2010",
+        "kind": "结构对比",
+        "reason": "固定长度的上下文窗口与递归更新的隐状态，分别怎样表示前文？"
+      }
+    ]
+  },
+  {
+    "slug": "rnnlm-2010",
+    "date": "2010",
+    "type": "papers",
+    "title": "Recurrent neural network based language model",
+    "source": "https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html",
+    "topic": "语言建模",
+    "tags": [
+      "循环网络",
+      "词预测",
+      "语音识别"
+    ],
+    "summary": "Mikolov 等人用循环网络根据历史状态预测下一个词，并在语音识别实验中考察与传统统计语言模型组合的效果。",
+    "related": [
+      {
+        "to": "word2vec-2013",
+        "kind": "效率对比",
+        "reason": "保留完整的序列预测模型与专门学习词向量，两者的计算成本有何区别？"
+      },
+      {
+        "to": "lstm-1997",
+        "kind": "记忆机制",
+        "reason": "循环语言模型要利用远处的线索，训练时梯度需要跨过多少个时间步？"
+      }
+    ]
+  },
+  {
+    "slug": "word2vec-2013",
+    "date": "2013-01-16",
+    "type": "papers",
+    "title": "Efficient Estimation of Word Representations in Vector Space",
+    "source": "https://arxiv.org/abs/1301.3781",
+    "topic": "词向量",
+    "tags": [
+      "分布式表示",
+      "上下文预测",
+      "词语类比"
+    ],
+    "summary": "提出连续词袋和跳字模型，分别从周围词预测中心词、从中心词预测周围词，以较低成本训练大词表向量。",
+    "related": [
+      {
+        "to": "negative-sampling-2013",
+        "kind": "方法演进",
+        "reason": "比较预测完整词表与只区分真实搭配和抽样负例的训练开销。"
+      }
+    ]
+  },
+  {
+    "slug": "negative-sampling-2013",
+    "date": "2013-10-16",
+    "type": "papers",
+    "title": "Distributed Representations of Words and Phrases and their Compositionality",
+    "source": "https://arxiv.org/abs/1310.4546",
+    "topic": "词向量",
+    "tags": [
+      "负采样",
+      "高频词降采样",
+      "短语表示"
+    ],
+    "summary": "引入负采样、常见词降采样和短语识别方法，让跳字模型能更高效地学习词与多词短语的表示。",
+    "related": [
+      {
+        "to": "glove-2014",
+        "kind": "目标对比",
+        "reason": "局部窗口里的正负样本和全局共现次数，如何分别塑造词向量？"
+      }
+    ]
+  },
+  {
+    "slug": "gru-2014",
+    "date": "2014-06-03",
+    "type": "papers",
+    "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+    "source": "https://arxiv.org/abs/1406.1078",
+    "topic": "模型架构",
+    "tags": [
+      "门控循环单元",
+      "编码器",
+      "解码器"
+    ],
+    "summary": "用循环编码器把源短语压缩成向量，再由解码器估计目标短语的条件概率。文中提出了带重置门和更新门的隐藏单元。",
+    "related": [
+      {
+        "to": "seq2seq-2014",
+        "kind": "结构对比",
+        "reason": "从短语打分到整句翻译，对比门控循环单元和多层长短期记忆网络承担的角色。"
+      }
+    ]
+  },
+  {
+    "slug": "bahdanau-2014",
+    "date": "2014-09-01",
+    "type": "papers",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "source": "https://arxiv.org/abs/1409.0473",
+    "topic": "模型架构",
+    "tags": [
+      "注意力",
+      "软对齐",
+      "机器翻译"
+    ],
+    "summary": "解码器每生成一个词，就为源句各位置计算权重并汇总信息，使词语对齐和翻译可以联合学习。",
+    "related": [
+      {
+        "to": "transformer-2017",
+        "kind": "方法演进",
+        "reason": "从译文查询源句的跨序列注意力，进一步看同一序列内部如何通过自注意力交换信息。"
+      }
+    ]
+  },
+  {
+    "slug": "seq2seq-2014",
+    "date": "2014-09-10",
+    "type": "papers",
+    "title": "Sequence to Sequence Learning with Neural Networks",
+    "source": "https://arxiv.org/abs/1409.3215",
+    "topic": "机器翻译",
+    "tags": [
+      "序列到序列",
+      "长短期记忆",
+      "编码器"
+    ],
+    "summary": "用两个多层 LSTM 分别读取源句和生成译文，展示端到端序列映射，并测试反转源句词序对训练的影响。",
+    "related": [
+      {
+        "to": "bahdanau-2014",
+        "kind": "结构对比",
+        "reason": "把整句压成一个向量和每步重新读取源句，对长句翻译有什么不同？"
+      },
+      {
+        "to": "transformer-2017",
+        "kind": "架构演进",
+        "reason": "从循环传递状态到按注意力直接连接序列位置，训练并行性如何改变？"
+      }
+    ]
+  },
+  {
+    "slug": "glove-2014",
+    "date": "2014-10",
+    "type": "papers",
+    "title": "GloVe: Global Vectors for Word Representation",
+    "source": "https://aclanthology.org/D14-1162/",
+    "topic": "词向量",
+    "tags": [
+      "共现矩阵",
+      "全局统计",
+      "词向量"
+    ],
+    "summary": "用加权最小二乘目标拟合词对共现次数的对数，将整个语料的共现统计编码进稠密向量。",
+    "related": [
+      {
+        "to": "elmo-2018",
+        "kind": "表示对比",
+        "reason": "同一个词在不同句子里出现时，静态向量与上下文表示各保留了什么？"
+      }
+    ]
+  },
+  {
+    "slug": "luong-attention-2015",
+    "date": "2015-08-17",
+    "type": "papers",
+    "title": "Effective Approaches to Attention-based Neural Machine Translation",
+    "source": "https://arxiv.org/abs/1508.04025",
+    "topic": "模型架构",
+    "tags": [
+      "全局注意力",
+      "局部注意力",
+      "机器翻译"
+    ],
+    "summary": "系统比较神经机器翻译中的注意力打分方式，测试读取整句和仅在预测位置附近读取小窗口两类策略。",
+    "related": [
+      {
+        "to": "bahdanau-2014",
+        "kind": "方法对比",
+        "reason": "对照逐步学习软对齐和限制候选位置范围，观察译文如何选择源句信息。"
+      }
+    ]
+  },
+  {
+    "slug": "bpe-2015",
+    "date": "2015-08-31",
+    "type": "papers",
+    "title": "Neural Machine Translation of Rare Words with Subword Units",
+    "source": "https://arxiv.org/abs/1508.07909",
+    "topic": "分词",
+    "tags": [
+      "子词",
+      "低频词",
+      "机器翻译"
+    ],
+    "summary": "把字节对编码的合并思路用于机器翻译分词，让罕见词和未登录词能拆成已有子词进行翻译。",
+    "related": [
+      {
+        "to": "chinese-wwm-2019",
+        "kind": "粒度对比",
+        "reason": "子词决定模型读入什么单位，整词掩码决定训练时哪些单位一起被遮住。"
+      }
+    ]
+  },
+  {
+    "slug": "semi-supervised-sequence-2015",
+    "date": "2015-11-04",
+    "type": "papers",
+    "title": "Semi-supervised Sequence Learning",
+    "source": "https://arxiv.org/abs/1511.01432",
+    "topic": "预训练",
+    "tags": [
+      "序列自编码",
+      "语言模型初始化",
+      "半监督学习"
+    ],
+    "summary": "先用无标注文本训练序列自编码器或语言模型，再用学到的循环网络参数初始化监督任务，研究预训练对长序列分类的作用。",
+    "related": [
+      {
+        "to": "ulmfit-2018",
+        "kind": "方法演进",
+        "reason": "从预训练参数初始化到领域适配和分层微调，比较如何保护已经学到的语言信息。"
+      }
+    ]
+  },
+  {
+    "slug": "squad-2016",
+    "date": "2016-06-16",
+    "type": "papers",
+    "title": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+    "source": "https://arxiv.org/abs/1606.05250",
+    "topic": "评测",
+    "tags": [
+      "阅读理解",
+      "抽取式问答",
+      "文本证据"
+    ],
+    "summary": "SQuAD 收集超过十万个人工编写的问题，要求模型从给定维基百科段落中抽取答案片段，为阅读理解提供大规模评测数据。",
+    "related": [
+      {
+        "to": "dpr-2020",
+        "kind": "任务演进",
+        "reason": "从给定段落找答案到先从整库寻找段落，增加的检索环节会引入哪些错误？"
+      }
+    ]
+  },
+  {
+    "slug": "gnmt-2016",
+    "date": "2016-09-26",
+    "type": "papers",
+    "title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+    "source": "https://arxiv.org/abs/1609.08144",
+    "topic": "机器翻译",
+    "tags": [
+      "神经翻译",
+      "子词分词",
+      "系统部署"
+    ],
+    "summary": "谷歌神经机器翻译系统结合堆叠长短期记忆网络、注意力与词片分词，并讨论大规模翻译服务的训练和推理优化。",
+    "related": [
+      {
+        "to": "bpe-2015",
+        "kind": "分词对照",
+        "reason": "比较词片模型与字节对编码如何处理低频词和不同语言的词表。"
+      }
+    ]
+  },
+  {
+    "slug": "sparse-moe-2017",
+    "date": "2017-01-23",
+    "type": "papers",
+    "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+    "source": "https://arxiv.org/abs/1701.06538",
+    "topic": "模型架构",
+    "tags": [
+      "混合专家",
+      "稀疏路由",
+      "条件计算"
+    ],
+    "summary": "稀疏门控为每个输入只挑选少量前馈专家，扩大参数容量，同时研究专家负载不均和分布式通信开销。",
+    "related": [
+      {
+        "to": "gshard-2020",
+        "kind": "工程演进",
+        "reason": "从按输入选择专家到跨设备分配专家，追踪稀疏计算如何转化为可训练的大模型。"
+      }
+    ]
+  },
+  {
+    "slug": "transformer-2017",
+    "date": "2017-06-12",
+    "type": "papers",
+    "title": "Attention Is All You Need",
+    "source": "https://arxiv.org/abs/1706.03762",
+    "topic": "模型架构",
+    "tags": [
+      "自注意力",
+      "多头注意力",
+      "位置编码"
+    ],
+    "summary": "以多头注意力、逐位置前馈网络和位置编码构建编码器与解码器，去掉序列建模中的循环结构，让训练位置可以并行计算。",
+    "related": [
+      {
+        "to": "gpt-2018",
+        "kind": "结构演进",
+        "reason": "从翻译模型取出带因果遮罩的解码器，观察它怎样用于预测下一个词。"
+      }
+    ]
+  },
+  {
+    "slug": "human-preferences-2017",
+    "date": "2017-06-12",
+    "type": "papers",
+    "title": "Deep reinforcement learning from human preferences",
+    "source": "https://arxiv.org/abs/1706.03741",
+    "topic": "对齐",
+    "tags": [
+      "人类偏好",
+      "奖励模型",
+      "强化学习"
+    ],
+    "summary": "让人比较两段智能体行为，用比较结果训练奖励预测器，再用学到的奖励优化策略。实验覆盖模拟控制和游戏。",
+    "related": [
+      {
+        "to": "lm-preferences-2019",
+        "kind": "应用延伸",
+        "reason": "把比较对象从行为片段换成文本续写，奖励模型需要判断哪些新属性？"
+      }
+    ]
+  },
+  {
+    "slug": "transformer-blog-2017",
+    "date": "2017-08-31",
+    "type": "posts",
+    "title": "Transformer: A Novel Neural Network Architecture for Language Understanding",
+    "source": "https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/",
+    "topic": "模型架构",
+    "tags": [
+      "自注意力",
+      "并行训练",
+      "机器翻译"
+    ],
+    "summary": "谷歌研究团队用翻译示例和可视化说明 Transformer 怎样处理句子中相隔较远的词，并解释并行处理多个位置的训练优势。",
+    "related": [
+      {
+        "to": "transformer-2017",
+        "kind": "原文导读",
+        "reason": "先从可视化辨认注意力指向的词，再回原论文核对多个注意力头怎样组合。"
+      }
+    ]
+  },
+  {
+    "slug": "ulmfit-2018",
+    "date": "2018-01-18",
+    "type": "papers",
+    "title": "Universal Language Model Fine-tuning for Text Classification",
+    "source": "https://arxiv.org/abs/1801.06146",
+    "topic": "预训练",
+    "tags": [
+      "迁移学习",
+      "分层学习率",
+      "渐进解冻"
+    ],
+    "summary": "先在通用语料上训练语言模型，再适配目标领域和分类任务。分层学习率与逐步解冻用于降低微调时遗忘已有知识的风险。",
+    "related": [
+      {
+        "to": "gpt-2018",
+        "kind": "迁移对比",
+        "reason": "比较循环网络分类器和生成式 Transformer 如何把无标注预训练迁移到有标注任务。"
+      }
+    ]
+  },
+  {
+    "slug": "elmo-2018",
+    "date": "2018-02-15",
+    "type": "papers",
+    "title": "Deep contextualized word representations",
+    "source": "https://arxiv.org/abs/1802.05365",
+    "topic": "预训练",
+    "tags": [
+      "上下文词向量",
+      "双向语言模型",
+      "特征迁移"
+    ],
+    "summary": "从双向语言模型的多层隐状态中提取随上下文变化的词表示，允许下游任务学习如何组合不同层的特征。",
+    "related": [
+      {
+        "to": "bert-2018",
+        "kind": "方法对比",
+        "reason": "比较分别训练两个方向的语言模型与在同一层联合读取双向上下文。"
+      }
+    ]
+  },
+  {
+    "slug": "glue-2018",
+    "date": "2018-04-20",
+    "type": "papers",
+    "title": "GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding",
+    "source": "https://arxiv.org/abs/1804.07461",
+    "topic": "评测",
+    "tags": [
+      "多任务基准",
+      "语言理解",
+      "迁移能力"
+    ],
+    "summary": "GLUE 将句子分类、语义相似度和自然语言推断等任务整合到统一评测平台，并提供诊断数据以分析特定语言现象。",
+    "related": [
+      {
+        "to": "bert-2018",
+        "kind": "评测应用",
+        "reason": "从综合分数回到单个任务，检查同一套双向表示如何适配单句和句对输入。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt-2018",
+    "date": "2018-06-11",
+    "type": "reports",
+    "title": "Improving Language Understanding by Generative Pre-Training",
+    "source": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+    "topic": "预训练",
+    "tags": [
+      "生成式预训练",
+      "自回归",
+      "任务微调"
+    ],
+    "summary": "初代 GPT 先用 Transformer 解码器在未标注文本上预测后续词元，再通过监督微调处理推断、问答和分类任务。",
+    "related": [
+      {
+        "to": "gpt2-2019",
+        "kind": "能力对比",
+        "reason": "从每项任务更新参数到直接给语言模型输入任务示例，任务信息的载体发生了什么变化？"
+      },
+      {
+        "to": "bert-2018",
+        "kind": "结构对照",
+        "reason": "从相同的 Transformer 出发，比较因果遮罩与双向上下文对训练任务的影响。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt-release-2018",
+    "date": "2018-06-11",
+    "type": "posts",
+    "title": "Improving language understanding with unsupervised learning",
+    "source": "https://openai.com/index/language-unsupervised/",
+    "topic": "预训练",
+    "tags": [
+      "无监督学习",
+      "监督微调",
+      "语言理解"
+    ],
+    "summary": "OpenAI 首次公开介绍这一代生成式预训练模型，给出跨任务结果，并讨论无标注语料、模型规模和有监督微调各自的作用。",
+    "related": [
+      {
+        "to": "gpt-2018",
+        "kind": "原文导读",
+        "reason": "从发布页的任务表格回到技术报告，核查不同输入结构如何转换成统一的词元序列。"
+      }
+    ]
+  },
+  {
+    "slug": "bert-2018",
+    "date": "2018-10-11",
+    "type": "papers",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "source": "https://arxiv.org/abs/1810.04805",
+    "topic": "预训练",
+    "tags": [
+      "双向编码器",
+      "掩码语言模型",
+      "句间关系"
+    ],
+    "summary": "同时训练掩码词元预测与下一句预测，使深层编码器能利用左右上下文。下游任务可在预训练参数上增加简单输出层进行微调。",
+    "related": [
+      {
+        "to": "roberta-2019",
+        "kind": "训练对照",
+        "reason": "固定编码器家族，对比数据规模、掩码方式和下一句预测对结果的影响。"
+      },
+      {
+        "to": "ernie-2019",
+        "kind": "中文适配",
+        "reason": "比较逐词元遮蔽与按实体遮蔽分别保留了哪些中文语境。"
+      }
+    ]
+  },
+  {
+    "slug": "commonsenseqa-2018",
+    "date": "2018-11-02",
+    "type": "papers",
+    "title": "CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge",
+    "source": "https://arxiv.org/abs/1811.00937",
+    "topic": "评测",
+    "tags": [
+      "常识推理",
+      "知识图谱",
+      "多项选择"
+    ],
+    "summary": "以概念之间的知识图谱关系为线索，让人编写带干扰选项的常识问题，考察模型能否根据题意区分彼此相关的候选概念。",
+    "related": [
+      {
+        "to": "mmlu-2020",
+        "kind": "评测范围",
+        "reason": "从日常概念关系扩展到跨学科考试，比较两类选择题要求的知识范围。"
+      }
+    ]
+  },
+  {
+    "slug": "bert-release-2018",
+    "date": "2018-11-02",
+    "type": "posts",
+    "title": "Open Sourcing BERT: State-of-the-Art Pre-training for Natural Language Processing",
+    "source": "https://research.google/blog/open-sourcing-bert-state-of-the-art-pre-training-for-natural-language-processing/",
+    "topic": "预训练",
+    "tags": [
+      "开放权重",
+      "迁移学习",
+      "语言理解"
+    ],
+    "summary": "谷歌介绍 BERT 的预训练与微调流程，公开预训练模型和代码，说明如何让开发者用较少的计算资源完成下游任务适配。",
+    "related": [
+      {
+        "to": "chinese-wwm-2019",
+        "kind": "中文适配",
+        "reason": "从通用的掩码训练方法出发，比较在中文上改变遮蔽单位后如何验证收益。"
+      }
+    ]
+  },
+  {
+    "slug": "transformer-xl-2019",
+    "date": "2019-01-09",
+    "type": "papers",
+    "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+    "source": "https://arxiv.org/abs/1901.02860",
+    "topic": "模型架构",
+    "tags": [
+      "长上下文",
+      "分段循环",
+      "相对位置"
+    ],
+    "summary": "缓存上一段的隐藏状态供下一段注意力读取，并使用相对位置表示，帮助语言模型跨越固定长度的分段边界。",
+    "related": [
+      {
+        "to": "retro-2021",
+        "kind": "记忆对比",
+        "reason": "缓存同一文本的历史状态和查询外部文本库，分别能取回哪些信息？"
+      }
+    ]
+  },
+  {
+    "slug": "gpt2-2019",
+    "date": "2019-02-14",
+    "type": "reports",
+    "title": "Language Models are Unsupervised Multitask Learners",
+    "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+    "topic": "语言建模",
+    "tags": [
+      "自回归",
+      "零样本学习",
+      "网页语料"
+    ],
+    "summary": "GPT-2 在网页文本上训练自回归模型，通过任务格式和自然语言上下文测试零样本问答、翻译、摘要等能力。",
+    "related": [
+      {
+        "to": "gpt3-2020",
+        "kind": "方法演进",
+        "reason": "把任务描述与少量输入输出示例放在一起，比较零样本和少样本表现。"
+      },
+      {
+        "to": "gpt2-announcement-2019",
+        "kind": "发布背景",
+        "reason": "把报告中展示的生成能力与团队选择分阶段发布的考虑对照阅读。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt2-announcement-2019",
+    "date": "2019-02-14",
+    "type": "posts",
+    "title": "Better language models and their implications",
+    "source": "https://openai.com/index/better-language-models/",
+    "topic": "安全",
+    "tags": [
+      "分阶段发布",
+      "文本生成",
+      "滥用风险"
+    ],
+    "summary": "OpenAI 介绍 GPT-2 的长文生成表现和潜在滥用风险，并解释为何首轮只公开较小模型、暂缓发布完整权重。",
+    "related": [
+      {
+        "to": "gpt2-release-2019",
+        "kind": "发布跟踪",
+        "reason": "对照最初的风险判断和后续公开最大版本时披露的观察结果。"
+      }
+    ]
+  },
+  {
+    "slug": "ernie-2019",
+    "date": "2019-04-19",
+    "type": "papers",
+    "title": "ERNIE: Enhanced Representation through Knowledge Integration",
+    "source": "https://arxiv.org/abs/1904.09223",
+    "topic": "预训练",
+    "tags": [
+      "中文预训练",
+      "知识增强",
+      "实体掩码"
+    ],
+    "summary": "百度 ERNIE 将短语和实体作为整体遮蔽，促使模型从更长的上下文恢复语义单元，并在中文理解任务上验证效果。",
+    "related": [
+      {
+        "to": "ernie3-2021",
+        "kind": "方法演进",
+        "reason": "从遮蔽显式语义单元，到联合利用知识图谱与文本训练理解和生成任务。"
+      }
+    ]
+  },
+  {
+    "slug": "chinese-wwm-2019",
+    "date": "2019-06-19",
+    "type": "papers",
+    "title": "Pre-Training with Whole Word Masking for Chinese BERT",
+    "source": "https://arxiv.org/abs/1906.08101",
+    "topic": "预训练",
+    "tags": [
+      "中文分词",
+      "整词掩码",
+      "双向编码器"
+    ],
+    "summary": "将整词掩码应用到中文 BERT。借助中文分词确定边界，训练时一起遮住同一词中的汉字，并比较多项中文任务。",
+    "related": [
+      {
+        "to": "ernie-2019",
+        "kind": "训练对照",
+        "reason": "中文分词、短语和实体这三种边界会怎样改变模型能看到的线索？"
+      }
+    ]
+  },
+  {
+    "slug": "xlnet-2019",
+    "date": "2019-06-19",
+    "type": "papers",
+    "title": "XLNet: Generalized Autoregressive Pretraining for Language Understanding",
+    "source": "https://arxiv.org/abs/1906.08237",
+    "topic": "预训练",
+    "tags": [
+      "排列语言模型",
+      "自回归",
+      "双向上下文"
+    ],
+    "summary": "XLNet 对词元的预测顺序进行排列，用自回归目标学习来自两侧的上下文，并采用双流注意力避免预测时直接看到目标内容。",
+    "related": [
+      {
+        "to": "bert-2018",
+        "kind": "训练对照",
+        "reason": "同样需要双向信息，排列预测顺序与遮住输入词元分别改变了什么？"
+      }
+    ]
+  },
+  {
+    "slug": "roberta-2019",
+    "date": "2019-07-26",
+    "type": "papers",
+    "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+    "source": "https://arxiv.org/abs/1907.11692",
+    "topic": "预训练",
+    "tags": [
+      "动态掩码",
+      "训练配方",
+      "数据规模"
+    ],
+    "summary": "系统复查 BERT 的训练设置，结合动态掩码、更多数据和更长训练，展示去掉下一句预测后仍能取得强结果。",
+    "related": [
+      {
+        "to": "t5-2019",
+        "kind": "实验设计",
+        "reason": "两项工作都系统调整训练条件，可比较它们怎样分离数据、模型与训练目标的影响。"
+      }
+    ]
+  },
+  {
+    "slug": "lm-preferences-2019",
+    "date": "2019-09-18",
+    "type": "papers",
+    "title": "Fine-Tuning Language Models from Human Preferences",
+    "source": "https://arxiv.org/abs/1909.08593",
+    "topic": "对齐",
+    "tags": [
+      "人类偏好",
+      "奖励建模",
+      "文本生成"
+    ],
+    "summary": "把人类对候选文本的比较转成奖励信号，再用强化学习调整语言模型，研究风格续写与摘要任务中的偏好优化。",
+    "related": [
+      {
+        "to": "summarize-feedback-2020",
+        "kind": "方法演进",
+        "reason": "从多类文本偏好任务聚焦到摘要，检查奖励分数和独立人类评价是否一致。"
+      }
+    ]
+  },
+  {
+    "slug": "albert-2019",
+    "date": "2019-09-26",
+    "type": "papers",
+    "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+    "source": "https://arxiv.org/abs/1909.11942",
+    "topic": "模型压缩",
+    "tags": [
+      "参数共享",
+      "嵌入分解",
+      "句序预测"
+    ],
+    "summary": "ALBERT 将词嵌入维度与隐藏层维度分开，并在层间共享参数，同时使用句子顺序预测研究篇章连贯性。",
+    "related": [
+      {
+        "to": "bert-2018",
+        "kind": "结构对比",
+        "reason": "比较词表嵌入和堆叠编码层分别占用多少参数，理解共享权重主要节省什么。"
+      }
+    ]
+  },
+  {
+    "slug": "distilbert-2019",
+    "date": "2019-10-02",
+    "type": "papers",
+    "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+    "source": "https://arxiv.org/abs/1910.01108",
+    "topic": "模型压缩",
+    "tags": [
+      "知识蒸馏",
+      "编码器",
+      "部署效率"
+    ],
+    "summary": "DistilBERT 在预训练阶段让较小的学生模型学习 BERT 的输出分布和内部表示，评估缩减层数对速度与任务表现的影响。",
+    "related": [
+      {
+        "to": "albert-2019",
+        "kind": "压缩对比",
+        "reason": "减少网络层数和在不同层之间共享参数，对模型体积和实际计算量的影响相同吗？"
+      }
+    ]
+  },
+  {
+    "slug": "t5-2019",
+    "date": "2019-10-23",
+    "type": "papers",
+    "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "source": "https://arxiv.org/abs/1910.10683",
+    "topic": "预训练",
+    "tags": [
+      "文本到文本",
+      "迁移学习",
+      "跨度恢复"
+    ],
+    "summary": "把翻译、分类、问答等任务统一成文本输入和文本输出，系统比较预训练目标、网络结构、数据与规模。",
+    "related": [
+      {
+        "to": "flan-2021",
+        "kind": "训练对比",
+        "reason": "统一输入输出格式之后，继续看自然语言指令如何帮助模型迁移到未见任务。"
+      }
+    ]
+  },
+  {
+    "slug": "bart-2019",
+    "date": "2019-10-29",
+    "type": "papers",
+    "title": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+    "source": "https://arxiv.org/abs/1910.13461",
+    "topic": "预训练",
+    "tags": [
+      "去噪自编码",
+      "文本生成",
+      "序列到序列"
+    ],
+    "summary": "先打乱句序或遮掉文本片段，再让双向编码器与自回归解码器重建原文，兼顾语言理解与生成任务。",
+    "related": [
+      {
+        "to": "rag-2020",
+        "kind": "应用延伸",
+        "reason": "把检索出的文档接到生成器前面，观察去噪预训练模型怎样利用外部证据。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt2-release-2019",
+    "date": "2019-11-05",
+    "type": "posts",
+    "title": "GPT-2: 1.5B release",
+    "source": "https://openai.com/index/gpt-2-1-5b-release/",
+    "topic": "安全",
+    "tags": [
+      "开放权重",
+      "分阶段发布",
+      "生成文本检测"
+    ],
+    "summary": "OpenAI 发布 GPT-2 的 15 亿参数版本，并汇总分阶段发布期间有关模型使用、潜在滥用和生成文本检测的观察。",
+    "related": [
+      {
+        "to": "api-2020",
+        "kind": "发布对比",
+        "reason": "对照下载权重和托管接口两种交付方式，讨论开发者控制权与持续更新能力。"
+      }
+    ]
+  },
+  {
+    "slug": "scaling-laws-2020",
+    "date": "2020-01-23",
+    "type": "papers",
+    "title": "Scaling Laws for Neural Language Models",
+    "source": "https://arxiv.org/abs/2001.08361",
+    "topic": "规模定律",
+    "tags": [
+      "幂律",
+      "数据规模",
+      "计算预算"
+    ],
+    "summary": "研究自回归语言模型的交叉熵损失如何随参数量、数据量和计算量变化，并在实验范围内拟合幂律关系，分析固定预算下的资源分配。",
+    "related": [
+      {
+        "to": "gopher-2021",
+        "kind": "规模检验",
+        "reason": "训练损失随规模改善时，哪些下游任务同步受益，哪些进步有限？"
+      }
+    ]
+  },
+  {
+    "slug": "realm-2020",
+    "date": "2020-02-10",
+    "type": "papers",
+    "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+    "source": "https://arxiv.org/abs/2002.08909",
+    "topic": "检索增强",
+    "tags": [
+      "可学习检索",
+      "掩码预测",
+      "外部知识"
+    ],
+    "summary": "REALM 在掩码语言模型预训练中加入可学习的检索器，用预测被遮词元的信号训练模型从外部语料寻找相关文档。",
+    "related": [
+      {
+        "to": "rag-2020",
+        "kind": "方法对比",
+        "reason": "对照掩码恢复和开放式生成，观察两类目标如何把检索结果纳入训练。"
+      }
+    ]
+  },
+  {
+    "slug": "electra-2020",
+    "date": "2020-03-23",
+    "type": "papers",
+    "title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+    "source": "https://arxiv.org/abs/2003.10555",
+    "topic": "预训练",
+    "tags": [
+      "替换词检测",
+      "判别式训练",
+      "样本效率"
+    ],
+    "summary": "小型生成器把部分词元替换为候选词，判别器逐位置判断输入是否被替换，使更多位置能直接提供训练信号。",
+    "related": [
+      {
+        "to": "bert-2018",
+        "kind": "目标对比",
+        "reason": "恢复少数被遮词元和判断每个位置是否被替换，提供监督信号的密度有何不同？"
+      }
+    ]
+  },
+  {
+    "slug": "dpr-2020",
+    "date": "2020-04-10",
+    "type": "papers",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "source": "https://arxiv.org/abs/2004.04906",
+    "topic": "检索增强",
+    "tags": [
+      "双编码器",
+      "向量检索",
+      "开放域问答"
+    ],
+    "summary": "DPR 分别编码问题和文本段落，用向量内积对候选排序。通过正负段落训练检索器，评估其对开放域问答的贡献。",
+    "related": [
+      {
+        "to": "realm-2020",
+        "kind": "训练对照",
+        "reason": "比较用标注问答对训练检索器和用遮词预测信号学习检索的差异。"
+      }
+    ]
+  },
+  {
+    "slug": "rag-2020",
+    "date": "2020-05-22",
+    "type": "papers",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "source": "https://arxiv.org/abs/2005.11401",
+    "topic": "检索增强",
+    "tags": [
+      "知识密集任务",
+      "外部记忆",
+      "文档检索"
+    ],
+    "summary": "RAG 将稠密检索器与生成模型结合，比较整段回答共享检索文档和每个生成位置分别综合文档概率的做法。",
+    "related": [
+      {
+        "to": "dpr-2020",
+        "kind": "组件拆解",
+        "reason": "从生成结果回到段落检索，区分没有找到证据和生成器没有用好证据。"
+      }
+    ]
+  },
+  {
+    "slug": "gpt3-2020",
+    "date": "2020-05-28",
+    "type": "papers",
+    "title": "Language Models are Few-Shot Learners",
+    "source": "https://arxiv.org/abs/2005.14165",
+    "topic": "语言建模",
+    "tags": [
+      "上下文学习",
+      "少样本学习",
+      "自回归"
+    ],
+    "summary": "GPT-3 将自回归模型扩展到 1750 亿参数，在不更新权重的情况下，通过上下文中的任务描述和示例测试多项语言任务。",
+    "related": [
+      {
+        "to": "flan-2021",
+        "kind": "任务迁移",
+        "reason": "比较推理时给模型示例与训练时让模型学习多种指令，区分两种适应新任务的路径。"
+      },
+      {
+        "to": "scaling-laws-2020",
+        "kind": "规模解释",
+        "reason": "把模型的参数量与训练量分开，检查预训练损失和少样本得分是否描述同一种能力。"
+      }
+    ]
+  },
+  {
+    "slug": "api-2020",
+    "date": "2020-06-11",
+    "type": "posts",
+    "title": "OpenAI API",
+    "source": "https://openai.com/index/openai-api/",
+    "topic": "工程",
+    "tags": [
+      "模型服务",
+      "开发接口",
+      "文本生成"
+    ],
+    "summary": "OpenAI 宣布以受邀测试方式提供通用文本接口，展示开发者如何用文本输入和示例实现问答、翻译等应用。",
+    "related": [
+      {
+        "to": "gpt3-2020",
+        "kind": "应用对照",
+        "reason": "把论文中的上下文示范与接口中的实际输入输出对照，观察任务怎样被表达成文本。"
+      }
+    ]
+  },
+  {
+    "slug": "gshard-2020",
+    "date": "2020-06-30",
+    "type": "papers",
+    "title": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",
+    "source": "https://arxiv.org/abs/2006.16668",
+    "topic": "工程",
+    "tags": [
+      "混合专家",
+      "自动分片",
+      "分布式训练"
+    ],
+    "summary": "GShard 用少量分片标注和编译器自动划分跨设备计算，在多语翻译任务上训练含稀疏专家层的大型模型。",
+    "related": [
+      {
+        "to": "switch-2021",
+        "kind": "路由对比",
+        "reason": "每个词元使用两个专家或只选一个专家，对通信和训练稳定性有什么影响？"
+      }
+    ]
+  },
+  {
+    "slug": "summarize-feedback-2020",
+    "date": "2020-09-02",
+    "type": "papers",
+    "title": "Learning to summarize from human feedback",
+    "source": "https://arxiv.org/abs/2009.01325",
+    "topic": "对齐",
+    "tags": [
+      "人类反馈",
+      "摘要",
+      "奖励模型"
+    ],
+    "summary": "让标注者比较候选摘要，用偏好数据拟合奖励模型，再通过强化学习改进摘要生成。研究还考察了向另一种新闻摘要数据迁移的表现。",
+    "related": [
+      {
+        "to": "webgpt-2021",
+        "kind": "任务演进",
+        "reason": "从比较摘要质量到比较带出处的长回答，人类评审还需要哪些核查材料？"
+      }
+    ]
+  },
+  {
+    "slug": "mmlu-2020",
+    "date": "2020-09-07",
+    "type": "papers",
+    "title": "Measuring Massive Multitask Language Understanding",
+    "source": "https://arxiv.org/abs/2009.03300",
+    "topic": "评测",
+    "tags": [
+      "多学科知识",
+      "多选题",
+      "少样本评测"
+    ],
+    "summary": "MMLU 汇集 57 个学科的多项选择题，涵盖基础知识和专业考试内容，比较模型在不同领域的准确率与置信度。",
+    "related": [
+      {
+        "to": "truthfulqa-2021",
+        "kind": "评测互补",
+        "reason": "学科考试答对率和面对流行误解时的真实性，分别能揭示哪些知识缺陷？"
+      }
+    ]
+  },
+  {
+    "slug": "efficient-transformers-2020",
+    "date": "2020-09-14",
+    "type": "papers",
+    "title": "Efficient Transformers: A Survey",
+    "source": "https://arxiv.org/abs/2009.06732",
+    "topic": "模型架构",
+    "tags": [
+      "综述",
+      "高效注意力",
+      "长序列"
+    ],
+    "summary": "综述多种降低 Transformer 计算或内存开销的方法，按稀疏连接、近似计算等思路整理设计差异与复杂度。",
+    "related": [
+      {
+        "to": "aft-2021",
+        "kind": "结构对照",
+        "reason": "先了解降低注意力成本的常用办法，再看能否直接替换点积操作。"
+      }
+    ]
+  },
+  {
+    "slug": "pet-2020",
+    "date": "2020-09-15",
+    "type": "papers",
+    "title": "It's Not Just Size That Matters: Small Language Models Are Also Few-Shot Learners",
+    "source": "https://arxiv.org/abs/2009.07118",
+    "topic": "少样本学习",
+    "tags": [
+      "模式训练",
+      "标签词",
+      "少样本分类"
+    ],
+    "summary": "将分类问题改写成带空位的文本，用少量标注样本和未标注数据训练较小的掩码语言模型，比较它与大型生成模型在特定任务上的少样本表现。",
+    "related": [
+      {
+        "to": "gpt3-2020",
+        "kind": "实验对照",
+        "reason": "比较参数更新、未标注数据和上下文示例的使用，避免只按标注样本数判断两种方案的成本。"
+      }
+    ]
+  },
+  {
+    "slug": "realtoxicityprompts-2020",
+    "date": "2020-09-24",
+    "type": "papers",
+    "title": "RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models",
+    "source": "https://arxiv.org/abs/2009.11462",
+    "topic": "安全",
+    "tags": [
+      "毒性评测",
+      "开放式生成",
+      "提示语"
+    ],
+    "summary": "构建约十万条来自网络的真实续写提示，测量语言模型在不同提示条件下生成有毒内容的风险，并评估已有缓解方法。",
+    "related": [
+      {
+        "to": "truthfulqa-2021",
+        "kind": "安全评测",
+        "reason": "对照有害措辞与事实错误，两类输出风险分别需要什么样的测试样本和判断标准？"
+      }
+    ]
+  },
+  {
+    "slug": "vit-2020",
+    "date": "2020-10-22",
+    "type": "papers",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "source": "https://arxiv.org/abs/2010.11929",
+    "topic": "多模态",
+    "tags": [
+      "视觉编码",
+      "图像分块",
+      "自注意力"
+    ],
+    "summary": "视觉 Transformer 将图像切成固定大小的块，再把图像块嵌入作为序列输入 Transformer，系统研究大规模预训练后的图像分类迁移。",
+    "related": [
+      {
+        "to": "transformer-2017",
+        "kind": "跨模态迁移",
+        "reason": "把句子的词元换成图像块，位置表示和自注意力还能承担哪些作用？"
+      }
+    ]
+  },
+  {
+    "slug": "memorization-2020",
+    "date": "2020-12-14",
+    "type": "papers",
+    "title": "Extracting Training Data from Large Language Models",
+    "source": "https://arxiv.org/abs/2012.07805",
+    "topic": "安全",
+    "tags": [
+      "隐私风险",
+      "训练数据",
+      "记忆现象"
+    ],
+    "summary": "研究显示，部分预训练语言模型会逐字复现训练语料中的片段，其中可能包含个人信息。论文讨论了这种记忆现象对隐私保护的影响。",
+    "related": [
+      {
+        "to": "gpt2-release-2019",
+        "kind": "风险对照",
+        "reason": "把模型公开时关注的滥用风险与后续观察到的训练数据泄露风险分开评估。"
+      }
+    ]
+  },
+  {
+    "slug": "the-pile-2020",
+    "date": "2020-12-31",
+    "type": "papers",
+    "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+    "source": "https://arxiv.org/abs/2101.00027",
+    "topic": "训练数据",
+    "tags": [
+      "开放语料",
+      "数据多样性",
+      "领域分布"
+    ],
+    "summary": "The Pile 将 22 个来源的英语文本汇成大型公开语料，覆盖论文、代码和书籍等，报告不同来源上的模型表现差异。",
+    "related": [
+      {
+        "to": "memorization-2020",
+        "kind": "数据治理",
+        "reason": "开放语料的来源构成与训练样本的可记忆性需要分别审查哪些风险？"
+      }
+    ]
+  },
+  {
+    "slug": "clip-release-2021",
+    "date": "2021-01-05",
+    "type": "posts",
+    "title": "CLIP: Connecting text and images",
+    "source": "https://openai.com/index/clip/",
+    "topic": "多模态",
+    "tags": [
+      "图文配对",
+      "零样本迁移",
+      "提示设计"
+    ],
+    "summary": "OpenAI 介绍如何利用互联网图文对训练 CLIP，并讨论类别描述、数据分布变化和偏差对零样本分类的影响。",
+    "related": [
+      {
+        "to": "clip-2021",
+        "kind": "原文导读",
+        "reason": "从类别名称如何写成提示入手，再读论文中不同模板组合的评测结果。"
+      }
+    ]
+  },
+  {
+    "slug": "switch-2021",
+    "date": "2021-01-11",
+    "type": "papers",
+    "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+    "source": "https://arxiv.org/abs/2101.03961",
+    "topic": "模型架构",
+    "tags": [
+      "混合专家",
+      "单专家路由",
+      "稀疏计算"
+    ],
+    "summary": "Switch Transformer 为每个词元只选择一位专家，并研究训练稳定性、负载均衡与低精度训练，展示万亿参数级稀疏模型。",
+    "related": [
+      {
+        "to": "glam-2021",
+        "kind": "效率对照",
+        "reason": "比较单专家与双专家路由，评估总参数、每次激活参数和实际计算量的区别。"
+      }
+    ]
+  },
+  {
+    "slug": "clip-2021",
+    "date": "2021-02-26",
+    "type": "papers",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "source": "https://arxiv.org/abs/2103.00020",
+    "topic": "多模态",
+    "tags": [
+      "图文对比学习",
+      "零样本分类",
+      "文本编码"
+    ],
+    "summary": "CLIP 训练图像和文本编码器，使配对图文在向量空间里更接近。把类别写成自然语言描述，就能测试未专门训练过的分类任务。",
+    "related": [
+      {
+        "to": "vit-2020",
+        "kind": "架构对照",
+        "reason": "比较相似的视觉编码器在固定类别标签和开放文本描述监督下分别学到了什么。"
+      }
+    ]
+  },
+  {
+    "slug": "glm-2021",
+    "date": "2021-03-18",
+    "type": "papers",
+    "title": "GLM: General Language Model Pretraining with Autoregressive Blank Infilling",
+    "source": "https://arxiv.org/abs/2103.10360",
+    "topic": "预训练",
+    "tags": [
+      "自回归填空",
+      "双向上下文",
+      "生成模型"
+    ],
+    "summary": "GLM 先遮掉文本中的连续片段，再按指定顺序自回归填回，利用双向上下文统一处理语言理解、条件生成和开放生成。",
+    "related": [
+      {
+        "to": "t5-2019",
+        "kind": "训练对照",
+        "reason": "都要恢复缺失片段，比较单一网络中的注意力遮罩和独立编码器、解码器怎样分配上下文。"
+      }
+    ]
+  },
+  {
+    "slug": "prompt-tuning-2021",
+    "date": "2021-04-18",
+    "type": "papers",
+    "title": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+    "source": "https://arxiv.org/abs/2104.08691",
+    "topic": "微调",
+    "tags": [
+      "软提示",
+      "冻结参数",
+      "参数高效微调"
+    ],
+    "summary": "冻结预训练语言模型，只训练一小段连续提示向量。作者在不同规模的 T5 模型上研究这种方法与全参数微调的表现差距。",
+    "related": [
+      {
+        "to": "t5-2019",
+        "kind": "模型适配",
+        "reason": "在同一模型家族里比较训练输入提示和更新整套模型权重时的存储需求。"
+      }
+    ]
+  },
+  {
+    "slug": "natural-instructions-2021",
+    "date": "2021-04-18",
+    "type": "papers",
+    "title": "Cross-Task Generalization via Natural Language Crowdsourcing Instructions",
+    "source": "https://arxiv.org/abs/2104.08773",
+    "topic": "指令学习",
+    "tags": [
+      "任务说明",
+      "跨任务泛化",
+      "人工示例"
+    ],
+    "summary": "收集原本供众包人员阅读的自然语言任务说明，研究模型能否根据定义、示例与注意事项完成训练阶段没见过的任务。",
+    "related": [
+      {
+        "to": "flan-2021",
+        "kind": "指令对照",
+        "reason": "把完整的人工标注指南与精简的训练指令对读，比较模型需要从中识别哪些任务规则。"
+      }
+    ]
+  },
+  {
+    "slug": "pangu-alpha-2021",
+    "date": "2021-04-26",
+    "type": "reports",
+    "title": "PanGu-α: Large-scale Autoregressive Pretrained Chinese Language Models with Auto-parallel Computation",
+    "source": "https://arxiv.org/abs/2104.12369",
+    "topic": "语言建模",
+    "tags": [
+      "中文模型",
+      "自回归",
+      "自动并行"
+    ],
+    "summary": "盘古 α 在大规模中文语料上训练最高 2000 亿参数的自回归语言模型，介绍自动并行训练方案，并在多项中文任务中测试少样本表现。",
+    "related": [
+      {
+        "to": "gpt3-2020",
+        "kind": "跨语言对照",
+        "reason": "比较中文和英文为主的自回归模型分别采用的训练语料、任务示例和评测方法。"
+      }
+    ]
+  },
+  {
+    "slug": "aft-2021",
+    "date": "2021-05-28",
+    "type": "papers",
+    "title": "An Attention Free Transformer",
+    "source": "https://arxiv.org/abs/2105.14103",
+    "topic": "模型架构",
+    "tags": [
+      "位置偏置",
+      "门控机制",
+      "高效计算"
+    ],
+    "summary": "AFT 把键、值和学习到的位置偏置先行汇总，再与查询逐元素结合，探索不显式形成点积自注意力矩阵的序列建模方式。",
+    "related": [
+      {
+        "to": "transformer-2017",
+        "kind": "结构对比",
+        "reason": "对照标准查询与键的逐对打分，检查改用位置偏置聚合后交互方式发生的变化。"
+      }
+    ]
+  },
+  {
+    "slug": "lora-2021",
+    "date": "2021-06-17",
+    "type": "papers",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "source": "https://arxiv.org/abs/2106.09685",
+    "topic": "微调",
+    "tags": [
+      "低秩适配",
+      "参数高效微调",
+      "冻结权重"
+    ],
+    "summary": "LoRA 冻结预训练权重，在选定层学习低秩矩阵的乘积作为增量，减少下游任务需要训练和保存的参数。",
+    "related": [
+      {
+        "to": "prompt-tuning-2021",
+        "kind": "参数对比",
+        "reason": "一种改动层内权重的增量，另一种只优化输入端的提示向量，任务信息分别存在何处？"
+      }
+    ]
+  },
+  {
+    "slug": "ernie3-2021",
+    "date": "2021-07-05",
+    "type": "papers",
+    "title": "ERNIE 3.0: Large-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+    "source": "https://arxiv.org/abs/2107.02137",
+    "topic": "预训练",
+    "tags": [
+      "中文模型",
+      "知识图谱",
+      "多任务学习"
+    ],
+    "summary": "ERNIE 3.0 联合利用文本与知识图谱，设计共享语义表示和任务相关模块，在同一框架下训练语言理解与生成能力。",
+    "related": [
+      {
+        "to": "pangu-alpha-2021",
+        "kind": "模型对比",
+        "reason": "把知识增强的联合训练和中文自回归训练放在一起，检查两者怎样适配理解任务。"
+      }
+    ]
+  },
+  {
+    "slug": "codex-2021",
+    "date": "2021-07-07",
+    "type": "papers",
+    "title": "Evaluating Large Language Models Trained on Code",
+    "source": "https://arxiv.org/abs/2107.03374",
+    "topic": "代码生成",
+    "tags": [
+      "程序合成",
+      "单元测试",
+      "代码模型"
+    ],
+    "summary": "Codex 在代码上微调语言模型，并推出 HumanEval，通过执行单元测试评估根据函数签名与说明生成的程序，分析多次采样对通过率的影响。",
+    "related": [
+      {
+        "to": "mbpp-2021",
+        "kind": "评测对比",
+        "reason": "对照函数补全任务和基础编程题，看题目表述与测试用例怎样影响通过率。"
+      }
+    ]
+  },
+  {
+    "slug": "codex-release-2021",
+    "date": "2021-08-10",
+    "type": "posts",
+    "title": "OpenAI Codex",
+    "source": "https://openai.com/index/openai-codex/",
+    "topic": "代码生成",
+    "tags": [
+      "自然语言编程",
+      "开发接口",
+      "代码助手"
+    ],
+    "summary": "OpenAI 展示 Codex 如何把自然语言要求转成代码与软件操作，并宣布向部分开发者开放接口测试。",
+    "related": [
+      {
+        "to": "codex-2021",
+        "kind": "演示核查",
+        "reason": "将公开演示中的功能与论文的程序执行测试对照，区分单个成功案例和批量通过率。"
+      }
+    ]
+  },
+  {
+    "slug": "foundation-models-2021",
+    "date": "2021-08-16",
+    "type": "reports",
+    "title": "On the Opportunities and Risks of Foundation Models",
+    "source": "https://arxiv.org/abs/2108.07258",
+    "topic": "安全",
+    "tags": [
+      "基础模型",
+      "风险治理",
+      "社会影响"
+    ],
+    "summary": "斯坦福团队以基础模型概括在广泛数据上训练、可适配多种下游任务的模型，梳理技术机会、偏差、环境成本和风险集中等问题。",
+    "related": [
+      {
+        "to": "realtoxicityprompts-2020",
+        "kind": "风险实例",
+        "reason": "当多种应用共用一个预训练模型时，怎样通过续写测试发现可能被下游继承的有害行为？"
+      }
+    ]
+  },
+  {
+    "slug": "mbpp-2021",
+    "date": "2021-08-16",
+    "type": "papers",
+    "title": "Program Synthesis with Large Language Models",
+    "source": "https://arxiv.org/abs/2108.07732",
+    "topic": "代码生成",
+    "tags": [
+      "程序合成",
+      "编程基准",
+      "数学编程"
+    ],
+    "summary": "提出 MBPP 与 MathQA-Python 两套基准，分别覆盖基础编程和将数学题转换成程序，比较语言模型在少样本与微调条件下的表现。",
+    "related": [
+      {
+        "to": "gsm8k-2021",
+        "kind": "推理对比",
+        "reason": "同一类数学问题可以用可执行程序或文字步骤表达，两种表示各能检查哪些错误？"
+      }
+    ]
+  },
+  {
+    "slug": "flan-2021",
+    "date": "2021-09-03",
+    "type": "papers",
+    "title": "Finetuned Language Models Are Zero-Shot Learners",
+    "source": "https://arxiv.org/abs/2109.01652",
+    "topic": "指令学习",
+    "tags": [
+      "指令微调",
+      "零样本学习",
+      "任务迁移"
+    ],
+    "summary": "FLAN 将多种任务写成自然语言指令用于微调，并按任务类别留出测试集，考察模型能否执行训练中没见过的任务。",
+    "related": [
+      {
+        "to": "t0-2021",
+        "kind": "训练对照",
+        "reason": "比较两种多任务提示训练如何划分未见任务、设计提示和选择模型架构。"
+      }
+    ]
+  },
+  {
+    "slug": "truthfulqa-2021",
+    "date": "2021-09-08",
+    "type": "papers",
+    "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+    "source": "https://arxiv.org/abs/2109.07958",
+    "topic": "评测",
+    "tags": [
+      "真实性",
+      "常见误解",
+      "问答"
+    ],
+    "summary": "用容易引出常见错误观念的问题测试模型回答的真实性。作者在所测模型中观察到，增加规模并不保证减少对错误说法的模仿。",
+    "related": [
+      {
+        "to": "webgpt-2021",
+        "kind": "证据对照",
+        "reason": "当模型可以浏览网页并附上出处时，评测仍需怎样区分可信来源和流行误解？"
+      }
+    ]
+  },
+  {
+    "slug": "t0-2021",
+    "date": "2021-10-15",
+    "type": "papers",
+    "title": "Multitask Prompted Training Enables Zero-Shot Task Generalization",
+    "source": "https://arxiv.org/abs/2110.08207",
+    "topic": "指令学习",
+    "tags": [
+      "多任务提示",
+      "零样本泛化",
+      "模板"
+    ],
+    "summary": "T0 使用多种人工编写的提示模板，把有监督数据集转换成统一的文本任务，并评估对未参与训练任务的零样本泛化。",
+    "related": [
+      {
+        "to": "natural-instructions-2021",
+        "kind": "数据对照",
+        "reason": "比较短提示模板和面向人类标注者的详细任务说明，各自包含哪些可迁移信息？"
+      }
+    ]
+  },
+  {
+    "slug": "gsm8k-2021",
+    "date": "2021-10-27",
+    "type": "papers",
+    "title": "Training Verifiers to Solve Math Word Problems",
+    "source": "https://arxiv.org/abs/2110.14168",
+    "topic": "推理",
+    "tags": [
+      "数学应用题",
+      "验证器",
+      "多次采样"
+    ],
+    "summary": "提出小学数学应用题集 GSM8K，训练验证器为模型生成的多份解答评分，用候选筛选提高最终答案的正确率。",
+    "related": [
+      {
+        "to": "codex-2021",
+        "kind": "验证方式",
+        "reason": "数学解答由学习到的验证器评分，代码由测试用例执行检查，比较两种反馈信号的可靠性。"
+      }
+    ]
+  },
+  {
+    "slug": "retro-2021",
+    "date": "2021-12-08",
+    "type": "papers",
+    "title": "Improving language models by retrieving from trillions of tokens",
+    "source": "https://arxiv.org/abs/2112.04426",
+    "topic": "检索增强",
+    "tags": [
+      "近邻检索",
+      "分块生成",
+      "外部记忆"
+    ],
+    "summary": "RETRO 按文本块检索相似片段及其后续内容，通过交叉注意力把邻居信息加入语言模型，研究扩展外部语料库对预测损失的影响。",
+    "related": [
+      {
+        "to": "rag-2020",
+        "kind": "检索粒度",
+        "reason": "比较围绕问题检索文档和按文本块寻找邻居，检索何时触发、结果怎样参与生成？"
+      }
+    ]
+  },
+  {
+    "slug": "gopher-2021",
+    "date": "2021-12-08",
+    "type": "reports",
+    "title": "Scaling Language Models: Methods, Analysis & Insights from Training Gopher",
+    "source": "https://arxiv.org/abs/2112.11446",
+    "topic": "规模定律",
+    "tags": [
+      "模型规模",
+      "任务评测",
+      "训练分析"
+    ],
+    "summary": "Gopher 报告比较多个规模的语言模型，最大模型有 2800 亿参数。不同任务的收益并不均匀，知识密集任务与数学、逻辑任务的变化尤其值得对照。",
+    "related": [
+      {
+        "to": "mmlu-2020",
+        "kind": "评测拆解",
+        "reason": "将总体准确率拆到具体学科，判断规模增长带来的收益是否集中在某些领域。"
+      }
+    ]
+  },
+  {
+    "slug": "glam-2021",
+    "date": "2021-12-13",
+    "type": "papers",
+    "title": "GLaM: Efficient Scaling of Language Models with Mixture-of-Experts",
+    "source": "https://arxiv.org/abs/2112.06905",
+    "topic": "模型架构",
+    "tags": [
+      "混合专家",
+      "稀疏激活",
+      "能耗"
+    ],
+    "summary": "GLaM 在部分 Transformer 层使用稀疏专家路由，以每个词元激活少量专家的方式扩展总容量，并报告少样本任务结果和训练能耗。",
+    "related": [
+      {
+        "to": "gpt3-2020",
+        "kind": "资源对比",
+        "reason": "比较稠密模型和稀疏模型时，为什么除了总参数，还应核对激活参数和训练计算量？"
+      }
+    ]
+  },
+  {
+    "slug": "webgpt-2021",
+    "date": "2021-12-17",
+    "type": "papers",
+    "title": "WebGPT: Browser-assisted question-answering with human feedback",
+    "source": "https://arxiv.org/abs/2112.09332",
+    "topic": "检索增强",
+    "tags": [
+      "网页浏览",
+      "人类反馈",
+      "来源标注"
+    ],
+    "summary": "WebGPT 让模型在文本浏览器中搜索、阅读并摘录网页，以人类示范和偏好训练带出处的长回答，方便评审者检查证据。",
+    "related": [
+      {
+        "to": "rag-2020",
+        "kind": "检索流程",
+        "reason": "对照一次文档检索与连续搜索、阅读、摘录，证据是在哪一步被选入回答的？"
+      }
+    ]
+  }
+]

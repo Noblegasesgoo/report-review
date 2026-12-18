@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大语言模型发展史 · 论文、技术报告与原帖</title>
+<meta name="description" content="沿时间线读大语言模型关键论文、技术报告和技术帖，查看原始出处、研究贡献与跨时代关联。">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="history.css">
+<script defer src="../assets/site.js"></script><script defer src="history.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<div class="intro">
+  <div><small>%%FIRST%% — %%LAST%%　/　%%COUNT%% 份一手资料</small><h1>大语言模型发展史</h1>
+  <p>从语言的统计规律出发，沿着架构、训练方法和应用的演进读原文。</p></div>
+  <div class="downloads"><a href="../topology/index.html?view=history">探索历史关系图 →</a><a href="sources.csv" download>下载 CSV ↓</a></div>
+</div>
+<details class="about">
+  <summary>收录与日期说明</summary>
+  <p>这份精选目录关注带来新方法、发布重要模型、改变训练和使用方式，或揭示评测与安全问题的代表作。早期条目介绍语言模型的技术基础。论文与报告优先使用首版或所链接版本的日期，博文和原帖使用发布日。只确定年份或月份时保留原有精度。</p>
+  <p>每条附简要导读和对应原始出处。需要处理数据时，可下载<a href="sources.json" download>完整 JSON 和关联记录</a>。关联阅读给出对照理由，不能据此推断作者相互引用。需要逐篇演示的内容可查看<a href="../index.html">深度解读目录</a>。</p>
+</details>
+<div id="toolbar" hidden>
+  <div class="tools">
+    <input type="search" id="query" aria-label="搜索发展史" placeholder="搜索模型、方法、机构或论文编号">
+    <select id="topic" aria-label="研究方向"><option value="">全部方向</option></select>
+    <select id="order" aria-label="时间顺序"><option value="asc">从早到晚</option><option value="desc">从晚到早</option></select>
+    <button id="reset">重置</button>
+  </div>
+  <div id="types" aria-label="资料类型" role="group"></div>
+</div>
+<div class="columns">
+  <aside id="eras" hidden><b>按时期浏览</b><div id="periods"></div><div id="years"></div></aside>
+  <div id="list">
+    <div id="result" role="status"></div>
+    <div id="timeline"><!-- entries --></div>
+    <p id="empty" hidden>未找到匹配资料，请尝试其他关键词或重置筛选。</p>
+  </div>
+</div>
+<a id="top" href="#site-header">↑ 回到顶部</a>
+</main>
+</body></html>

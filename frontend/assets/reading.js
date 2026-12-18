@@ -73,7 +73,7 @@
     </div>
     <div class="rr-between rr-extra">
       <button type="button" class="rr-star"></button>
-      <a class="rr-graph">在图谱中查看 ↗</a>
+      <a class="rr-graph">在关系图中查看 ↗</a>
       <a class="rr-shelf">我的书架 →</a>
     </div>
     <p role="status" class="rr-status"></p>
@@ -114,7 +114,7 @@
     const focus = document.createElement('small');
     focus.textContent='深入研究 · '+item.focus;
     pick('.rr-summary').append(focus);
-    pick('.rr-graph').href=url('graph/index.html#'+item.id);
+    pick('.rr-graph').href=url('topology/index.html#'+item.id);
     pick('.rr-shelf').href=url('shelf/index.html');
     pick('.rr-full').textContent=current ? '返回正文' : '阅读完整解读';
     pick('.rr-full').href=url(item.href);

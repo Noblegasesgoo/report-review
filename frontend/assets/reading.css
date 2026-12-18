@@ -40,3 +40,5 @@ body button.rr-tools:hover,body nav button.rr-quick:hover { color:#fff; backgrou
   body button.rr-tools span { display:none }
 }
 @media print { body button.rr-tools,body nav button.rr-quick,.rr-progress,#rr-panel { display:none!important } }
+.rr-editor{max-width:800px;width:92%;margin:20px auto;background:#edf4ff;border-left:4px solid #245bef;padding:14px 18px;color:#253e65;font:16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere;box-sizing:border-box}
+.rr-editor p{margin:.5em 0}

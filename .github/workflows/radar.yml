@@ -1,4 +1,5 @@
 name: Daily AI radar
+
 on:
   schedule:
     - cron: '27 7 * * *'
@@ -16,7 +17,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-      pages: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,46 +28,33 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Collect public metadata and validate
+      - name: Collect and validate public metadata
         run: |
-          node scripts/sync-index.mjs --check
-          node --test scripts/*.test.mjs
           node scripts/radar.mjs
           node scripts/radar.mjs --check
-          node scripts/feed.mjs
-          node scripts/feed.mjs --check
-      - name: Commit generated files only
+          node --test scripts/radar.test.mjs
+      - name: Commit only a changed radar snapshot
+        id: commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- radar/data.js feed.xml
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh AI radar and review RSS"
-            git -c credential.helper='!gh auth git-credential' push origin HEAD:main
-          fi
-      # Check for a branch build first. Some bot pushes require an explicit rebuild.
-      - name: Rebuild stale Pages and verify deployed files
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          live_matches() {
-            for path in radar/data.js feed.xml; do
-              curl --silent --fail --max-time 10 "https://noblegasesgoo.github.io/report-review/$path?check=$GITHUB_RUN_ID-$RANDOM" | cmp -s - "$path" || return 1
-            done
-          }
-          if live_matches; then exit 0; fi
-          sleep 10
-          sha="$(git rev-parse HEAD)"
-          current="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + " " + .status')"
-          case "$current" in
-            "$sha queued"|"$sha building"|"$sha built") echo "Pages build found for $sha" ;;
-            *) gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds" ;;
-          esac
-          for i in {1..18}; do
-            sleep 15
-            if live_matches; then exit 0; fi
-          done
-          echo "::error::Pages did not match the generated snapshot. Check Pages builds and rerun this workflow."
-          exit 1
+          snapshot=frontend/radar/data.js
+          git add -- "$snapshot"
+          if git diff --cached --quiet -- "$snapshot"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh AI radar" -- "$snapshot"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # A push made with GITHUB_TOKEN does not trigger on.push. Publish its exact commit once.
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.revision != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.refresh.outputs.revision }}

@@ -1,0 +1,350 @@
+[
+  {
+    "from": "transformer-2017",
+    "to": "flashattention",
+    "kind": "实现演进",
+    "reason": "Transformer 用注意力汇集上下文。FlashAttention 重新安排读写和分块计算，观察同一运算的内存代价。"
+  },
+  {
+    "from": "transformer-2017",
+    "to": "mamba",
+    "kind": "架构对比",
+    "reason": "比较自注意力与选择性状态空间模型在读取历史信息时各自保留什么。"
+  },
+  {
+    "from": "gpt3-2020",
+    "to": "cot",
+    "kind": "提示方法",
+    "reason": "从上下文中演示任务，到演示中间推理步骤，考察示例内容怎样影响作答。"
+  },
+  {
+    "from": "gpt3-2020",
+    "to": "instructgpt",
+    "kind": "训练目标",
+    "reason": "把提示里临时提供的任务示例，与训练阶段收集的人类示范和偏好放在一起看。"
+  },
+  {
+    "from": "gsm8k-2021",
+    "to": "cot",
+    "kind": "任务与方法",
+    "reason": "同样是数学应用题，一个训练验证器筛选答案，另一个在示例中写出推理过程。"
+  },
+  {
+    "from": "gsm8k-2021",
+    "to": "step-verification",
+    "kind": "验证粒度",
+    "reason": "从给完整的候选答案评分，转向检查解题过程中每一步是否成立。"
+  },
+  {
+    "from": "codex-2021",
+    "to": "swe-bench",
+    "kind": "评测演进",
+    "reason": "比较函数级单元测试和真实仓库的问题修复，看看模型需要额外读懂哪些上下文。"
+  },
+  {
+    "from": "codex-2021",
+    "to": "code-llama",
+    "kind": "代码模型",
+    "reason": "用代码生成与补全任务比较不同训练数据和模型开放方式。"
+  },
+  {
+    "from": "codex-2021",
+    "to": "vibe-coding",
+    "kind": "研究与实践",
+    "reason": "从代码生成的测试通过率，追问主要靠自然语言和运行结果迭代时，开发者怎样发现缺陷。"
+  },
+  {
+    "from": "glue-2018",
+    "to": "helm",
+    "kind": "评测演进",
+    "reason": "从一组语言理解任务的统一比较，扩展到跨场景、多指标的语言模型评测。"
+  },
+  {
+    "from": "mmlu-2020",
+    "to": "hle",
+    "kind": "评测难度",
+    "reason": "比较两代跨学科题库的出题方式、答案形式与难题筛选标准。"
+  },
+  {
+    "from": "mt-bench",
+    "to": "leaderboard-illusion",
+    "kind": "评测反思",
+    "reason": "把偏好排名与参评策略并读，检查选择哪些模型参赛会怎样改变榜单。"
+  },
+  {
+    "from": "sparse-moe-2017",
+    "to": "mixtral",
+    "kind": "稀疏专家",
+    "reason": "追踪门控选择专家的思路，比较模型总参数与一次前向计算实际使用的参数。"
+  },
+  {
+    "from": "switch-2021",
+    "to": "deepseek-v2",
+    "kind": "专家路由",
+    "reason": "比较每个词元选择一个专家和在细粒度专家中分配计算的设计。"
+  },
+  {
+    "from": "scaling-laws-2020",
+    "to": "chinchilla",
+    "kind": "训练预算",
+    "reason": "在训练计算量固定时，对照两项研究给模型大小和训练数据量分配的不同权重。"
+  },
+  {
+    "from": "human-preferences-2017",
+    "to": "hh-rlhf",
+    "kind": "方法迁移",
+    "reason": "比较控制任务中的行为片段和语言助手的多轮回复，人类反馈分别怎样转化为训练信号。"
+  },
+  {
+    "from": "summarize-feedback-2020",
+    "to": "instructgpt",
+    "kind": "任务扩展",
+    "reason": "从摘要偏好比较到开放指令，识别示范、排序、奖励学习分别承担的角色。"
+  },
+  {
+    "from": "lm-preferences-2019",
+    "to": "dpo",
+    "kind": "目标对比",
+    "reason": "两者都使用人类偏好，比较显式学习奖励和直接优化策略时需要哪些训练步骤。"
+  },
+  {
+    "from": "lora-2021",
+    "to": "qlora",
+    "kind": "方法演进",
+    "reason": "先理解低秩适配器，再区分量化基座和训练适配器各自减少的显存。"
+  },
+  {
+    "from": "flan-2021",
+    "to": "flan",
+    "kind": "规模验证",
+    "reason": "从跨任务的指令微调出发，对照更多任务、更大模型和加入推理示例后的变化。"
+  },
+  {
+    "from": "glm-2021",
+    "to": "glm130b",
+    "kind": "模型系列",
+    "reason": "比较填空预训练目标与中英双语大模型中的训练规模和工程选择。"
+  },
+  {
+    "from": "rag-2020",
+    "to": "self-rag",
+    "kind": "检索演进",
+    "reason": "从检索段落后生成答案，延伸到模型自行判断何时检索和怎样评价证据。"
+  },
+  {
+    "from": "rag-2020",
+    "to": "graph-rag",
+    "kind": "组织证据",
+    "reason": "比较基于文本段落检索与基于实体关系和社区摘要组织信息的不同粒度。"
+  },
+  {
+    "from": "clip-2021",
+    "to": "llava",
+    "kind": "跨模态接口",
+    "reason": "比较图文联合表示与将视觉特征接入语言模型后开展的指令学习。"
+  },
+  {
+    "from": "webgpt-2021",
+    "to": "react",
+    "kind": "行动与观察",
+    "reason": "对照浏览网页并引用证据的问答流程与通用推理和行动循环。"
+  },
+  {
+    "from": "webgpt-2021",
+    "to": "deep-research",
+    "kind": "研究流程",
+    "reason": "从浏览器辅助问答走到多步骤资料综合，沿原始链接检查信息是否真的支持结论。"
+  },
+  {
+    "from": "chatgpt",
+    "to": "gpt4",
+    "kind": "产品与报告",
+    "reason": "对照面向用户的对话交互与后续系统报告中的能力评测和限制。"
+  },
+  {
+    "from": "llama-post",
+    "to": "llama2",
+    "kind": "发布脉络",
+    "reason": "对照首代模型发布帖与下一代技术报告，区分基础模型和面向对话的微调。"
+  },
+  {
+    "from": "deepseekmath",
+    "to": "deepseek-r1",
+    "kind": "强化学习",
+    "reason": "从数学任务上的组相对优化，读到利用可验证反馈培养模型推理能力的实验。"
+  },
+  {
+    "from": "deepseek-v3",
+    "to": "deepseek-r1",
+    "kind": "基座与后训练",
+    "reason": "先了解基座模型，再对照后训练中的冷启动、强化学习和蒸馏。"
+  },
+  {
+    "from": "test-time",
+    "to": "s1-scaling",
+    "kind": "计算预算",
+    "reason": "对照测试时计算量的分配策略，考察推理长度受到人为控制时的表现。"
+  },
+  {
+    "from": "o1",
+    "to": "deepseek-r1",
+    "kind": "推理系统",
+    "reason": "按公开信息比较强化学习和测试时计算，不从产品表现反推未公开的训练配方。"
+  },
+  {
+    "from": "gemini15",
+    "to": "gemini25",
+    "kind": "模型系列",
+    "reason": "沿技术报告检查长上下文任务和推理能力的评测口径。"
+  },
+  {
+    "from": "qwen25",
+    "to": "qwen3",
+    "kind": "模型系列",
+    "reason": "把通用预训练与后续思考模式切换对照起来，区分训练阶段与推理设置。"
+  },
+  {
+    "from": "chatglm",
+    "to": "glm45",
+    "kind": "模型系列",
+    "reason": "对照模型系列在中文对话、推理和工具调用上的任务变化。"
+  },
+  {
+    "from": "llava",
+    "to": "qwen25-vl",
+    "kind": "视觉理解",
+    "reason": "对照视觉指令学习与后续文档定位、视频理解等更细粒度任务。"
+  },
+  {
+    "from": "toolformer",
+    "to": "toolrl",
+    "kind": "工具学习",
+    "reason": "比较按预测质量筛选工具样例和用任务奖励学习调用时机的区别。"
+  },
+  {
+    "from": "agents",
+    "to": "context-engineering",
+    "kind": "智能体工程",
+    "reason": "在工作流和自主智能体中，哪些信息应该一直留在上下文，哪些可以按需取回？"
+  },
+  {
+    "from": "llm-os-spec",
+    "to": "context-engineering",
+    "kind": "系统设计",
+    "reason": "把上下文窗口的操作系统类比，落到提示、工具输出和外部存储的具体管理问题。"
+  },
+  {
+    "from": "llm-os",
+    "to": "toolrl",
+    "kind": "工具与策略",
+    "reason": "从模型调度外部工具的设想出发，查看工具使用策略怎样获得训练反馈。"
+  },
+  {
+    "from": "self-consistency",
+    "to": "papers/sample-more-reflect-less",
+    "kind": "预算对照",
+    "reason": "同一推理预算下，比较独立采样投票和多轮反思改写。"
+  },
+  {
+    "from": "cot",
+    "to": "papers/cot-unfaithfulness",
+    "kind": "可靠性",
+    "reason": "示例里写出推理步骤能改善表现，生成的解释是否忠实反映模型决策还要另行检验。"
+  },
+  {
+    "from": "cot-monitor",
+    "to": "papers/invisible-reasoning",
+    "kind": "可观测性",
+    "reason": "思维链能否承担监督信号，取决于可读文字与实际推理过程之间有多少对应关系。"
+  },
+  {
+    "from": "rag-2020",
+    "to": "papers/beyond-topk",
+    "kind": "检索路径",
+    "reason": "把切块检索与循文档目录定位原文对照，检查跨页信息如何保留。"
+  },
+  {
+    "from": "contextual-retrieval",
+    "to": "papers/decorag-documents",
+    "kind": "文档上下文",
+    "reason": "对照为文本块补充文档语境和为图文页面建立多层表示的两种做法。"
+  },
+  {
+    "from": "deepseek-r1",
+    "to": "papers/agentic-distillation",
+    "kind": "蒸馏对象",
+    "reason": "对比把解题轨迹教给小模型和从多位教师学习长程行动的差异。"
+  },
+  {
+    "from": "flashattention2",
+    "to": "papers/pivot-sparse-attention",
+    "kind": "加速层次",
+    "reason": "一条路线提高注意力运算的并行效率，另一条减少真正参与计算的候选。"
+  },
+  {
+    "from": "llm-int8",
+    "to": "papers/mxattention-mxfp4",
+    "kind": "低精度计算",
+    "reason": "区分权重或矩阵乘法的低比特表示与注意力计算中更细粒度的量化误差。"
+  },
+  {
+    "from": "llada",
+    "to": "papers/answer-first-dllm",
+    "kind": "生成顺序",
+    "reason": "从掩码扩散模型的生成方式出发，理解答案与推理步骤可以先后如何出现。"
+  },
+  {
+    "from": "memgpt",
+    "to": "papers/zero-mem",
+    "kind": "记忆管理",
+    "reason": "对比主动搬运上下文与保留原始记录、按问题检索的成本。"
+  },
+  {
+    "from": "react",
+    "to": "x/always-on-agents",
+    "kind": "触发与验收",
+    "reason": "对照一次任务内的行动循环与长期运行服务的唤醒和停止条件。"
+  },
+  {
+    "from": "openclaw-x",
+    "to": "papers/specbox-agent-serving",
+    "kind": "工具延迟",
+    "reason": "从一次助手的工具请求出发，分辨调用前的指令生成与沙箱准备有哪些等待。"
+  },
+  {
+    "from": "cloud-fleet",
+    "to": "papers/reasoning-on-demand",
+    "kind": "决策成本",
+    "reason": "多任务并行时，哪一步需要额外检查，哪一步可以交给自动验证？"
+  },
+  {
+    "from": "paperbench",
+    "to": "x/autoresearch",
+    "kind": "实验验收",
+    "reason": "比较复现一篇指定论文与在固定预算内持续试验改动，两者各需要什么验收信号？"
+  },
+  {
+    "from": "nanochat-round1",
+    "to": "x/autoresearch",
+    "kind": "实验记录",
+    "reason": "把项目公开的实验结果与自动修改、运行、打分和回退的工作流对读。"
+  },
+  {
+    "from": "nanochat-round1",
+    "to": "chinchilla",
+    "kind": "算力预算",
+    "reason": "训练速度纪录与固定算力下的模型质量优化采用不同目标，不能直接混为同一指标。"
+  },
+  {
+    "from": "kimi-k25",
+    "to": "reports/kimi-k3",
+    "kind": "技术报告",
+    "reason": "按两份公开资料比较模型结构、长上下文和智能体任务的变化。"
+  },
+  {
+    "from": "gpt63-astra",
+    "to": "news/2026-12-18",
+    "kind": "公告与周报",
+    "reason": "从周报中的功能摘要回到发布公告，检查能力边界与适用条件。"
+  }
+]

@@ -2,7 +2,7 @@ import guides from "./radar-guides.json" with {type:"json"}
 import {readFile, writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const data = new URL('../radar/data.js',import.meta.url)
+const data = new URL('../frontend/radar/data.js',import.meta.url)
 const prefix = 'window.RADAR = '
 const sources = {
   arxiv: {name:'arXiv · 五个分类', feed:'https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.CV+cs.RO+cs.LG', host:'arxiv.org', limit:27},

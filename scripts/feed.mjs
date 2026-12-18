@@ -1,12 +1,9 @@
-import {readFile, writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
 const root='https://noblegasesgoo.github.io/report-review/'
-const target=new URL('../feed.xml',import.meta.url)
-const catalog=new URL('../assets/catalog.js',import.meta.url)
 const xml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 export function feed(reviews){
-  assert(reviews.length && reviews.length===new Set(reviews.map(r=>r.href)).size)
+  assert(reviews.length===new Set(reviews.map(r=>r.href)).size)
   const items=reviews.map(({href,title,summary,date,topic})=>{
     const url=new URL(href,root)
     assert(url.href.startsWith(root) && title && summary && /^\d{4}-\d{2}-\d{2}$/.test(date))
@@ -33,11 +30,4 @@ ${items.join('\n')}
   </channel>
 </rss>
 `
-}
-if(import.meta.main){
-  const rows=JSON.parse((await readFile(catalog,'utf8')).trim().replace(/^window\.REVIEWS\s*=\s*/,'').replace(/;$/,''))
-  const result=feed(rows)
-  if(process.argv.includes('--check')) assert((await readFile(target,'utf8'))===result,'请运行 node scripts/feed.mjs 更新 RSS')
-  else await writeFile(target,result)
-  console.log('RSS 条目',rows.length)
 }
