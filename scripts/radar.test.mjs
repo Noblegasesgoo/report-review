@@ -1,11 +1,36 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {parse,collect,merge} from './radar.mjs'
+import {parse,collect,merge,download} from './radar.mjs'
 import {feed} from './feed.mjs'
 
 const row=(url,title='A &amp; B')=>`<item><title>${title}</title><link>${url}</link><pubDate>Wed, 02 Jan 2019 03:04:00 GMT</pubDate><arxiv:announce_type>new</arxiv:announce_type></item>`
 const arxiv=row('https://arxiv.org/abs/1901.00001v2')
 const news=row('https://openai.com/index/example','<![CDATA[</script><script>alert(0)</script>]]>')
+test('Retry temporary feed failures with backoff and stop on redirects or access errors',async()=>{
+  const calls=[], waits=[]
+  const request=async (url,options)=>{
+    calls.push(options.redirect)
+    if(calls.length===1) throw new DOMException('timeout','TimeoutError')
+    return calls.length===2?new Response('',{status:503}):new Response(arxiv)
+  }
+  assert.equal(await download('https://example.org',request,n=>waits.push(n)),arxiv)
+  assert.deepEqual(calls,['manual','manual','manual'])
+  assert.deepEqual(waits,[2500,5000])
+  for(const status of [301,403,429]){
+    await assert.rejects(download('https://example.org',async()=>new Response('',{status}),assert.fail),new RegExp('HTTP '+status))
+  }
+  await assert.rejects(download('https://example.org',async()=>new Response('<!DOCTYPE html>'),assert.fail),/HTML instead of feed/)
+})
+test('Report only bounded error categories from failing feeds',async()=>{
+  const warnings=[]
+  await collect({items:[]},async url=>{
+    if(url.includes('arxiv')) return arxiv
+    if(url.includes('substack')) throw Error('HTTP 403')
+    throw Error('private response body')
+  },message=>warnings.push(message))
+  assert.ok(warnings.some(message=>message.includes('HTTP 403')))
+  assert.ok(warnings.every(message=>!message.includes('private response body')))
+})
 test('Reject foreign domains, schemes, credentials and invalid dates',()=>{
   for(const url of ['https://openai.com.invalid/index/a','javascript:alert(1)','https://attacker@openai.com/index/a','http://openai.com/index/a']) assert.deepEqual(parse('openai',row(url)),[])
   assert.deepEqual(parse('openai',news.replace('2019','bad')),[])

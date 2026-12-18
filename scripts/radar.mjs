@@ -116,9 +116,7 @@ export function merge(fresh,history){
   }
   return result
 }
-async function download(feed){
-  const res=await fetch(feed,{redirect:'error',signal:AbortSignal.timeout(45000),headers:{'User-Agent':'report-review/1.0 (+https://noblegasesgoo.github.io/report-review/)'}})
-  if(!res.ok) throw Error('HTTP '+res.status)
+async function readResponse(res){
   let size=0
   const chunks=[]
   for await(const chunk of res.body){
@@ -127,6 +125,29 @@ async function download(feed){
     chunks.push(chunk)
   }
   return Buffer.concat(chunks).toString()
+}
+// Never follow redirects to unverified hosts. Retry only transient transport failures.
+export async function download(feed,request=fetch,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const res=await request(feed,{
+        redirect:'manual',signal:AbortSignal.timeout(45000),
+        headers:{'User-Agent':'report-review/1.0 (+https://noblegasesgoo.github.io/report-review/)',
+          Accept:'application/rss+xml, application/atom+xml, application/xml, text/xml, */*;q=0.1'}
+      })
+      if(!res.ok){
+        await res.body?.cancel()
+        throw Error('HTTP '+res.status)
+      }
+      const body=await readResponse(res)
+      if(/^\s*(?:<!doctype html|<html)/i.test(body)) throw Error('HTML instead of feed')
+      return body
+    }catch(error){
+      const transient=error.name==='TimeoutError'||error instanceof TypeError||/^HTTP (408|5\d\d)$/.test(error.message)
+      if(!transient||attempt===2) throw error
+      await wait(2500*2**attempt)
+    }
+  }
 }
 // Sample round-robin across the nine catalog topics before truncating a large arXiv feed.
 export function samplePapers(rows){
@@ -137,7 +158,7 @@ export function samplePapers(rows){
   for(let n=0;n<3;n++) for(const group of groups) if(group[n]) ranked.push(group[n])
   return merge([...ranked,...rows],[]).slice(0,sources.arxiv.limit)
 }
-export async function collect(old,read=download){
+export async function collect(old,read=download,warn=()=>{}){
   const fresh=[],status={}
   await Promise.all(Object.entries(sources).map(async ([source,{feed,name,limit}])=>{
     status[source]={name,feed}
@@ -147,8 +168,12 @@ export async function collect(old,read=download){
       const rows=source==='arxiv'?samplePapers(candidates):merge(candidates,[]).slice(0,limit)
       if(!rows.length) throw Error('no valid entries')
       fresh.push(...rows)
-    }catch{
+    }catch(error){
       status[source].stale=true
+      // Keep raw remote data, response headers and error objects out of Actions logs.
+      const reason=/^(HTTP \d{3}|HTML instead of feed|no valid entries|feed too large)$/.test(error.message)
+        ? error.message : error.name==='TimeoutError'?'timeout':'network or parsing error'
+      warn('::warning::'+name+' ('+reason+')，保留已有条目')
     }
   }))
   if(!fresh.length) throw Error('全部订阅源读取失败，保留原快照')
@@ -168,7 +193,7 @@ async function main(){
     return ''
   })
   const old=raw?JSON.parse(raw.slice(prefix.length,-2)):{items:[]}
-  const snapshot=check?old:await collect(old)
+  const snapshot=check?old:await collect(old,download,console.warn)
   assert(snapshot.items.length>0)
   assert.deepEqual(merge(snapshot.items,[]),snapshot.items)
   assert.deepEqual(Object.keys(snapshot.sources),Object.keys(sources))
@@ -180,7 +205,7 @@ async function main(){
   }
   for(const [source,state] of Object.entries(snapshot.sources)){
     assert.equal(state.feed,sources[source].feed)
-    if(state.stale) console.warn('::warning::'+state.name+' 无有效新数据，保留历史')
+    if(check && state.stale) console.warn('::warning::'+state.name+' 无有效新数据，保留历史')
   }
   if(check) assert.equal(raw,render(snapshot))
   else await writeFile(data,render(snapshot))
