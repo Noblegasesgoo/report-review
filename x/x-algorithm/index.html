@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X 推荐流里，哪条帖子会排在前面？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:#1b304d;font:16px/1.8 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:linear-gradient(155deg,#0a1a3f,#103a8c 55%,#1783ff);color:white;padding:60px 0 48px}
+main,.wrap,.nav{width:min(94%,960px);margin:auto}
+header span{border-radius:24px;background:#ffffff20;padding:7px 14px;font-size:14px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.32;margin:24px 0 12px}
+header p{max-width:760px;font-size:18px;color:#ebf3ff}
+a{color:#065dbd;text-underline-offset:4px}
+header a{color:white;margin-right:18px;display:inline-block}
+nav{position:sticky;top:0;background:#fff;z-index:5;box-shadow:0 2px 12px #13375f10}
+.nav{display:flex;white-space:nowrap;overflow:auto;padding:12px 0;gap:20px;font-size:14px}
+nav a{text-decoration:none}
+section{scroll-margin-top:75px;margin:26px 0;background:white;border-radius:20px;padding:clamp(16px,4vw,36px);border:1px solid #e4eaf3;box-shadow:0 6px 24px #12356706}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.45;margin:0 0 16px}
+em{color:#146dd6;font-style:normal;margin-right:10px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:16px 0}
+.panel,aside{padding:16px;border-radius:14px;background:#f0f6ff;margin:12px 0}
+.grid .panel{margin:0}
+aside{background:#fff6e6;color:#74440a}
+label{display:block;margin:8px 0}
+input{accent-color:#1164c7;vertical-align:middle}
+input[type=range]{width:100%;margin:8px 0;cursor:pointer}
+button{border:1px solid #bbd7f8;color:#0958aa;background:white;border-radius:10px;font:inherit;padding:6px 14px;margin:4px 5px 4px 0;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#075abe;color:white}
+button:disabled{opacity:.5;cursor:default}
+strong,output{color:#075abe;font-weight:700;font-variant-numeric:tabular-nums}
+small{display:block;color:#526078;font-size:14px}
+.track{display:flex;background:#dfebfa;border-radius:8px;overflow:hidden;height:14px;margin:8px 0}
+.track i{background:#196ad1}
+.track i+i{background:#008578}
+ul{padding-left:21px}
+li{margin:8px 0}
+code{font-size:.94em}
+details{margin:12px 0}
+summary{cursor:pointer;color:#075abe}
+@media(max-width:520px){header{padding:38px 0 30px}header p{font-size:16px}.wrap{padding:0 8px}}
+</style></head>
+<body>
+<header><div class="wrap"><span>X 技术拆解 · 2026-01-20 · @cb_doge</span><h1>X 推荐流里，哪条帖子会排在前面？</h1><p>一条关注账号的更新，一条陌生人的技术笔记。先决定它们能否入围，再看模型怎样估计你会点赞还是回复。</p><a href="https://x.com/cb_doge/status/2013477113018622151">X 解读原帖 ↗</a><a href="https://docs.rs/crate/xmaster/latest/source/docs/x-algorithm-analysis/07-x-community-intelligence.md">原帖文字转存 ↗</a><a href="https://github.com/xai-org/x-algorithm">xAI 官方仓库 ↗</a></div></header>
+<nav><div class="nav"><a href="../../index.html">← 解读目录</a><a href="#s0">召回</a><a href="#s1">排序</a><a href="#s2">版本</a></div></nav>
+<main><section id="s0"><h2><em>01</em>先挑出几条值得精排的帖子</h2><p>打开 For You，系统先准备你的关注关系和近期互动。Thunder 从已关注账号中取帖，Phoenix 召回模型用向量相似度在关注圈外寻找候选。两路合并、补充作者等信息，经过筛选后，才轮到更昂贵的排序模型逐条预测。</p>
+<p>试着关闭某一路，看看谁还能参加下一轮。再把每路名额缩到一个，观察重复帖子占用名额的后果。</p>
+<div class="panel"><div class="grid"><label><input id="inside" type="checkbox" checked> Thunder · 关注内</label><label><input id="outside" type="checkbox" checked> Phoenix · 关注外</label></div>
+<label>每路最多取 <output id="size"></output> 条<input id="quota" type="range" min="1" max="3" value="2"></label>
+<label><input id="seen" type="checkbox" checked> 过滤已读帖子</label>
+<div id="pool" aria-live="polite"></div></div>
+<small>两路列表顺序和名额均为教学设定。真实系统还有屏蔽、去重、可见性等限制。提高召回量能扩大选项，也让后续计算变贵。</small></section>
+<section id="s1"><h2><em>02</em>同一批候选，换个人就可能换顺序</h2><p>Phoenix 根据读者的互动历史，为每条候选预测多种行为。这里固定两条都已入围的帖子，只保留点赞和回复。A 是熟悉的项目更新，B 是邀请你交流的技术笔记。</p>
+<div class="panel"><b>局部分数 = 点赞概率 × 0.708 + 回复概率 × 回复权重</b>
+<p>拖动 B 的回复概率，或者改动权重。蓝色表示点赞贡献，绿色表示回复贡献。</p>
+<label>B 的回复概率　<output id="prob"></output><input id="p" type="range" min="0" max="300" value="120"></label>
+<label>回复权重　<output id="weight"></output><input id="w" type="range" min="0" max="10" step="0.1" value="5"></label>
+<button id="lower">B 降至 1% · 权重 5</button><button id="reset">恢复初始值</button></div>
+<div id="rank" aria-live="polite"></div>
+<p>初始条件下 A 比 B 多出 6 个百分点的点赞概率，贡献差是 0.04248。回复权重为 5 时，B 只需比 A 多出 0.8496 个百分点的回复概率就能追平。</p>
+<aside>这里用的是某位读者看到帖子后采取行动的预测概率。把总点赞数乘以权重，或将一次举报折算成若干次点赞，都会把个体预测误读成全站计票。</aside></section>
+<section id="s2"><h2><em>03</em>1 月的帖子和后来的代码有哪些差别？</h2><ul><li><b>2026 年 1 月 20 日</b>　<a href="https://x.com/XEng/status/2013471689087086804">@XEng 官方公告</a>宣布开源。@cb_doge 的短帖解读了两路内容、多行为预测和合并排序。原帖提到的独立评分允许复用计算，最终列表仍可因其他候选出现而改变。</li>
+<li><b>8 月 13 日至 14 日</b>　仓库补充关键权重，以训练代码和合成数据生成器替换 Phoenix 演示模型，也列出额外的 SimClusters 召回来源。次日补充了权重作用于预测值的说明。</li>
+<li><b>10 月 8 日与 13 日</b>　排序模型改进停留时间估计，召回模型也开始学习找出读者可能读完的帖子。</li></ul>
+<p>即使预测分最高，帖子也可能因为同作者重复出现而降位，或在最后的可见性检查被移除。提高回复权重可能让讨论更活跃，也可能放大争议。要评估体验，还需观察负反馈与长期使用情况。</p>
+<p><a href="https://github.com/xai-org/x-algorithm#notable-updates">官方更新记录</a> · <a href="https://github.com/xai-org/x-algorithm/blob/309040d8cd96f381f322f477d33d231975821a98/home-mixer/params/param.rs#L497-L503">参数定义</a> · <a href="https://github.com/xai-org/x-algorithm/blob/309040d8cd96f381f322f477d33d231975821a98/home-mixer/scorers/phoenix_scores_ranking_scorer.rs#L24">排序代码</a></p>
+<small>本页未能直接读取 X 正文，账号与内容据页首转存核对。权重初值取自公开代码版本 309040d 的 FavoriteWeight 和 ReplyWeight。互动概率为虚构，省略其他动作、互关加成和后处理，不能复现线上排名。</small></section></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+function pool(){
+ const n=+el('quota').value;
+ el('size').textContent=n;
+ const sets=[['A 项目更新','C 已读周报','D 新版本演示'],['E 已读教程','B 技术笔记','F 性能测试']];
+ let total=0;
+ const cards=sets.map((list,i)=>{
+ const picked=el(i?'outside':'inside').checked?list.slice(0,n):[];
+ const valid=picked.filter(v=>!el('seen').checked||!v.includes('已读'));
+ total+=valid.length;
+ return '<div><b>'+(i?'关注外':'关注内')+'</b><br>'+list.map(v=>!picked.includes(v)?v+' · 未取出':valid.includes(v)?'<strong>'+v+' · 入围</strong>':'<s>'+v+'</s> · 已过滤').join('<br>')+'</div>';
+ });
+ el('pool').innerHTML='<div class="grid">'+cards.join('')+'</div><b>进入精排 '+total+' 条</b>'+(total?'':' · 尝试增加名额或打开一路召回');
+}
+function rank(){
+ const p=+el('p').value/10000,w=+el('w').value;
+ el('prob').textContent=(p*100).toFixed(2)+'%';
+ el('weight').textContent=w.toFixed(1);
+ const rows=[['A',.10,.002],['B',.04,p]].map(([id,l,r])=>({id,l,r,x:l*.708,y:r*w,s:l*.708+r*w})).sort((a,b)=>b.s-a.s);
+ const diff=rows[0].s-rows[1].s;
+ el('rank').innerHTML='<strong>'+(diff<1e-9?'两条持平':rows[0].id+' 领先 '+diff.toFixed(5))+'</strong>'+rows.map(a=>'<div class="panel"><b>'+a.id+' · 点赞 '+Math.round(a.l*100)+'%　回复 '+(a.r*100).toFixed(2)+'%</b><div class="track"><i style="width:'+a.x*300+'%"></i><i style="width:'+a.y*300+'%"></i></div>'+a.x.toFixed(5)+' + '+a.y.toFixed(5)+' = <strong>'+a.s.toFixed(5)+'</strong></div>').join('');
+}
+for(const id of ['quota','inside','outside','seen'])el(id).oninput=pool;
+el('w').oninput=el('p').oninput=rank;
+for(const id of ['lower','reset'])el(id).onclick=()=>{el('p').value=id==='lower'?100:120;el('w').value=5;rank()};
+pool();rank();
+</script></body></html>

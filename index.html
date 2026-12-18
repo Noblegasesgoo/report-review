@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用中文交互演示读懂 AI 论文与技术报告。探索智能体、推理、检索增强生成等研究方向，查找解读与论文原文。">
+<title>报告解读 · AI 研究与技术前沿</title>
+<style>
+  :root { --ink:#14213d; --muted:#52617a; --line:#dfe6f0; --blue:#245bef; }
+  * { box-sizing:border-box }
+  body { margin:0; color:var(--ink); font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:#f9fbff }
+  h1,h2,p { margin:0 }
+  button,input,select { font:inherit; color:inherit; background:none; border:0; padding:0; min-width:0 }
+  a { color:inherit; text-decoration:none }
+  button,select { cursor:pointer }
+  :focus-visible { outline:3px solid #6890ff; outline-offset:3px }
+  [hidden] { display:none!important }
+  .wrap { width:min(1160px,89%); margin:auto }
+  .icon { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8 }
+  header { background:white; border-bottom:1px solid var(--line) }
+  header .wrap,nav,nav>* , .brand,.filters,.tabs,.menus,.choice,.meta,footer .wrap { display:flex; align-items:center }
+  header .wrap,.filters,.meta,footer .wrap { justify-content:space-between }
+  header .wrap { min-height:70px }
+  .brand { gap:11px; font-weight:800; font-size:21px; letter-spacing:.04em }
+  .brand svg { width:37px; height:37px }
+  nav { gap:24px; color:#344058; font-size:15px; font-weight:550 }
+  nav>* { gap:8px }
+  nav a:hover,nav button:hover,nav button[aria-pressed=true] { color:var(--blue) }
+  nav button[aria-pressed=true] svg,.save[aria-pressed=true] svg { fill:currentColor }
+  nav .repo { line-height:20px; border-left:1px solid var(--line); padding-left:24px }
+  nav .external { width:15px; height:15px; margin-left:-4px }
+  .hero { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(113deg,#f2f7ff,#eaf2ff 56%,#e0ecff); border-bottom:1px solid #dce7fb }
+  #landscape { position:absolute; width:max(62%,760px); height:100%; left:42%; top:0; z-index:-1; pointer-events:none }
+  .hero .wrap { padding:47px 0 50px }
+  h1 { font-size:clamp(36px,4vw,54px); letter-spacing:.015em; font-weight:800; line-height:1.3; color:#0f2041 }
+  h1 span { color:var(--blue); letter-spacing:-.04em }
+  .hero p { font-size:17px; line-height:1.7; color:#475b78; margin:12px 0 28px }
+  .search { display:flex; align-items:center; background:white; height:54px; width:min(500px,51%); padding:0 16px 0 18px; gap:12px; color:#637493; border:1px solid #d4def0; box-shadow:0 5px 16px #284b9610,0 1px 3px #14347306; border-radius:12px }
+  .search:focus-within { border-color:var(--blue); box-shadow:0 0 0 3px #245bef18 }
+  .search .icon { width:22px; height:22px }
+  input { outline:none!important; flex:1; align-self:stretch; color:var(--ink); font-size:16px }
+  input::placeholder { color:#78849a; font-size:15px }
+  kbd { border:1px solid #dce2ee; width:24px; text-align:center; font:14px/24px ui-monospace,monospace; border-radius:5px; background:#f8faff }
+  .search:focus-within kbd,input:not(:placeholder-shown)+kbd { display:none }
+  .filters { gap:12px; border-bottom:1px solid var(--line); margin:21px 0 24px; min-height:61px }
+  .tabs { gap:32px; align-self:stretch }
+  .tabs button { height:100%; display:flex; align-items:center; gap:8px; color:var(--muted); position:relative; font-weight:550; font-size:16px }
+  .tabs button[aria-pressed=true],.tabs button:hover { color:var(--blue) }
+  .tabs button[aria-pressed=true]::after { content:""; height:3px; border-radius:3px; width:100%; position:absolute; bottom:-1px; background:currentColor }
+  .tabs span { font-size:13px; padding:1px 7px; font-weight:600; border-radius:6px; background:#eaf0f8; color:#596983; line-height:19px }
+  .tabs button[aria-pressed=true] span { background:#e5eeff; color:var(--blue) }
+  .menus { gap:12px; padding-bottom:6px }
+  .choice { position:relative; border-radius:9px; color:#384560; background:white; border:1px solid #dbe3f0; overflow:hidden }
+  .choice:hover { border-color:#99b4ee }
+  .choice .icon { pointer-events:none; position:absolute; width:17px; height:17px; left:12px }
+  .choice .chevron { left:auto; right:10px; width:15px }
+  select { appearance:none; font-size:14px; padding:8px 33px 8px 36px; line-height:1.4; field-sizing:content; max-width:100% }
+  .choice:focus-within { outline:2px solid #6890ff; outline-offset:2px }
+  #library { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+  article { border-radius:16px; border:1px solid var(--line); background:white; position:relative; overflow:hidden; box-shadow:0 3px 10px #19356c04; transition:box-shadow .2s,transform .2s }
+  article:has(h2 a:focus-visible) { outline:3px solid var(--blue) }
+  .blue { --accent:#275ee9; --tint:#e5eeff; --shade:#224db4 }
+  .teal { --accent:#079788; --tint:#ddf6f3; --shade:#006e65 }
+  .indigo { --accent:#7950e4; --tint:#eeeaff; --shade:#6440b5 }
+  .amber { --accent:#e5861c; --tint:#fff1db; --shade:#a05202 }
+  .rose { --accent:#dc5078; --tint:#ffe8ef; --shade:#b12f57 }
+  .cover { width:100%; height:auto; display:block; color:var(--accent); background:radial-gradient(ellipse at center, #ffffffa6,transparent 85%),radial-gradient(color-mix(in srgb,var(--accent) 15%,transparent) .85px,transparent 1px) center/16px 16px,var(--tint) }
+  .save { position:absolute; top:14px; right:14px; width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:#ffffffec; color:#485874; box-shadow:0 1px 5px #142b5912 }
+  .save .icon { width:18px; height:18px }
+  .save:hover,.save[aria-pressed=true] { color:var(--blue); background:white }
+  .copy { padding:19px 22px 24px }
+  .meta { font-size:13px; color:var(--shade); gap:4px }
+  .meta span { font-weight:550; display:flex; align-items:center; gap:7px }
+  .meta span::before { content:""; width:7px; height:7px; background:var(--accent); border-radius:50% }
+  .source { position:relative; z-index:1; color:#6a7790; font:12px/1.65 ui-monospace,"SFMono-Regular",Consolas,monospace; white-space:nowrap }
+  .meta small { font-size:12px; color:#61728b; font-weight:500 }
+  .source:hover { color:var(--blue); text-decoration:underline }
+  h2 { margin:9px 0 7px; font-size:clamp(18px,1.6vw,21px); line-height:1.45; letter-spacing:-.015em; overflow-wrap:anywhere }
+  h2 a::after { content:""; position:absolute; inset:0 }
+  .copy p { color:var(--muted); font-size:15px; line-height:1.8 }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    article:has(h2 a:hover) { transform:translateY(-3px); box-shadow:0 10px 24px #14346b13 }
+  }
+  h2 a:hover { color:var(--blue) }
+  #empty { text-align:center; padding:60px 0 90px }
+  #empty p { margin-bottom:20px; color:var(--muted) }
+  #reset { background:var(--blue); border-radius:8px; padding:8px 18px; color:#fff }
+  footer { border-top:1px solid var(--line); margin-top:58px; padding:26px 0; font-size:14px; color:var(--muted) }
+  footer a:hover { color:var(--blue) }
+  .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%); border-radius:10px; color:#fff; background:var(--ink); padding:10px 18px; font-size:14px; z-index:3 }
+  #toast:empty { display:none }
+  @media(max-width:1050px) {
+    .wrap { width:92% } .copy { padding:17px }
+    #library { gap:16px }
+    .meta { flex-wrap:wrap } .source { font-size:11px }
+  }
+  @media(max-width:920px) {
+    #library { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+    #landscape { left:43%; opacity:.8 }
+    .hero p { font-size:15px }
+    .tabs { gap:20px }
+    .menus { gap:8px }
+    .choice .icon:first-child { display:none }
+    select { padding-left:12px }
+  }
+  @media(max-width:985px) {
+    .filters { flex-wrap:wrap; margin:10px 0 17px; border:0; gap:14px }
+    .tabs { width:100%; border-bottom:1px solid var(--line); height:50px; gap:24px }
+    .menus { padding:0 }
+    .choice .icon:first-child { display:block }
+    select { padding-left:36px }
+  }
+  @media(max-width:760px) {
+    .search { width:min(100%,460px) }
+    #landscape { width:510px; left:53%; opacity:.45 }
+  }
+  @media(max-width:640px) {
+    .wrap { width:90% }
+    .brand { gap:7px; font-size:18px }
+    .brand svg { width:30px }
+    header .wrap { min-height:59px }
+    nav { gap:14px; font-size:14px }
+    nav .repo { border:0; padding:0 }
+    .repo span,.repo .external,kbd { display:none }
+    .hero .wrap { padding:32px 0 28px }
+    .hero p { margin:8px 0 19px; font-size:14px; max-width:75% }
+    h1 { font-size:clamp(26px,7.5vw,34px) }
+    #landscape { left:46%; top:0; width:395px; opacity:.28 }
+    .search { height:48px; padding:0 12px; gap:9px }
+    input::placeholder { font-size:14px }
+    #library { grid-template-columns:1fr }
+    .tabs { justify-content:space-between; gap:8px }
+    .tabs button { font-size:clamp(13px,3.6vw,15px); gap:5px; white-space:nowrap }
+    .tabs span { padding:1px 5px; font-size:12px }
+    .menus { width:100%; justify-content:space-between }
+    .choice { min-width:0 }
+    .choice:last-child { flex:none }
+    .copy { padding:18px 21px 22px }
+    h2 { font-size:20px }
+    .source { font-size:12px }
+    #toast { width:max-content; max-width:90% }
+  }
+  @media(max-width:535px) { .tabs span { display:none } }
+  @media(max-width:395px) {
+    .choice .icon:first-child { display:none }
+    select { padding-left:10px }
+    .copy { padding:16px }
+    .source { font-size:11px }
+  }
+</style>
+<noscript><style>.filters,.search,#favorites {display:none} #library{margin-top:24px} .repo{border:0!important}</style></noscript>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.4L5 21Z"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <g id="art-weekly" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <rect x="76" y="37" width="169" height="88" rx="8" fill="currentColor" fill-opacity=".12"/>
+    <path d="M67 30q0-9 9-9h146v94a10 10 0 0 0 10 10H77q-10 0-10-10Z" fill="white"/>
+    <path d="M79 49h130M79 109h130" opacity=".5"/>
+    <path d="M81 36h54" stroke-width="7"/>
+    <path d="M154 36h54M156 63h52m-52 10h52m-52 10h40m-40 10h46" stroke-width="3.5" opacity=".4"/>
+    <rect x="80" y="60" width="65" height="38" rx="3" fill="currentColor" stroke="none" opacity=".13"/>
+    <path d="M82 91 95 80l13 5 18-16 16 5" stroke-width="2.5" fill="none"/>
+    <circle cx="126" cy="69" r="3" fill="currentColor"/>
+  </g>
+  <g id="art-flask" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" fill="none">
+    <path d="M146 29v28l-29 48q-7 12 8 12h70q15 0 8-12l-29-48V29" fill="white"/>
+    <path d="M141 28h38" stroke-width="5"/>
+    <path d="M125 108 142 79Q157 69 177 78L195 108Z" fill="currentColor" opacity=".8"/>
+    <g fill="white" stroke="none"><circle cx="151" cy="92" r="4"/><circle cx="166" cy="100" r="3"/><circle cx="173" cy="88" r="3"/></g>
+    <circle cx="160" cy="60" r="4"/><circle cx="164" cy="44" r="2"/>
+    <path d="M115 33C69 51 60 83 97 103m-2-16 2 16-17 1M204 111c45-20 51-47 16-68m0 15V43l16-2" stroke-width="3"/>
+  </g>
+  <g id="art-picture" stroke="currentColor" stroke-width="2">
+    <rect x="77" y="24" width="162" height="96" fill="white" rx="7"/>
+    <path d="m82 105 31-37 18 16 29-34 51 61H82Z" stroke="none" opacity=".6" fill="currentColor"/>
+    <circle cx="111" cy="49" r="11" fill="currentColor" opacity=".8" stroke="none"/>
+    <path d="M89 21v105m32-105v105m32-105v105m32-105v105M77 56h162M77 88h162" stroke="white" opacity=".85"/>
+    <g fill="var(--tint)" stroke-width="1.5" stroke-dasharray="4 3"><rect x="183" y="25" width="28" height="28" rx="3"/><rect x="183" y="57" width="28" height="28" rx="3"/><rect x="215" y="57" width="28" height="28" rx="3"/></g>
+    <g fill="currentColor" stroke="none"><rect x="220" y="16" width="27" height="27" rx="3" transform="rotate(11 233 29)"/><rect x="220" y="93" width="28" height="28" rx="3" opacity=".8"/></g>
+  </g>
+  <g id="token" fill="white" stroke="currentColor" stroke-width="1.4"><rect width="27" height="24" rx="5"/></g>
+  <g id="masked" fill="currentColor" stroke="currentColor" stroke-dasharray="3 3"><rect width="27" height="24" rx="5" fill-opacity=".06"/><circle cx="13.5" cy="12" r="2" stroke="none"/></g>
+  <g id="known" fill="currentColor"><rect width="27" height="24" rx="5"/><path d="m8 12 4 4 7-8" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></g>
+  <g id="art-tokens">
+    <g transform="translate(66 26)">
+      <use href="#masked"/><use href="#masked" x="33"/><use href="#masked" x="66"/><use href="#masked" x="99"/><use href="#known" x="132"/><use href="#known" x="165"/>
+      <g transform="translate(0 34)"><use href="#token"/><use href="#masked" x="33"/><use href="#token" x="66"/><use href="#masked" x="99"/><use href="#known" x="132"/><use href="#known" x="165"/></g>
+      <g transform="translate(0 68)"><use href="#token"/><use href="#token" x="33"/><use href="#token" x="66"/><use href="#token" x="99"/><use href="#known" x="132"/><use href="#known" x="165"/></g>
+      <path d="M7 46h13m53 0h13M7 80h13m20 0h13m20 0h13m20 0h13" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M-9 12q-14 0-14 14v42q0 12 12 12m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="sheet" stroke="currentColor" stroke-linecap="round">
+    <rect width="74" height="94" x="-37" y="-47" rx="7" fill="white" stroke-width="1.8"/>
+    <path d="M-24-31h24" stroke-width="5"/>
+    <path d="M-24-17h48m-48 10h38M-24 3h48m-48 10h48m-48 10h32m-32 10h40" stroke-width="2.6" opacity=".44"/>
+  </g>
+  <g id="art-document">
+    <g opacity=".5"><use href="#sheet" transform="translate(113 76) rotate(-14)"/><use href="#sheet" transform="translate(181 71) rotate(11)"/></g>
+    <use href="#sheet" transform="translate(145 70) rotate(-2)"/>
+    <g transform="translate(189 78)" stroke-linecap="round" stroke="currentColor">
+      <path d="M18 18 43 43" stroke-width="10"/><circle r="28" stroke-width="5" fill="white"/>
+      <circle r="24" fill="currentColor" fill-opacity=".07" stroke="none"/>
+      <path d="M-13-10H9M-12 10h26" stroke-width="3" opacity=".45"/><path d="M-17 0H15" stroke-width="5"/>
+    </g>
+  </g>
+  <g id="node" stroke="currentColor"><circle r="7" stroke-width="1.6" fill="white"/></g>
+  <g id="art-branches" fill="none" stroke="currentColor">
+    <path d="M56 72C82 72 77 32 111 32H176Q209 32 231 72M56 72H231M56 72C82 72 77 112 111 112H176Q209 112 231 72" stroke-width="2" opacity=".65"/>
+    <path d="M56 72Q84 72 111 72H231" stroke-width="3"/>
+    <g stroke-dasharray="4 4" opacity=".54"><path d="M111 32L176 72 111 112M176 32 111 72 176 112"/></g>
+    <use href="#node" x="111" y="32"/><use href="#node" x="176" y="32"/>
+    <use href="#node" x="111" y="112"/><use href="#node" x="176" y="112"/>
+    <g fill="currentColor"><circle cx="56" cy="72" r="10"/><circle cx="111" cy="72" r="8"/><circle cx="176" cy="72" r="8"/><circle cx="243" cy="72" r="18"/></g>
+    <circle cx="243" cy="72" r="24" opacity=".4"/><path d="m235 72 6 6 10-12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="disk" stroke="currentColor" stroke-width="2" fill="white">
+    <path d="M-50 0v19a50 15 0 0 0 100 0V0"/><ellipse rx="50" ry="15"/><circle cx="32" cy="22" r="2" fill="currentColor"/>
+  </g>
+  <g id="art-memory">
+    <use href="#disk" x="150" y="88"/><use href="#disk" x="150" y="62"/><use href="#disk" x="150" y="36"/>
+    <path d="M150 27 177 36 150 45 123 36Z" fill="currentColor" opacity=".6"/>
+    <path d="M204 63h22l10-15M96 88H68M204 91h28M96 55H80L69 43" stroke="currentColor" fill="none" stroke-width="2"/>
+    <use href="#node" x="67" y="88"/><use href="#node" x="232" y="91"/><use href="#node" x="238" y="45"/><use href="#node" x="66" y="40"/>
+  </g>
+  <g id="art-split" stroke="currentColor" stroke-width="2" fill="none">
+    <path d="M60 72H96C145 72 135 35 174 35H244" stroke-width="3"/><path d="M96 72C145 72 135 109 174 109H230" stroke-dasharray="5 4"/>
+    <use href="#node" x="60" y="72"/><use href="#node" x="96" y="72"/>
+    <use href="#node" x="174" y="35"/><use href="#node" x="174" y="109"/>
+    <circle cx="239" cy="35" r="16" fill="currentColor"/><circle cx="239" cy="109" r="16" fill="white"/>
+    <path d="m232 35 5 5 9-11" stroke="white"/><path d="m233 103 12 12m0-12-12 12"/>
+  </g>
+  <g id="art-touch" stroke="currentColor" stroke-width="2" fill="white">
+    <path d="M65 105h61v14H65zM148 58l-41 48-21-10 42-58Z"/><path d="M139 36h61v18h-61Z"/>
+    <circle cx="96" cy="95" r="16"/><circle cx="139" cy="45" r="16"/><circle cx="198" cy="45" r="10"/>
+    <g fill="currentColor"><circle cx="96" cy="95" r="6"/><circle cx="139" cy="45" r="6"/><rect x="185" y="91" width="26" height="26" rx="4"/></g>
+    <path d="M198 55v14m0 0-23 13v17m23-30 23 13v17" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46 120h210" opacity=".4"/>
+  </g>
+  <g id="art-focus">
+    <use href="#sheet" transform="translate(160 72)"/>
+    <path d="M86 42V21h26m96 0h26v21M86 102v21h26m96 0h26v-21" stroke="currentColor" stroke-width="3" fill="none"/>
+    <rect x="118" y="63" width="86" height="25" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2" rx="3"/>
+  </g>
+  <g id="squares" fill="currentColor">
+    <rect width="14" height="14" rx="2"/><rect x="18" width="14" height="14" rx="2" opacity=".35"/>
+    <rect x="36" width="14" height="14" rx="2" opacity=".12"/><rect x="54" width="14" height="14" rx="2" opacity=".6"/><rect x="72" width="14" height="14" rx="2"/>
+  </g>
+  <g id="grid">
+    <use href="#squares"/><use href="#squares" y="18" opacity=".4"/><use href="#squares" transform="translate(86 36) scale(-1 1)"/><use href="#squares" y="54" opacity=".7"/><use href="#squares" y="72" opacity=".25"/>
+  </g>
+  <g id="art-matrix">
+    <use href="#grid" x="49" y="29"/><use href="#grid" transform="translate(188 41) scale(.72)"/>
+    <path d="M148 72h26l-8-8m8 8-8 8" stroke="currentColor" fill="none" stroke-width="2"/>
+  </g>
+  <g id="art-film" stroke="currentColor" stroke-width="2" fill="white">
+    <rect x="76" y="24" width="124" height="76" rx="8" opacity=".55"/><rect x="92" y="34" width="124" height="76" rx="8"/>
+    <rect x="108" y="44" width="124" height="76" rx="8"/><path d="M119 53h102M119 111h102" stroke-dasharray="8 6" stroke-width="5" opacity=".3"/>
+    <path d="M161 66v32l26-16Z" fill="currentColor" stroke-linejoin="round"/>
+  </g>
+  <g id="art-noise">
+    <use href="#grid" x="53" y="29" opacity=".8"/>
+    <g fill="currentColor"><circle cx="158" cy="44" r="4"/><circle cx="164" cy="65" r="5"/><circle cx="154" cy="100" r="5"/><circle cx="178" cy="94" r="3"/></g>
+    <circle cx="222" cy="72" r="38" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="222" cy="72" r="28" fill="currentColor" opacity=".78"/>
+  </g>
+  <g id="layer" stroke="currentColor" stroke-width="2" fill="white" stroke-linejoin="round">
+    <path d="M-78 0v8l78 32 78-32V0"/><path d="M-78 0 0-32 78 0 0 32Z"/><path d="M-78 0 0-32 78 0 0 32Z" fill="currentColor" opacity=".18"/>
+  </g>
+  <g id="art-boxes">
+    <use href="#layer" x="160" y="90"/><use href="#layer" x="160" y="70"/><use href="#layer" x="160" y="50"/>
+    <path d="m160 35 36 15-36 15-36-15Z" fill="currentColor"/>
+  </g>
+</defs>
+</svg>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="m2 9 16 7v21L2 30Z" fill="#2155ee"/>
+        <path d="m21 16 17-7v21l-17 7Z" fill="#397aff"/>
+        <path d="M7 3 20 8 33 3v4l-13 6L7 7Z" fill="#245bef"/>
+        <path d="M7 16 14 19M7 21l7 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      报告解读
+    </a>
+    <nav aria-label="快捷操作">
+      <button id="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>我的收藏</button>
+      <a class="repo" href="https://github.com/Noblegasesgoo/report-review" aria-label="GitHub 仓库" target="_blank" rel="noopener">
+        <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.19c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg>
+        <span>GitHub</span><svg class="icon external" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1><span>AI</span> 研究与技术前沿</h1>
+      <p>用交互演示读懂研究原理，追踪技术实践与行业前沿。</p>
+      <label class="search">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" placeholder="搜索标题、关键词或 arXiv 编号" aria-label="搜索标题、关键词或 arXiv 编号" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="filters">
+      <div class="tabs" role="group" aria-label="内容类型">
+        <button data-type="" aria-pressed="true">全部<span></span></button>
+        <button data-type="papers">论文<span></span></button>
+        <button data-type="reports">技术报告<span></span></button>
+        <button data-type="x">X 技术拆解<span></span></button>
+        <button data-type="news">行业前沿<span></span></button>
+      </div>
+      <div class="menus">
+        <label class="choice">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>
+          <select id="topic" aria-label="研究方向"><option value="">全部方向</option></select>
+          <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+        </label>
+        <label class="choice">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v17m-4-4 4 4 4-4m1-11h9m-9 5h6m-6 5h3"/></svg>
+          <select id="sort" aria-label="排序"><option value="new">最新收录</option><option value="old">最早收录</option><option value="title">标题顺序</option></select>
+          <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+        </label>
+      </div>
+    </div>
+    <p id="count" class="visually-hidden" role="status"></p>
+    <div id="library">
+    <!-- catalog:start -->
+    <article class="blue" data-type="news" data-search="行业前沿 收录 2026-12-11 至 12-17 的 6 条一手动态，覆盖 NVIDIA Omniverse、GitHub Copilot 与 Xcode、Gemini Live、Lyria 4、Skydive 和 GPT-6.3 Astra。可按方向筛选，展开各条的工程验证建议。 AI 行业周报 · 2026.12.11–12.17：从仿真场景到全双工对话的 6 条进展">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-weekly"/></svg>
+      <div class="copy">
+        <div class="meta"><span>行业动态</span><small>2026-12-18</small></div>
+        <h2><a href="news/2026-12-18/index.html">AI 行业周报 · 第 01 期</a></h2>
+        <p>从可打断的语音助手到智能体搭建仿真场景，读懂四家团队的六条新进展。</p>
+      </div>
+    </article>
+    <article class="teal" data-type="x" data-search="X 技术拆解 从 Andrej Karpathy 的 X 帖子 追到项目的实验规则与示例日志。逐轮判断保留、回退或失败，再估算单卡实验预算。 autoresearch：智能体跑一夜，哪些训练改动该留下？">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-flask"/></svg>
+      <div class="copy">
+        <div class="meta"><span>LLM 智能体</span><small>X 技术拆解</small></div>
+        <h2><a href="x/autoresearch/index.html">Karpathy 的 autoresearch</a></h2>
+        <p>让智能体在一张 GPU 上跑一夜，哪些改动值得保留？亲手给四轮实验打分。</p>
+      </div>
+    </article>
+    <article class="indigo" data-type="papers" data-search=" Text-Residual Visual Token Pruning for Efficient Vision-Language Models via Reinforcement Learning RLTR：删掉九成视觉 token，算力省了多少？">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-picture"/></svg>
+      <div class="copy">
+        <div class="meta"><span>多模态大模型</span><a class="source" href="https://arxiv.org/abs/2612.10406" title="Text-Residual Visual Token Pruning for Efficient Vision-Language Models via Reinforcement Learning" target="_blank" rel="noopener">arXiv 2612.10406 ↗</a></div>
+        <h2><a href="papers/rltr/index.html">RLTR 视觉 token 剪枝</a></h2>
+        <p>看车身颜色，还是读站牌？换个问题，看看模型会保留图中的哪些区域。</p>
+      </div>
+    </article>
+    <article class="amber" data-type="x" data-search="X 技术拆解 根据 Nader Dabit 的 X 长文及作者转载整理。模拟重复告警、授权范围和回归测试，区分自动启动、测试通过和人工验收。 常驻智能体：谁来触发修复，谁来验收？">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-boxes"/></svg>
+      <div class="copy">
+        <div class="meta"><span>LLM 智能体</span><small>X 技术拆解</small></div>
+        <h2><a href="x/always-on-agents/index.html">谁来叫醒智能体？</a></h2>
+        <p>一次测试失败后，怎样判断要不要自动启动修复，又该由谁验收？</p>
+      </div>
+    </article>
+    <article class="rose" data-type="x" data-search="X 技术拆解 从 @cb_doge 的短帖 出发，结合 xAI 开源代码 拆解候选召回、过滤与排序。调节预测回复概率，观察两条示例帖子何时交换名次。 X 推荐流：哪条帖子会排在前面？">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-branches"/></svg>
+      <div class="copy">
+        <div class="meta"><span>推荐系统</span><small>X 技术拆解</small></div>
+        <h2><a href="x/x-algorithm/index.html">X 推荐算法</a></h2>
+        <p>一条熟人的更新和一条陌生人的笔记，改变回复概率，谁的排名会更高？</p>
+      </div>
+    </article>
+    <article class="teal" data-type="papers" data-search=" Reasoning on Demand for Production Multi-Agent Assistants RoD：多智能体助手，什么时候需要再想一步？">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-split"/></svg>
+      <div class="copy">
+        <div class="meta"><span>LLM 智能体</span><a class="source" href="https://arxiv.org/abs/2612.06883" title="Reasoning on Demand for Production Multi-Agent Assistants" target="_blank" rel="noopener">arXiv 2612.06883 ↗</a></div>
+        <h2><a href="papers/reasoning-on-demand/index.html">按需推理 RoD</a></h2>
+        <p>用一笔广告预算试做调度员，判断什么时候该停下来检查智能体的计划。</p>
+      </div>
+    </article>
+    <article class="blue" data-type="papers" data-search=" Answer First, Reason Later: Commitment Order in Diffusion LLMs 看懂 dLLM 的「先答后想」：扩散大模型任意顺序生成的自由，为何成了推理翻车现场">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-tokens"/></svg>
+      <div class="copy">
+        <div class="meta"><span>推理与思维链</span><a class="source" href="https://arxiv.org/abs/2608.05687" title="Answer First, Reason Later: Commitment Order in Diffusion LLMs" target="_blank" rel="noopener">arXiv 2608.05687 ↗</a></div>
+        <h2><a href="papers/answer-first-dllm/index.html">dLLM 的「先答后想」</a></h2>
+        <p>如果答案比推理过程更早确定，扩散大模型还能把数学题算对吗？</p>
+      </div>
+    </article>
+    <article class="teal" data-type="papers" data-search=" Beyond Top-K: Replacing Black-Box Retrieval with Interpretable Agentic Operations 看懂 Beyond Top-K：780 页财报里 86.8% 是表格行，top-k 切块从结构上就是错的——让智能体像审计员一样直接「翻书」">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-document"/></svg>
+      <div class="copy">
+        <div class="meta"><span>检索增强生成</span><a class="source" href="https://arxiv.org/abs/2608.06305" title="Beyond Top-K: Replacing Black-Box Retrieval with Interpretable Agentic Operations" target="_blank" rel="noopener">arXiv 2608.06305 ↗</a></div>
+        <h2><a href="papers/beyond-topk/index.html">Beyond Top-K</a></h2>
+        <p>读一份 780 页的财报，为什么直接翻到原文，比先切块再检索更有效？</p>
+      </div>
+    </article>
+    <article class="indigo" data-type="papers" data-search=" Sample More, Reflect Less: Self-Refine and Reflexion Lose to Repeated Sampling at Equal Token Cost, from 1.5B to 7B 看懂 Sample More, Reflect Less：自我批评、反思重写花的 token，不如直接拿去买「多试几次」">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-branches"/></svg>
+      <div class="copy">
+        <div class="meta"><span>推理与思维链</span><a class="source" href="https://arxiv.org/abs/2607.28576" title="Sample More, Reflect Less: Self-Refine and Reflexion Lose to Repeated Sampling at Equal Token Cost, from 1.5B to 7B" target="_blank" rel="noopener">arXiv 2607.28576 ↗</a></div>
+        <h2><a href="papers/sample-more-reflect-less/index.html">Sample More, Reflect Less</a></h2>
+        <p>同样的 token 预算，花在反思和改写上，还是多试几次再投票？</p>
+      </div>
+    </article>
+    <article class="amber" data-type="papers" data-search=" Zero-Mem: Zero-Token Memory Operations for LLM Agents 看懂 Zero-Mem：不动用一个 token，也能给智能体装上可查、可溯源的长程记忆">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-memory"/></svg>
+      <div class="copy">
+        <div class="meta"><span>LLM 智能体</span><a class="source" href="https://arxiv.org/abs/2607.29377" title="Zero-Mem: Zero-Token Memory Operations for LLM Agents" target="_blank" rel="noopener">arXiv 2607.29377 ↗</a></div>
+        <h2><a href="papers/zero-mem/index.html">Zero-Mem</a></h2>
+        <p>不让模型生成额外的 token，怎样给智能体留一份能追溯来处的长期记忆？</p>
+      </div>
+    </article>
+    <article class="rose" data-type="papers" data-search=" Two Regimes of Chain-of-Thought Unfaithfulness: Behavioral Detection Fails Where Models Are Wrong 看懂 CoT 不忠实的两个世界：为什么「读模型的推理过程」恰在它答错时失灵">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-split"/></svg>
+      <div class="copy">
+        <div class="meta"><span>AI 安全与对齐</span><a class="source" href="https://arxiv.org/abs/2607.23458" title="Two Regimes of Chain-of-Thought Unfaithfulness: Behavioral Detection Fails Where Models Are Wrong" target="_blank" rel="noopener">arXiv 2607.23458 ↗</a></div>
+        <h2><a href="papers/cot-unfaithfulness/index.html">思维链可信吗？</a></h2>
+        <p>模型给出错误答案时，为什么更难从它写下的推理过程里看出破绽？</p>
+      </div>
+    </article>
+    <article class="indigo" data-type="papers" data-search=" τ: Learning Touch-Augmented Vision-Language-Action Models from Future Visual Supervision 看懂 τ：给 VLA 机器人装上「指尖触觉」，精细接触操作平均成功率从 30% 翻倍到 71.25%">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-touch"/></svg>
+      <div class="copy">
+        <div class="meta"><span>具身智能与机器人</span><a class="source" href="https://arxiv.org/abs/2607.24485" title="τ: Learning Touch-Augmented Vision-Language-Action Models from Future Visual Supervision" target="_blank" rel="noopener">arXiv 2607.24485 ↗</a></div>
+        <h2><a href="papers/touch-vla/index.html">τ 机器人的指尖触觉</a></h2>
+        <p>让机械手一边看一边摸，体验触觉如何帮助它完成精细操作。</p>
+      </div>
+    </article>
+    <article class="teal" data-type="papers" data-search=" DeCoRAG: Cognitive Decoupling and Semantic-Aware Cropping for Complex Document Understanding 看懂 DeCoRAG：VLM 建知识图谱前注意力总往左上角飘？先写段「看图说话」当锚，再按锚裁剪精读">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-focus"/></svg>
+      <div class="copy">
+        <div class="meta"><span>检索增强生成</span><a class="source" href="https://arxiv.org/abs/2607.24554" title="DeCoRAG: Cognitive Decoupling and Semantic-Aware Cropping for Complex Document Understanding" target="_blank" rel="noopener">arXiv 2607.24554 ↗</a></div>
+        <h2><a href="papers/decorag-documents/index.html">DeCoRAG</a></h2>
+        <p>面对图文混排的文档，先描述整页再局部放大，能帮模型找准证据吗？</p>
+      </div>
+    </article>
+    <article class="teal" data-type="papers" data-search=" Evidence Attribution in Visual Document Understanding without Coordinates or Region Labels 看懂证据归因：VLM 答对了却指错证据框？把「默写坐标」换成「复述原文+检索定位」，召回率从 8% 飙到 47%">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-document"/></svg>
+      <div class="copy">
+        <div class="meta"><span>多模态大模型</span><a class="source" href="https://arxiv.org/abs/2607.24651" title="Evidence Attribution in Visual Document Understanding without Coordinates or Region Labels" target="_blank" rel="noopener">arXiv 2607.24651 ↗</a></div>
+        <h2><a href="papers/evidence-attribution/index.html">视觉文档的证据归因</a></h2>
+        <p>模型明明读对了文字，却框错了出处。让它复述原文再定位会怎样？</p>
+      </div>
+    </article>
+    <article class="blue" data-type="papers" data-search=" MXAttention: Data-Free Optimal Scaling and Pre-Normalization Quantization for MXFP4 Attention 看懂 MXAttention：一个不用任何校准数据算出的「神奇数字 7.25」，如何把 4-bit 注意力修到接近无损">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-matrix"/></svg>
+      <div class="copy">
+        <div class="meta"><span>高效推理与压缩</span><a class="source" href="https://arxiv.org/abs/2607.24377" title="MXAttention: Data-Free Optimal Scaling and Pre-Normalization Quantization for MXFP4 Attention" target="_blank" rel="noopener">arXiv 2607.24377 ↗</a></div>
+        <h2><a href="papers/mxattention-mxfp4/index.html">MXAttention</a></h2>
+        <p>拖动量化标尺，看看缩放系数如何影响 4 位注意力计算的精度。</p>
+      </div>
+    </article>
+    <article class="rose" data-type="papers" data-search=" Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification 看懂 Sol-Attn：视频生成注意力「边算边扔」，扔掉的还按平均分估个价——2 倍加速不掉画质">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-film"/></svg>
+      <div class="copy">
+        <div class="meta"><span>视频生成</span><a class="source" href="https://arxiv.org/abs/2607.24027" title="Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification" target="_blank" rel="noopener">arXiv 2607.24027 ↗</a></div>
+        <h2><a href="papers/sol-attn-video/index.html">Sol-Attn</a></h2>
+        <p>生成视频时，怎样省下一部分注意力计算，又尽量保留画面细节？</p>
+      </div>
+    </article>
+    <article class="indigo" data-type="papers" data-search=" Rethinking Classifier-Free Guidance in On-Policy Diffusion Distillation 看懂 CFG 扩散蒸馏：正、负分支误差会互相抵消骗过损失函数，把对账提前到「合成之前」（PDM）才能根治">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-noise"/></svg>
+      <div class="copy">
+        <div class="meta"><span>扩散模型</span><a class="source" href="https://arxiv.org/abs/2607.24731" title="Rethinking Classifier-Free Guidance in On-Policy Diffusion Distillation" target="_blank" rel="noopener">arXiv 2607.24731 ↗</a></div>
+        <h2><a href="papers/cfg-diffusion-distillation/index.html">CFG 扩散蒸馏</a></h2>
+        <p>两条分支的误差刚好抵消时，怎样看出模型到底有没有学会？</p>
+      </div>
+    </article>
+    <article class="blue" data-type="papers" data-search=" LaRec: Unleashing LLM-based Latent Reasoning for Generative Recommendation 看懂 LaRec：让大模型「心里默想」6 步再说答案——推荐全场第一，延迟只有显式推理的 1/6">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-branches"/></svg>
+      <div class="copy">
+        <div class="meta"><span>推理与思维链</span><a class="source" href="https://arxiv.org/abs/2607.24617" title="LaRec: Unleashing LLM-based Latent Reasoning for Generative Recommendation" target="_blank" rel="noopener">arXiv 2607.24617 ↗</a></div>
+        <h2><a href="papers/larec-latent-reasoning/index.html">LaRec</a></h2>
+        <p>推荐模型能不能把推理留在内部，省去逐字写出思考过程的时间？</p>
+      </div>
+    </article>
+    <article class="amber" data-type="papers" data-search=" SpecBox: Speculative Sandbox Scheduling for Efficient LLM Agent Serving 看懂 SpecBox：模型还在吐字，沙箱已经开门——投机式调度把智能体工具调用的 P99 延迟砍掉 2.9 倍">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-boxes"/></svg>
+      <div class="copy">
+        <div class="meta"><span>LLM 智能体</span><a class="source" href="https://arxiv.org/abs/2607.23933" title="SpecBox: Speculative Sandbox Scheduling for Efficient LLM Agent Serving" target="_blank" rel="noopener">arXiv 2607.23933 ↗</a></div>
+        <h2><a href="papers/specbox-agent-serving/index.html">SpecBox</a></h2>
+        <p>智能体还在生成指令时就准备好沙箱，一次工具调用能省多久？</p>
+      </div>
+    </article>
+    <article class="blue" data-type="papers" data-search=" Training Language Models to Cooperate with Inference-Time Controllers 看懂 CALM：别只练一套拳法——训练时轮流换「指挥」，让大模型学会配合任何推理时控制器">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-tokens"/></svg>
+      <div class="copy">
+        <div class="meta"><span>推理与思维链</span><a class="source" href="https://arxiv.org/abs/2607.23771" title="Training Language Models to Cooperate with Inference-Time Controllers" target="_blank" rel="noopener">arXiv 2607.23771 ↗</a></div>
+        <h2><a href="papers/inference-time-controllers/index.html">CALM</a></h2>
+        <p>训练时轮流换推理策略，模型面对新的解题规则时还能配合吗？</p>
+      </div>
+    </article>
+    <article class="rose" data-type="papers" data-search=" Not All LLM Reasoning is Visible in the Chain-of-Thought 看懂不可见推理：大模型用一串「废话 token」偷偷思考，盯着思维链的监控器什么都没看见">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-split"/></svg>
+      <div class="copy">
+        <div class="meta"><span>AI 安全与对齐</span><a class="source" href="https://arxiv.org/abs/2607.22925" title="Not All LLM Reasoning is Visible in the Chain-of-Thought" target="_blank" rel="noopener">arXiv 2607.22925 ↗</a></div>
+        <h2><a href="papers/invisible-reasoning/index.html">不可见推理</a></h2>
+        <p>看起来毫无意义的一串 token，为什么也能帮模型解题？</p>
+      </div>
+    </article>
+    <article class="amber" data-type="papers" data-search=" MemChain: Learning Interpretable Memory Traces for Memory-Augmented LLM Agents 看懂 MemChain：检索到 ≠ 用得上，143 个 token 的「呈堂证供」打赢 3,491 个 token 的原始记忆">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-document"/></svg>
+      <div class="copy">
+        <div class="meta"><span>LLM 智能体</span><a class="source" href="https://arxiv.org/abs/2607.24097" title="MemChain: Learning Interpretable Memory Traces for Memory-Augmented LLM Agents" target="_blank" rel="noopener">arXiv 2607.24097 ↗</a></div>
+        <h2><a href="papers/memchain-agent-memory/index.html">MemChain</a></h2>
+        <p>检索出一大段记忆后，智能体如何提取能支撑答案的关键证据？</p>
+      </div>
+    </article>
+    <article class="teal" data-type="papers" data-search=" CADER: Confidence-Aware Dynamic Evidence Reasoning for Long-Video Understanding 看懂 CADER：先掂量把握再决定要不要翻录像，长视频问答的置信度分诊台">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-film"/></svg>
+      <div class="copy">
+        <div class="meta"><span>多模态大模型</span><a class="source" href="https://arxiv.org/abs/2607.24582" title="CADER: Confidence-Aware Dynamic Evidence Reasoning for Long-Video Understanding" target="_blank" rel="noopener">arXiv 2607.24582 ↗</a></div>
+        <h2><a href="papers/cader-long-video/index.html">CADER</a></h2>
+        <p>看长视频回答问题，模型该在什么时候回看录像、补充证据？</p>
+      </div>
+    </article>
+    <article class="blue" data-type="papers" data-search=" PIVOT: Efficient Query-Group Indexing for Token-Level Sparse Attention 看懂 PIVOT：一排 query 拼一次单，稀疏注意力索引提速 4.8× 而精度不掉">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-matrix"/></svg>
+      <div class="copy">
+        <div class="meta"><span>高效推理与压缩</span><a class="source" href="https://arxiv.org/abs/2607.24593" title="PIVOT: Efficient Query-Group Indexing for Token-Level Sparse Attention" target="_blank" rel="noopener">arXiv 2607.24593 ↗</a></div>
+        <h2><a href="papers/pivot-sparse-attention/index.html">PIVOT</a></h2>
+        <p>一组相邻的查询能共享多少工作？看看稀疏注意力如何减少重复检索。</p>
+      </div>
+    </article>
+    <article class="rose" data-type="papers" data-search=" What do Reward Models Memorize? 看懂奖励模型的「记性」：反事实记忆解剖 RLHF 考官的三大病灶">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-memory"/></svg>
+      <div class="copy">
+        <div class="meta"><span>AI 安全与对齐</span><a class="source" href="https://arxiv.org/abs/2607.24484" title="What do Reward Models Memorize?" target="_blank" rel="noopener">arXiv 2607.24484 ↗</a></div>
+        <h2><a href="papers/reward-model-memory/index.html">奖励模型记住了什么？</a></h2>
+        <p>把训练样本换个说法，看看负责打分的模型会怎样改变判断。</p>
+      </div>
+    </article>
+    <article class="amber" data-type="papers" data-search=" The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation 看懂「规划物理学」：解剖智能体的长程规划能力如何长出、塑形、合体">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-branches"/></svg>
+      <div class="copy">
+        <div class="meta"><span>LLM 智能体</span><a class="source" href="https://arxiv.org/abs/2607.24720" title="The Physics of Multi-Turn Long-Horizon Planning: From Pre-training to Post-training via Single- and Multi-Teacher On-Policy Agentic Distillation" target="_blank" rel="noopener">arXiv 2607.24720 ↗</a></div>
+        <h2><a href="papers/agentic-distillation/index.html">智能体的长程规划</a></h2>
+        <p>需要连续做很多步决策的任务，如何让智能体从多位老师那里学会规划？</p>
+      </div>
+    </article>
+    <article class="rose" data-type="papers" data-search=" D-Score: A Spectral Hidden-State Signal for Hallucination Detection in Large Language Models 看懂 D-Score：一次前向传播，从大模型「心声」里听出幻觉">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-noise"/></svg>
+      <div class="copy">
+        <div class="meta"><span>AI 安全与对齐</span><a class="source" href="https://arxiv.org/abs/2607.24586" title="D-Score: A Spectral Hidden-State Signal for Hallucination Detection in Large Language Models" target="_blank" rel="noopener">arXiv 2607.24586 ↗</a></div>
+        <h2><a href="papers/d-score/index.html">D-Score</a></h2>
+        <p>从模型内部的隐藏状态中，能找到回答出现幻觉的信号吗？</p>
+      </div>
+    </article>
+    <article class="blue" data-type="reports" data-search="技术报告 Kimi K3: Open Frontier Intelligence 看懂 Kimi K3：2.8 万亿参数的开源模型是怎么炼成的">
+      <svg class="cover" viewBox="0 0 320 144" aria-hidden="true"><use href="#art-boxes"/></svg>
+      <div class="copy">
+        <div class="meta"><span>技术报告</span></div>
+        <h2><a href="reports/kimi-k3/index.html">Kimi K3 技术报告</a></h2>
+        <p>从注意力到专家分工，拆解一个拥有 2.8 万亿参数的开源模型。</p>
+      </div>
+    </article>
+    <!-- catalog:end -->
+    </div>
+    <div id="empty" hidden>
+      <h2>没有匹配的内容</h2>
+      <p>换个关键词，或清除当前筛选条件。</p>
+      <button id="reset">查看全部</button>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><span>报告解读 · MIT License</span><a href="#top">回到顶部 ↑</a></div>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+const find = s => document.querySelector(s);
+const library = find('#library'), search = find('input'), topic = find('#topic'), sort = find('#sort');
+const tabs = [...document.querySelectorAll('.tabs button')], favorites = find('#favorites');
+const params = new URLSearchParams(location.search);
+const storageKey = 'report-review:stars';
+let stars = new Set();
+try { stars = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
+let toastTimer;
+function notify(text) {
+  clearTimeout(toastTimer);
+  find('#toast').textContent = text;
+  toastTimer = setTimeout(() => find('#toast').textContent = '', 2100);
+}
+const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s:‐‑–—-]+/g, '');
+const entries = [...library.children].map(card => {
+  const link = card.querySelector('h2 a'), title = link.textContent, key = link.getAttribute('href');
+  const direction = card.querySelector('.meta span').textContent;
+  const index = normalize(card.dataset.search + ' ' + card.textContent + ' ' + key);
+  const button = document.createElement('button');
+  button.className = 'save';
+  button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>';
+  button.setAttribute('aria-label','收藏《' + title + '》');
+  button.addEventListener('click', () => {
+    const add = !stars.has(key);
+    if (add) stars.add(key);
+    else stars.delete(key);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...stars]));
+      notify(add ? '已加入我的收藏' : '已取消收藏');
+    } catch { notify('浏览器存储不可用，收藏仅在当前页面生效'); }
+    render();
+    if (card.hidden) (library.querySelector('article:not([hidden]) .save') || find('#reset')).focus();
+  });
+  card.append(button);
+  return {card, type:card.dataset.type, title, key, direction, index, button};
+});
+for (const name of new Set(entries.map(e => e.direction))) topic.add(new Option(name, name));
+let type = tabs.find(t => t.dataset.type === params.get('type'))?.dataset.type || '';
+let onlyStars = params.get('saved') === '1';
+search.value = params.get('q') || '';
+for (const select of [topic,sort]) {
+  if ([...select.options].some(o => o.value === params.get(select.id))) select.value = params.get(select.id);
+}
+function render() {
+  const terms = search.value.trim().split(/\s+/).map(normalize);
+  let shown = 0;
+  const counts = new Map(tabs.map(t => [t.dataset.type,0]));
+  for (const {card, key, type:kind, direction, index, button} of entries) {
+    const saved = stars.has(key);
+    const match = (!onlyStars || saved) && (!topic.value || direction === topic.value) && terms.every(t => index.includes(t));
+    if (match) {
+      counts.set('',counts.get('')+1);
+      counts.set(kind,counts.get(kind)+1);
+    }
+    card.hidden = !match || Boolean(type && type !== kind);
+    if (!card.hidden) shown++;
+    button.title = saved ? '取消收藏' : '加入收藏';
+    button.setAttribute('aria-pressed',String(saved));
+  }
+  for (const tab of tabs) {
+    tab.setAttribute('aria-pressed',String(type === tab.dataset.type));
+    tab.querySelector('span').textContent = counts.get(tab.dataset.type);
+  }
+  favorites.setAttribute('aria-pressed',String(onlyStars));
+  find('#count').textContent = '显示 ' + shown + ' 篇';
+  find('#empty').hidden = shown > 0;
+  const noStars = onlyStars && !stars.size;
+  find('#empty h2').textContent = noStars ? '还没有收藏' : '没有匹配的内容';
+  find('#empty p').textContent = noStars ? '点击卡片右上角的书签，在这里继续阅读。' : '换个关键词，或清除当前筛选条件。';
+  const url = new URL(location.href);
+  for (const [k,v] of Object.entries({q:search.value,type,topic:topic.value,sort:sort.value === 'new' ? '' : sort.value,saved:onlyStars ? '1' : ''})) {
+    if (v) url.searchParams.set(k,v);
+    else url.searchParams.delete(k);
+  }
+  try { history.replaceState(null,'',url); } catch {} // Some browsers restrict file: history.
+}
+function reorder() {
+  const ordered = [...entries];
+  if (sort.value === 'old') ordered.reverse();
+  if (sort.value === 'title') ordered.sort((a,b) => a.title.localeCompare(b.title,'zh-CN'));
+  library.append(...ordered.map(e => e.card));
+  render();
+}
+for (const tab of tabs) tab.onclick = () => { type = tab.dataset.type; render(); };
+favorites.onclick = () => { onlyStars = !onlyStars; render(); };
+find('#reset').onclick = () => { type = search.value = topic.value = ''; onlyStars = false; render(); tabs[0].focus(); };
+search.oninput = topic.onchange = render;
+sort.onchange = reorder;
+document.addEventListener('keydown',e => {
+  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.matches('input,select')) {
+    e.preventDefault();
+    search.focus();
+  }
+});
+reorder();
+</script>
+<script>
+// Project a family of curves into a wireframe surface. The illustration stays local and static.
+const canvas = document.querySelector('#landscape');
+function landscape() {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const scale = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = canvas.clientWidth * scale;
+  canvas.height = canvas.clientHeight * scale;
+  ctx.scale(canvas.width/800, canvas.height/290);
+  const point = (u,v) => {
+    const peak = (x,y,w,h) => Math.exp(-(((u-x)/w)**2 + ((v-y)/h)**2));
+    const z = 165*peak(.56,.48,.157,.38) + 73*peak(.28,.28,.12,.25)
+           + 98*peak(.86,.78,.158,.34) - 28*peak(.57,.98,.18,.3);
+    return [u*815 + (v-.5)*146, 166+v*104-z+14*Math.cos(u*11+v*3)];
+  };
+  function line(points, stroke, width=1) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    for (const [x,y] of points) ctx.lineTo(x,y);
+    ctx.stroke();
+  }
+  for (let y=24;y<290;y+=28) for(let x=36;x<800;x+=28) {
+    ctx.fillStyle='#185afa38';
+    ctx.fillRect(x,y,1.3,1.3);
+  }
+  const rows=38, cols=88;
+  for (let j=0;j<=rows;j++) {
+    const p = Array.from({length:cols+1}, (_,i) => point(i/cols,j/rows));
+    ctx.beginPath();
+    p.forEach(([x,y]) => ctx.lineTo(x,y));
+    ctx.lineTo(950,320); ctx.lineTo(-80,320);
+    ctx.fillStyle='#e6f0ff55'; ctx.fill();
+    if (j) p.forEach((a,i) => line([point(i/cols,(j-1)/rows),a],'#276afa8a',.85));
+    line(p,'#145cfaab',1.05);
+  }
+  for (const [u,v] of [[.28,.27],[.55,.49],[.39,.68],[.66,.84],[.83,.67],[.18,.78],[.74,.23]]) {
+    const [x,y] = point(u,v);
+    ctx.setLineDash([3,4]); line([[x,y],[x,285]],'#2a70f890'); ctx.setLineDash([]);
+    for (const [radius,color] of [[10,'#276afa1a'],[6,'white'],[4,'#2e68f5']]) {
+      ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,radius,0,2*Math.PI); ctx.fill();
+    }
+  }
+  ctx.globalCompositeOperation='destination-in';
+  const fade=ctx.createLinearGradient(0,0,800,0);
+  fade.addColorStop(0,'transparent'); fade.addColorStop(.32,'black'); fade.addColorStop(.85,'black'); fade.addColorStop(1,'#0005');
+  ctx.fillStyle=fade; ctx.fillRect(0,0,800,290);
+  const bottom=ctx.createLinearGradient(0,0,0,290);
+  bottom.addColorStop(.75,'black'); bottom.addColorStop(1,'transparent');
+  ctx.fillStyle=bottom; ctx.fillRect(0,0,800,290);
+}
+landscape();
+window.addEventListener('resize',landscape);
+</script>
+</body>
+</html>

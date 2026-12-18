@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 行业前沿 · 2026 年 12 月 11 日至 17 日</title>
+<meta name="description" content="本周 6 条 AI 工程动态，追踪智能体、音视频和仿真的具体进展、开放范围与验证方法。">
+<style>
+  :root{--blue:#155bd3;--ink:#112647;--muted:#586c87;--line:#dae4f3}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f5f8fd;color:var(--ink);font:16px/1.82 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{width:min(960px,91%);margin:auto}
+  h1,h2,p{margin:0}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #66a5ff;outline-offset:3px}
+  header{color:white;background:linear-gradient(123deg,#0d224e,#1549ad 58%,#237df2);overflow:hidden}
+  header .wrap{position:relative;padding:45px 0 48px;isolation:isolate}
+  header svg{position:absolute;right:-20px;bottom:0;height:100%;width:40%;z-index:-1}
+  .edition{font-weight:600;font-size:14px;letter-spacing:.06em;color:#deedff}
+  h1{font-size:clamp(33px,5vw,54px);line-height:1.25;margin:12px 0 15px}
+  header p{max-width:600px;font-size:17px;color:#eef6ff}
+  nav{position:sticky;top:0;background:#fffffffa;border-bottom:1px solid var(--line);z-index:2}
+  nav .wrap,#filters{display:flex;align-items:center;gap:12px}
+  nav .wrap{padding:12px 0;overflow-x:auto;white-space:nowrap;font-size:14px;scrollbar-width:thin}
+  nav a{padding-right:18px;border-right:1px solid var(--line);font-weight:600}
+  button{border:0;background:none;color:var(--muted);font:inherit;font-weight:550;cursor:pointer;padding:5px 13px;border-radius:8px}
+  button:hover{background:#f0f4ff}
+  button[aria-pressed=true]{color:var(--blue);background:#e5efff}
+  #filters[hidden],article[hidden]{display:none}
+  .note,footer{font-size:14px;color:var(--muted)}
+  .note{margin:26px auto 22px}
+  article{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;position:relative;scroll-margin:82px;padding-bottom:24px;--accent:#155bd3}
+  article[data-group="音视频"]{--accent:#7351ce}
+  article[data-group="物理仿真"]{--accent:#008177}
+  article::before{content:"";position:absolute;left:127px;height:100%;width:1px;background:#c6d5ed;top:32px}
+  article:last-of-type::before{display:none}
+  article::after{content:"";width:10px;height:10px;border-radius:100%;background:var(--accent);border:4px solid #f5f8fd;position:absolute;top:25px;left:119px}
+  .date{padding-top:15px}
+  time{font:700 23px/1.5 ui-monospace,monospace;display:block}
+  .date a{font-size:13px;color:var(--accent)}
+  .entry{background:white;border:1px solid var(--line);border-radius:17px;padding:25px 30px;box-shadow:0 3px 9px #23498b06}
+  article:target .entry{border-color:var(--accent)}
+  .byline{display:flex;gap:9px;flex-wrap:wrap;align-items:center;color:var(--accent);font-size:14px;font-weight:600;line-height:1.5}
+  .byline span{font-size:12px;padding:2px 8px;color:#4b5a75;background:#eff3f9;border-radius:5px}
+  .byline a{margin-left:auto;font-weight:500}
+  h2{margin:10px 0;font-size:clamp(20px,2.4vw,24px);line-height:1.5}
+  .entry p{margin-top:9px;color:#344866}
+  .entry b{color:var(--ink)}
+  details{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;font-size:15px}
+  summary{cursor:pointer;color:var(--blue);font-weight:550}
+  footer{border-top:1px solid var(--line);padding:23px 0 45px}
+  @media(max-width:720px){
+    header svg{opacity:.3;width:58%}
+    header .wrap{padding:33px 0}
+    header p{font-size:15px}
+    .edition{font-size:12px}
+    article{display:block;padding-bottom:20px}
+    .date{display:flex;gap:10px;align-items:center;padding:0 0 8px 3px}
+    time{font-size:17px}
+    article::before,article::after{display:none}
+    .entry{padding:20px 17px}
+    .byline{font-size:13px;gap:6px}
+    .entry p{font-size:15px}
+    nav .wrap,#filters{gap:3px;font-size:13px}
+    main{scroll-margin-top:66px}
+    button{padding:7px 5px}
+    nav a{padding-right:8px}
+  }
+  @media(max-width:365px){
+    nav .wrap{width:96%}
+    nav .wrap,#filters{gap:2px;font-size:12px}
+    button{padding:8px 3px}
+  }
+  @media(min-width:721px){main{scroll-margin-top:78px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="edition">2026.12.11 — 12.17　 /　 第 01 期</div>
+    <h1>AI 行业前沿</h1>
+    <p>六条工程动态，来自四家团队。智能体开始接手仿真场景，语音模型能边说边听，音乐工具也能只改一段副歌。</p>
+    <svg viewBox="0 0 360 220" aria-hidden="true" fill="none" stroke="#c2e4ff">
+      <g opacity=".22"><path d="M0 50H360M0 110H360M0 170H360M50 0V220M140 0V220M230 0V220M320 0V220" stroke-dasharray="3 5"/><circle cx="230" cy="110" r="85"/><circle cx="230" cy="110" r="58"/><circle cx="230" cy="110" r="31"/></g>
+      <path d="M30 138H115L138 87 173 173 223 45 257 138H342" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="#fff"><circle cx="115" cy="138" r="4"/><circle cx="138" cy="87" r="4"/><circle cx="173" cy="173" r="4"/><circle cx="223" cy="45" r="5"/><circle cx="257" cy="138" r="4"/><circle cx="342" cy="138" r="4"/></g>
+    </svg>
+  </div>
+</header>
+<nav aria-label="按领域浏览"><div class="wrap">
+  <a href="../../index.html">← 解读目录</a>
+  <div id="filters" role="group" aria-label="内容筛选" hidden>
+    <button aria-pressed="true">全部</button><button>智能体与开发</button><button>音视频</button><button>物理仿真</button>
+  </div>
+</div></nav>
+<main class="wrap">
+  <p class="note">整理于 2026 年 12 月 18 日。日期与开放范围以发布时的官方说明为准。每条末尾附一个可自行验证的问题。</p>
+  <article id="omniverse" data-group="物理仿真">
+    <div class="date"><time datetime="2026-12-17">12.17</time><a href="#omniverse">物理仿真</a></div>
+    <div class="entry">
+      <div class="byline">NVIDIA <span>开发者案例</span><a href="https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/" target="_blank" rel="noopener">官方原文 ↗</a></div>
+      <h2>让智能体在水晶球里下一场雪</h2>
+      <p>开发者通过 Omniverse Kit 的 MCP 连接，让 Codex 直接修改 OpenUSD 场景。Newton 负责计算雪粒如何下落、与球体和小鸭子碰撞，开发者再根据渲染预览调整效果。</p>
+      <p><b>人的工作转到哪里？</b> 场景可以由智能体搭出来，雪花有没有穿过物体、积雪是否自然，还得逐帧看。这个案例展示了一种制作流程，不能据此断定所有物理仿真都能自动完成。</p>
+      <details><summary>怎样判断雪花碰撞是否正常？</summary><p>固定相机和随机种子，先把粒子数量降到能一颗颗追踪，再对比开启和关闭碰撞的两次回放。分开记录穿透次数、每帧耗时和渲染观感。</p></details>
+    </div>
+  </article>
+  <article id="copilot" data-group="智能体与开发">
+    <div class="date"><time datetime="2026-12-16">12.16</time><a href="#copilot">智能体与开发</a></div>
+    <div class="entry">
+      <div class="byline">GitHub <span>正式可用</span><a href="https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/" target="_blank" rel="noopener">官方原文 ↗</a></div>
+      <h2>稳定版 Xcode 的内置编程助手接入 Copilot</h2>
+      <p>升级至 Xcode 27.3 后，可在 Settings → Intelligence 里配置 GitHub Copilot，直接在开发环境里查找代码、理解项目和修改多个文件，省去为此安装测试版 Xcode 的步骤。</p>
+      <p><b>适用范围</b>　所有 Copilot 套餐均支持这项集成。原有的独立扩展仍可使用，已经装好扩展的团队可以分别试用两种入口。</p>
+      <details><summary>团队切换入口前，先测哪一步？</summary><p>挑一个要同步修改视图、数据模型和测试的小功能，在干净分支上比较两个入口找到的文件、改动范围和编译结果。额外检查本地化文本与预览代码有没有遗漏。</p></details>
+    </div>
+  </article>
+  <article id="gemini-live" data-group="音视频">
+    <div class="date"><time datetime="2026-12-16">12.16</time><a href="#gemini-live">音视频</a></div>
+    <div class="entry">
+      <div class="byline">Google <span>开发者可试用</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">官方原文 ↗</a></div>
+      <h2>Gemini Live Duplex 1 可以一边说话，一边听你纠正</h2>
+      <p>想象你正共享屏幕，模型还在解释上一张图，你已切到下一张。全双工模型能在输出语音时继续接收声音和画面，根据你的插话和屏幕变化调整回答。</p>
+      <p><b>两个版本有区别</b>　Google AI Studio 和 Live Interactions API 均提供 Live 1 与 Duplex 1。Duplex 1 主要针对英语优化，移动端 Gemini 应用本次推出的是 Live 1。</p>
+      <details><summary>能插话就等于听懂了吗？</summary><p>对同一张图分别用中文和英语提问。等模型开始回答，再换图并纠正一个数字。记录它何时停止旧答案、能否接住新问题，以及有没有把两张图中的数值混在一起。</p></details>
+    </div>
+  </article>
+  <article id="lyria" data-group="音视频">
+    <div class="date"><time datetime="2026-12-15">12.15</time><a href="#lyria">音视频</a></div>
+    <div class="entry">
+      <div class="byline">Google <span>分批开放</span><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" target="_blank" rel="noopener">官方原文 ↗</a></div>
+      <h2>Lyria 4 先排歌曲结构，再让你单独改一段副歌</h2>
+      <p>生成 45 秒到 5 分钟的歌曲之前，模型先标出段落、节拍、乐器和歌词对应的时间。用户可以围绕自己的录音编曲，也能选中特定段落修改，保留其他部分。</p>
+      <p><b>各入口功能不同</b>　Flow Music、Gemini API 和 AI Studio 陆续开放。符合条件的 AI Ultra 用户可在 Gemini 应用中预览，首发时该入口还没有编辑能力。企业 API 仍在非公开预览。</p>
+      <details><summary>局部修改会不会影响其他段落？</summary><p>用自己录制的一段节拍搭出主歌和副歌，只要求替换副歌的鼓。对齐两次导出的起点，依次听主歌、段落接缝和最后一拍，检查速度与音色是否意外漂移。</p></details>
+    </div>
+  </article>
+  <article id="skydive" data-group="智能体与开发">
+    <div class="date"><time datetime="2026-12-14">12.14</time><a href="#skydive">智能体与开发</a></div>
+    <div class="entry">
+      <div class="byline">OpenAI <span>macOS 首发</span><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">官方原文 ↗</a></div>
+      <h2>Skydive 让桌面操作可以随时被打断</h2>
+      <p>用户可用语音或文字指挥 ChatGPT 桌面应用在不同软件之间点击、输入和导航。看到方向偏了，可以移动鼠标取回控制权。网页加载和应用渲染仍然需要时间，点击响应变快不等于整个任务按同一倍数提速。</p>
+      <p><b>首批范围</b>　macOS 上的全球 Business Premium 用户，以及欧洲经济区、瑞士和英国以外的 Pro 用户。执行与监听都要留意现有用量额度。</p>
+      <details><summary>如何衡量桌面任务的真实耗时？</summary><p>用一组无敏感信息的本地文件试做重命名和归类，分别记录页面等待、鼠标操作和人工纠错时间。最后核对文件数和名称，才能衡量节约了多少时间。</p></details>
+    </div>
+  </article>
+  <article id="astra" data-group="智能体与开发">
+    <div class="date"><time datetime="2026-12-11">12.11</time><a href="#astra">智能体与开发</a></div>
+    <div class="entry">
+      <div class="byline">OpenAI <span>分批开放</span><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">官方原文 ↗</a></div>
+      <h2>GPT-6.3 Astra 的持续模式给单个任务更多试错时间</h2>
+      <p>Codex 和 Responses API 新增持续模式。对于需要反复测试的程序优化，模型可以在单次请求中花数小时检查假设、根据失败结果调整方案。在 Codex 中需要从设置里开启。</p>
+      <p><b>收益取决于任务</b>　发布材料里的长时提升来自厂商内部评测。日常改动能否受益，取决于有没有可靠的测试来判断每次尝试是否更好。<a href="https://openai.com/news/" target="_blank" rel="noopener">发布日期索引 ↗</a></p>
+      <details><summary>什么时候值得让模型继续跑？</summary><p>事先固定测试集、预算和停止条件。从同一份代码分别启动普通任务与持续任务，对比通过的测试数、实际运行成本和人工复核时间。可以对照阅读 <a href="../../x/autoresearch/index.html">autoresearch 的实验取舍</a>。</p></details>
+    </div>
+  </article>
+</main>
+<footer class="wrap">各条动态链接至发布方原文。展开部分是编辑设计的验证方法，尚未实测。　<a href="../../index.html">返回解读目录 ↑</a></footer>
+<script>
+const filters = document.querySelector('#filters');
+const buttons = filters.querySelectorAll('button');
+const articles = [...document.querySelectorAll('article')];
+filters.hidden = false;
+function show(group) {
+  for (const button of buttons) button.setAttribute('aria-pressed',String(button.textContent === group));
+  for (const article of articles) article.hidden = group !== '全部' && article.dataset.group !== group;
+}
+for (const b of buttons) b.onclick = () => {
+  show(b.textContent);
+  if (location.hash) history.replaceState(null,'',location.href.split('#')[0]);
+  if (scrollY > filters.closest('nav').offsetTop) document.querySelector('main').scrollIntoView();
+};
+addEventListener('hashchange',() => {
+  const target = articles.find(a => '#' + a.id === location.hash);
+  if (target?.hidden) { show('全部'); target.scrollIntoView(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>删掉九成视觉 token，算力省了多少？｜RLTR 论文解读</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#172d4c;font:16px/1.8 system-ui,sans-serif}header{background:linear-gradient(120deg,#123375,#1858bd 67%,#147fc1);color:white;padding:52px 0 38px}main,header>div,nav>div{width:min(1020px,92%);margin:auto}h1,h2,h3{line-height:1.4;margin:0 0 14px}h1{font-size:clamp(29px,4.7vw,47px);margin:12px 0}h2{font-size:clamp(22px,3vw,28px)}header p{max-width:800px;color:#e2edff;margin:8px 0}a{color:#135bb9;text-underline-offset:4px}header a{color:white}nav{position:sticky;top:0;background:#fffffff7;border-bottom:1px solid #dce4f1;z-index:2}nav>div,.controls{display:flex;gap:10px;align-items:center}nav>div{overflow:auto;gap:24px;white-space:nowrap;padding:13px 0}nav a{text-decoration:none;font-size:14px;font-weight:650}section{scroll-margin-top:76px;margin:26px 0;background:white;border-radius:20px;padding:clamp(18px,4vw,38px);border:1px solid #dee6f4;box-shadow:0 5px 18px #1b468305}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.grid>div,.panel{background:#f1f6ff;border-radius:13px;padding:18px}header .grid>div{background:#ffffff17;border:1px solid #ffffff38}header .grid{margin-bottom:0}.grid strong{display:block;font-size:clamp(23px,3vw,33px);line-height:1.35}.tag,small{font-size:14px}.tag{font-weight:750;color:#1859bb;letter-spacing:.08em;display:block;margin-bottom:9px}small{display:block;color:#516681;margin-top:13px}button,select{font:inherit;font-size:15px;color:#174987;background:white;border:1px solid #bcd0ed;border-radius:9px;padding:8px 14px;cursor:pointer;max-width:100%}button:hover{border-color:#1466cc}button[aria-pressed=true]{color:white;background:#185bc2;border-color:#185bc2}.controls{flex-wrap:wrap;margin:14px 0}.panel{margin:18px 0}.panel p{margin:9px 0}.track{height:10px;background:#dae5f6;overflow:hidden;border-radius:7px;margin:7px 0 12px}.track i{display:block;height:100%;background:#2875d7;border-radius:7px}.scroll{overflow:auto}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e0e8f5;padding:10px}td:first-child,th:first-child{text-align:left}th,td:last-child{background:#f0f6ff;color:#154f9e}p{margin:12px 0}b{color:#164b9d}.note{border-left:4px solid #38a1aa;background:#effafa;padding:13px 17px;margin-top:16px}footer{padding:10px 0 50px;color:#435d80;font-size:14px}svg{width:100%;display:block;border-radius:12px} @media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:32px 0 20px}header .grid{grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px}header .grid>div{padding:10px 6px}header .grid strong{font-size:19px}section{margin:16px 0}button{padding:7px 10px}td,th{padding:7px;font-size:13px}}
+</style>
+<header><div><div>AI 论文解读　 /　多模态推理　 ·　2026-12-07</div>
+<h1>删掉九成视觉 token，算力省了多少？</h1>
+<p>Text-Residual Visual Token Pruning for Efficient Vision-Language Models via Reinforcement Learning</p>
+<p>同一张街景，问公交车的颜色和问站牌上的字，需要看清的地方不同。RLTR 学着把有限的视觉信息留给更有用的位置。</p>
+<div class="grid"><div><strong>10%</strong>视觉 token 保留</div><div><strong>65.7%</strong>相对计算量</div><div><strong>88.4%</strong>平均表现保留</div></div>
+<p style="font-size:14px">Qwen3-VL-2B · RLTR · 表 1，以未剪枝模型为基准</p></div></header>
+<nav><div><a href="../../index.html">← 解读目录</a><a href="#street">街景实验</a><a href="#how">学习排序</a><a href="#data">模型对照</a><a href="#limits">边界与原文</a></div></nav>
+<main>
+<section id="street"><span class="tag">01　 /　教学示意</span><h2>只能看十格，你会留下哪十格？</h2>
+<p>把图像想成一组送进模型的视觉 token，每个 token 携带一部分画面信息。下面用 100 个等大的方格模拟它们。切换问题，观察同一预算下哪些区域重新变亮。</p>
+<div class="controls" id="prompt" role="group" aria-label="问题"><button>公交车车身是什么颜色？</button><button>站牌写着什么？</button></div>
+<svg viewBox="0 0 800 450" role="img" aria-label="街景插画，左侧一辆橙色公交车，右侧站牌写着松林路">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#81c8ef"/><stop offset="1" stop-color="#e1f4fd"/></linearGradient>
+<pattern id="windows" width="35" height="42" patternUnits="userSpaceOnUse"><rect x="6" y="8" width="20" height="26" rx="2" fill="#6998ad"/></pattern>
+<g id="tree"><path d="M0 0V-125" stroke="#604e48" stroke-width="10"/><ellipse cy="-133" rx="44" ry="68" fill="#308676"/><ellipse cx="-14" cy="-150" rx="28" ry="46" fill="#65b27c"/></g>
+<g id="wheel"><circle r="36" fill="#182d47"/><circle r="19" fill="#becfdd"/><circle r="8" fill="#46617c"/></g></defs>
+<path fill="url(#sky)" d="M0 0H800V450H0Z"/>
+<circle cx="493" cy="68" r="38" fill="#fff5bf"/><path d="M0 260V110H95V48H222V188H285V104H405V221H536V142H721V65H800V316H0" fill="#aec8d3"/>
+<path d="M0 260V110H95V48H222V188H285V104H405V221H536V142H721V65H800V316H0" fill="url(#windows)"/>
+<path d="M0 302H800V450H0Z" fill="#516478"/><path d="M0 300H800V339H0Z" fill="#e3deca"/><path d="M0 416H800" stroke="white" stroke-width="7" stroke-dasharray="102 54"/>
+<use href="#tree" x="46" y="316"/><use href="#tree" x="530" y="317"/><use href="#tree" x="765" y="311"/>
+<ellipse cx="292" cy="384" rx="242" ry="13" fill="#20344c" opacity=".48"/>
+<path d="M64 352V214Q64 183 96 183H419Q463 183 477 216L508 279V352Q508 363 490 363H78Q64 363 64 352" fill="#ff8b24"/>
+<path d="M80 267V218Q80 204 94 204H428Q448 204 457 223L480 267Z" fill="#123651"/>
+<path d="M94 217H413V254H94Z" fill="#5e99b9"/><path d="M147 210V260M215 210V260M284 210V260M349 210V260" stroke="#123651" stroke-width="10"/>
+<path d="M64 319H508V335H64Z" fill="#fff0ce"/><rect x="367" y="229" width="49" height="129" rx="4" fill="#1a4058"/><path d="M391 232V353" stroke="#83b3c8" stroke-width="3"/>
+<rect x="473" y="303" width="29" height="11" rx="5" fill="#fff9d9"/><use href="#wheel" x="148" y="355"/><use href="#wheel" x="450" y="355"/>
+<path d="M641 98V340" stroke="#31475f" stroke-width="14"/><rect x="554" y="95" width="174" height="79" rx="8" fill="#056f63" stroke="white" stroke-width="5"/><text x="641" y="148" fill="white" font-size="39" font-weight="bold" text-anchor="middle">松林路</text>
+<g id="mask"></g></svg>
+<div class="controls" id="keep" role="group" aria-label="示意图保留档位">保留方格 <button>10%</button><button>30%</button><button>100%</button></div>
+<div class="panel" id="caption" aria-live="polite"></div>
+<small>本页原创示意图，亮格按手写规则排序，暗格仅为方便辨认而保留轮廓。真实模型会直接移除被剪掉的视觉 token。此处没有运行模型，也没有使用论文的注意力图。</small></section>
+<section id="how"><span class="tag">02　 /　方法</span><h2>怎么教模型给画面排顺序？</h2>
+<p>只看画面时，面积大的公交车可能更显眼。读完“站牌写着什么”后，几块小字的优先级要往上调。作者把这一步调整称为文本残差。筛选器先给出视觉基础分，再加上问题带来的修正。</p>
+<div class="grid"><div><h3>① 试几种排序</h3>训练时给分数加入随机扰动（Gumbel 噪声），让筛选器有机会尝试不同的组合。</div><div><h3>② 一份排序，多档预算</h3>同一排序取前 30 格，再取前 10 格。十格都在先前的三十格里，调低预算时能追踪删掉了什么。</div><div><h3>③ 让目标模型反馈</h3>用固定参数的视觉语言模型评价不同选择的效果。训练更新筛选器，让它逐渐学会目标模型需要什么。</div></div>
+<p>在街景图上保持问题不变，先选 30% 再选 10%，可以观察这种嵌套关系。换问题时排序才会随之改变。</p>
+<small><a href="https://arxiv.org/pdf/2612.10406#page=3">第 3 页图 2 · RLTR 训练流程 ↗</a></small></section>
+<section id="data"><span class="tag">03　 /　论文实测</span><h2>同样只留一成，两种模型省下多少计算？</h2>
+<p>选择模型和预算，比较视觉 token 数、整次推理的浮点运算量（FLOPs）以及八项评测的平均表现。三项分别除以同一模型未剪枝时的值。下面的选择独立于上面的街景示意。</p>
+<div class="controls" id="model" role="group" aria-label="目标模型"><button>Qwen3-VL-2B</button><button>LLaVA-1.5-7B</button></div>
+<div class="controls" id="budget" role="group" aria-label="论文保留档位">视觉 token <button>10%</button><button>30%</button><button>100% 原模型</button></div>
+<div class="panel" id="metrics" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>保留比例</th><th>相对 FLOPs</th><th>平均分</th><th>表现保留率</th><th>OCRBench</th></tr></thead><tbody id="scores"></tbody></table></div>
+<small><a href="https://arxiv.org/pdf/2612.10406#page=5">第 5 页表 1 · 两个模型的完整结果 ↗</a>　八项基准为 VQAv2、GQA、TextVQA、OCRBench、POPE、SEED、SQA 和 MME。MME 参与平均前做归一化，保留率取论文原值。</small>
+<div class="note">10% 档位下，LLaVA 的表现保留率更高，平均分却是 57.8，低于 Qwen 的 67.8。保留率衡量的是相对各自起点还剩多少能力。选择部署模型还要看实际分数。</div>
+</section>
+<section id="limits"><span class="tag">04　 /　边界</span><h2>剪掉九成视觉输入，为什么没有快十倍？</h2>
+<p>视觉 token 只是推理工作的一部分。图像编码、筛选、处理文本和生成答案都需要计算。即使算出了 FLOPs，也还要看硬件和访存等因素，才能判断实际等待时间。</p>
+<p>作者使用单张 NVIDIA H20 测量首个 token 的等待时间。Qwen3-VL-2B 使用 RLTR 时，保留 20% 和 40% 的结果分别为 46.7 和 47.6 毫秒。这组硬件测试用的档位与上表不同，不能据此填入 10% 或 30% 的耗时。</p>
+<small><a href="https://arxiv.org/pdf/2612.10406#page=6">第 6 页表 2 · 硬件实测 ↗</a></small>
+<p>实验覆盖两种目标模型。筛选器从特定模型获得反馈，换模型后还需要重新验证。尤其要留意小字识别，通用平均分可能掩盖这类任务的损失。</p>
+<p>上海交通大学 · Huawei Ji、Junran Zhang、Yuanhao Sun、Jiaxin Ding（通讯作者）、Luoyi Fu、Xinbing Wang<br>同济大学 · Baixi Chen　/　爱丁堡大学 · Cheng Deng</p>
+<a href="https://arxiv.org/abs/2612.10406">arXiv 摘要与版本 ↗</a>　<a href="https://arxiv.org/pdf/2612.10406#page=1">论文 PDF ↗</a></section>
+<footer><a href="../../index.html">← 解读目录</a>　/　RLTR · arXiv:2612.10406</footer></main>
+<script>
+const el=id=>document.getElementById(id), state={prompt:0,keep:0,model:0,budget:0},levels=[10,30,100];
+function draw(){
+ const sign=state.prompt,n=levels[state.keep];
+ const cells=Array.from({length:100},(_,i)=>{
+ const x=i%10,y=Math.floor(i/10);
+ return {x,y,score:sign?((x-7.5)**2+1.4*(y-2.5)**2):((x-3)**2+3.4*(y-6)**2)};
+ }).sort((a,b)=>a.score-b.score);
+ el('mask').innerHTML=cells.map(({x,y},i)=>'<rect x="'+x*80+'" y="'+y*45+'" width="80" height="45" fill="#0a1f39" fill-opacity="'+(i<n?0:.85)+'" stroke="#fff" stroke-opacity="'+(i<n?.65:.16)+'"/>').join('');
+ el('caption').textContent='保留 '+n+' 格，遮暗 '+(100-n)+' 格。'+(n===100?'全部格子可见，两道问题看到相同画面。':sign?'优先留下右侧“松林路”三个字所在的格子。':'优先留下橙色车身。即使看不清站名，也能判断颜色。');
+}
+const data=[[[65.7,67.8,88.4,45.1],[73.6,73,95.1,56.5],[100,76.8,100,72]],[[35.1,57.8,95.9,17.5],[50.3,59.5,98.8,19.1],[100,60.2,100,19.4]]];
+function metrics(){
+ const rows=data[state.model],i=state.budget,r=rows[i];
+ el('metrics').innerHTML=['视觉 token','端到端 FLOPs','平均表现'].map((name,j)=>{
+ const v=[levels[i],r[0],r[2]][j];
+ return name+'　<b>'+v.toFixed(j?1:0)+'%</b><div class="track"><i style="width:'+v+'%;background:'+['#7391b7','#236dd2','#038377'][j]+'"></i></div>';
+ }).join('')+(i===2?'完整模型是本组比较的起点。':'相对完整模型，计算量下降 '+(100-r[0]).toFixed(1)+'%，平均分下降 '+(rows[2][1]-r[1]).toFixed(1)+' 分，OCRBench 下降 '+(rows[2][3]-r[3]).toFixed(1)+' 分。');
+ el('scores').innerHTML=rows.map((row,j)=>'<tr style="'+(j===i?'background:#e2f5f2;font-weight:bold':'')+'"><td>'+levels[j]+'%</td>'+row.map((v,k)=>'<td>'+v.toFixed(1)+(k===0||k===2?'%':'')+'</td>').join('')+'</tr>').join('');
+}
+for(const id of Object.keys(state)){
+ const buttons=el(id).querySelectorAll('button');
+ buttons.forEach((button,i)=>{
+ button.setAttribute('aria-pressed',String(i===0));
+ button.onclick=()=>{state[id]=i;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));if(id==='prompt'||id==='keep')draw();else metrics()};
+ });
+}
+draw();metrics();
+</script></html>

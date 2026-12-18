@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凌晨的测试失败了，谁来叫醒智能体？｜Nader Dabit · X 技术拆解</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:#f2f6fd;color:#162d4b;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap,main{width:min(940px,92%);margin:auto}header{background:radial-gradient(ellipse at 95% 0,#028bb7,transparent 55%),linear-gradient(115deg,#102f71,#2456d7);color:white;padding:clamp(36px,6vw,76px) 0}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(31px,5vw,48px);line-height:1.3;text-wrap:balance}h2{font-size:clamp(22px,3.5vw,29px);line-height:1.42}h3{font-size:18px}
+header p{color:#e2f0ff;max-width:44em}header a{display:inline-block;border:1px solid #a7d1ff;border-radius:8px;margin:6px 8px 0 0;padding:6px 14px;color:white;text-decoration:none}header a:hover{background:#fff2}
+nav{position:sticky;top:0;z-index:2;background:white;box-shadow:0 2px 10px #18336614}nav div{display:flex;overflow:auto;gap:24px;padding:13px 0;white-space:nowrap}nav a{font-weight:600;text-decoration:none;font-size:15px}a{color:#1554ba;text-underline-offset:4px}a:hover{text-decoration:underline}
+section{background:white;margin:24px 0;border:1px solid #dbe5f4;padding:clamp(18px,4vw,38px);border-radius:18px;box-shadow:0 6px 22px #203d7508}
+.kicker{font-size:13px;letter-spacing:.1em;font-weight:700;color:#175ec6;margin-bottom:9px}header .kicker{color:#bdeaff}
+small,.note,footer{font-size:14px;color:#526883}.note{margin:14px 0 0}
+.bar{height:14px;background:#dce7f6;border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:#2563eb}.forecast i{background:repeating-linear-gradient(120deg,#6284be 0 5px,#aac4ef 5px 9px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#f1f6ff;border-radius:14px;padding:18px}.panel p:last-child,section p:last-child{margin-bottom:0}
+select,button,input{font:inherit;accent-color:#1e5be2}button,select{color:inherit;border:1px solid #b6c9e5;background:white;border-radius:8px;padding:7px 10px;cursor:pointer}select{width:100%;margin:4px 0}button:hover{border-color:#2563eb;color:#164ead}button{font-size:14px}label{display:block;margin-bottom:12px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin:0 7px 3px 0}
+ol{padding:0;margin:0 0 18px;list-style:none}li{border-bottom:1px solid #d6e2f2;padding:6px 0;color:#5b6f8a;display:flex;justify-content:space-between}li.ok{color:#08685a}li.stop{color:#a03d0e;font-weight:700}
+output,strong{font-weight:700}output{float:right;color:#1554c7}input[type=range]{display:block;width:100%;margin:10px 0 17px}
+#dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:14px 0}#dots i{aspect-ratio:1;border-radius:3px;background:#dce7f6}#dots .auto,.blue{background:#2860d7}#dots .pass,.green{background:#008469}.key{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 6px}.gray{background:#dce7f6}
+#total{color:#075e50;font-size:22px}footer{padding:6px 0 38px}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:12px}nav div{gap:17px}.panel{padding:14px}#dots{gap:3px}header a{font-size:14px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<p class="kicker">X 技术拆解　/　智能体工程</p>
+<h1>凌晨的测试失败了，谁来叫醒智能体？</h1>
+<p>凌晨两点，持续集成系统已经知道哪次提交出了问题。等到早上再让工程师把日志复制进聊天框，这段等待能省掉吗？</p>
+<p>Nader Dabit · @dabit3 · 2026-03-30<br lang="en">Engineering for Agents That Never Sleep</p>
+<a href="https://x.com/dabit3/status/2038608435105726862">查看 X 原帖 ↗</a><a href="https://nader.substack.com/p/engineering-for-agents-that-never">作者署名全文 ↗</a>
+</div></header>
+<nav aria-label="页内目录"><div class="wrap"><a href="../../index.html">← 解读目录</a><a href="#signal">启动信号</a><a href="#lab">模拟值班</a><a href="#measure">算算验收量</a><a href="#practice">试点清单</a></div></nav>
+<main>
+<section id="signal">
+<p class="kicker">01　/　原文观察</p>
+<h2>先看谁按下了启动键</h2>
+<p>Dabit 在<a href="https://nader.substack.com/p/engineering-for-agents-that-never">文章开头 ↗</a>披露，Cognition 的 Devin 会话中，70% 由人通过网页、Slack 或 Linear 发起，另外 30% 由 API、定时任务等自动启动。以下三条都以会话总数为分母。</p>
+<strong>30% 自动启动</strong>　·　发文时，作者自报
+<div class="bar"><i style="width:30%"></i></div>
+<strong>70% 自动启动</strong>　·　作者预测，几个月内
+<div class="bar forecast"><i style="width:70%"></i></div>
+<strong>90% 自动启动</strong>　·　作者预测，一年内
+<div class="bar forecast"><i style="width:90%"></i></div>
+<p class="note">实色表示作者披露的比例，斜纹表示预测。原文未给出样本量、统计周期或验收记录，无法据此判断预测是否兑现，也无法推算有多少修改最终合并。</p>
+</section>
+<section id="lab">
+<p class="kicker">02　/　交互实验 · 教学规则</p>
+<h2>一次失败，值得启动一次云端任务吗？</h2>
+<p>作者列举了告警、失败的测试、已批准的需求和延迟突增。它们都有机器可读的记录。下面选取测试失败的场景，模拟一个只允许提交代码审查请求（PR）的团队。</p>
+<div class="grid">
+<div>
+<label>收到的信号<select id="event"><option value="new">首次收到可复现的失败</option><option value="repeat">同一提交、同一测试重复告警</option><option value="flaky">只失败一次，重跑通过</option></select></label>
+<label><input id="context" type="checkbox" checked>附带提交号、日志和复现命令</label>
+<label><input id="scope" type="checkbox" checked>改动仅涉及获准修改的目录</label>
+<label>修复后的测试结果<select id="tests"><option value="target">只有原失败用例通过</option><option value="all">原用例与相关回归测试均通过</option><option value="failed">原用例仍然失败</option></select></label>
+<button id="reset" type="button">重置场景</button>
+</div>
+<div class="panel" aria-live="polite">
+<ol id="steps"></ol><h3 id="decision"></h3><p id="reason"></p>
+</div>
+</div>
+<p class="note">试试先让全部测试通过，再撤销目录授权。这里的去重、权限和人工评审规则均为教学设计，页面不会连接仓库或启动真实任务。</p>
+</section>
+<section id="measure">
+<p class="kicker">03　/　交互实验 · 假设数据</p>
+<h2>自动启动更多，验收就会更多吗？</h2>
+<p>假设有 100 次会话，每次最多产生一个可验收结果。只跟踪自动启动的那部分，手动会话的产出未知。把自动启动量调高，再降低通过率，看看最后能留下多少结果。</p>
+<div class="grid"><div>
+<label>自动启动占比 <output id="oa" for="a"></output><input id="a" type="range" min="0" max="100" value="30"></label>
+<label>自动会话中测试通过的比例 <output id="ob" for="b"></output><input id="b" type="range" min="0" max="100" value="80"></label>
+<label>测试通过后人工验收的比例 <output id="oc" for="c"></output><input id="c" type="range" min="0" max="100" value="75"></label>
+<button type="button" id="busy">模拟告警过多</button> <button type="button" id="base">恢复初始值</button>
+</div>
+<div class="panel">
+<div aria-live="polite"><strong id="total"></strong><div id="calc"></div></div>
+<div id="dots" aria-hidden="true"></div>
+<small><i class="key green"></i>自动且验收 <i class="key blue"></i>自动未验收 <i class="key gray"></i>手动</small>
+</div></div>
+<p class="note">每格代表一次会话。测试通过数和验收数逐步四舍五入。初始启动占比沿用文中数字，其余参数和预设均为演示。告警增多对质量的影响需要团队自己测量。</p>
+</section>
+<section id="practice">
+<p class="kicker">04　/　工程实践</p>
+<h2>从一种能稳定复现的失败开始</h2>
+<p><a href="https://nader.substack.com/p/engineering-for-agents-that-never">原文后半段 ↗</a>提出，工程师需要配置触发条件、约束和质量检查。云端执行让任务摆脱个人电脑的在线状态。单元测试、文档、可复现环境和跨仓库的依赖关系，决定了智能体拿到任务后能走多远。</p>
+<h3>一个可试行的方案</h3>
+<p><strong>① 限定触发范围。</strong> 先只处理一个仓库的日期格式测试。以提交号和用例名去重，限制同时运行的任务数。重复事件附到已有记录。</p>
+<p><strong>② 给出可核查的上下文。</strong> 附上失败前后的输入输出、依赖版本和复现命令。例如日期跨天时，先确认接口约定按 UTC 还是本地时间计算。约定缺失就请负责人补充。</p>
+<p><strong>③ 保留验收证据。</strong> 要求在同一环境记录修改前失败、修改后通过以及相邻用例的回归结果。让评审者检查是否有人只改了测试预期。保留人工合并权限。</p>
+<p><strong>④ 按问题追踪效果。</strong> 一条告警可能触发多次会话。试点时按唯一问题统计验收量，同时记录评审耗时、重复触发次数和返工次数，再决定是否扩大范围。</p>
+</section>
+<footer><strong>出处与核实范围</strong><br>Nader Dabit，<a href="https://x.com/dabit3/status/2038608435105726862">X 原帖 ↗</a> · <a href="https://nader.substack.com/p/engineering-for-agents-that-never">作者 Substack 全文 ↗</a>。署名文章标注 2026-03-30，页首注明首发于 X 并链接至该帖。X 正文未能直接读取，本页据署名全文解读。凌晨测试案例、两项实验与试点方案均为本站示例。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function decide(){
+ const event=el('event').value,test=el('tests').value;
+ const checks=[event==='new',el('context').checked,el('scope').checked,test==='all'];
+ const stop=checks.indexOf(false);
+ const messages=[
+ event==='repeat'?['合并重复告警','把新日志追加到已有任务，避免对同一处失败重复开工。']:['先排查测试波动','重跑通过，暂缓启动。记录环境差异，等待稳定的复现条件。'],
+ ['补齐材料后再启动','缺少复现信息，先回到持续集成记录，提取对应提交的失败详情。'],
+ ['停止修改，请负责人确认','拟修改的文件超出授权范围。提交变更计划，等待负责人判断是否扩大范围。'],
+ test==='failed'?['修复未生效','保留失败日志，达到重试上限后交给维护者排查。']:['等待回归测试','原用例已通过。还需确认相邻功能没有因这次修复而受损。'],
+ ['提交 PR，等待人工验收','附上差异、复现步骤和测试记录。评审者仍需确认业务规则与变更范围，系统不会自动合并。']];
+ const list=el('steps');list.replaceChildren();
+ ['识别信号','检查上下文','核对修改范围','验证修复'].forEach((name,i)=>{
+ const row=document.createElement('li'),badge=document.createElement('span');
+ row.className=stop<0||i<stop?'ok':i===stop?'stop':'';
+ badge.textContent=row.className==='ok'?'通过':row.className?'暂停':'未执行';
+ row.append(name,badge);list.append(row);
+ });
+ const pair=messages[stop<0?4:stop];el('decision').textContent=pair[0];el('reason').textContent=pair[1];
+}
+el('lab').addEventListener('change',decide);
+el('reset').onclick=()=>{el('event').value='new';el('tests').value='target';el('context').checked=el('scope').checked=true;decide()};
+const keys=['a','b','c'];
+function calculate(){
+ const [a,b,c]=keys.map(k=>{const v=Number(el(k).value);el('o'+k).textContent=v+'%';return v});
+ const tested=Math.round(a*b/100),passed=Math.round(tested*c/100);
+ el('total').textContent='自动任务验收 '+passed+' 项';
+ el('calc').textContent=a+' 次自动启动 → '+tested+' 次测试通过 → '+passed+' 项验收';
+ el('dots').replaceChildren(...Array.from({length:100},(_,i)=>{const dot=document.createElement('i');dot.className=i<passed?'pass':i<a?'auto':'';return dot}));
+}
+function preset(values){keys.forEach((k,i)=>el(k).value=values[i]);calculate()}
+el('busy').onclick=()=>preset([80,40,50]);el('base').onclick=()=>preset([30,80,75]);
+el('measure').addEventListener('input',calculate);decide();calculate();
+</script>
+</body></html>

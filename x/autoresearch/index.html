@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>让智能体跑一夜，怎样选出更好的训练代码？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:#1b304d;font:16px/1.8 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:linear-gradient(155deg,#0a1a3f,#103a8c 55%,#1783ff);color:white;padding:60px 0 48px}
+main,.wrap,.nav{width:min(94%,960px);margin:auto}
+header span{border-radius:24px;background:#ffffff20;padding:7px 14px;font-size:14px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.32;margin:24px 0 12px}
+header p{max-width:760px;font-size:18px;color:#ebf3ff}
+a{color:#065dbd;text-underline-offset:4px}
+header a{color:white;margin-right:18px;display:inline-block}
+nav{position:sticky;top:0;background:#fff;z-index:5;box-shadow:0 2px 12px #13375f10}
+.nav{display:flex;white-space:nowrap;overflow:auto;padding:12px 0;gap:20px;font-size:14px}
+nav a{text-decoration:none}
+section{scroll-margin-top:75px;margin:26px 0;background:white;border-radius:20px;padding:clamp(16px,4vw,36px);border:1px solid #e4eaf3;box-shadow:0 6px 24px #12356706}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.45;margin:0 0 16px}
+em{color:#146dd6;font-style:normal;margin-right:10px}
+p{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:16px 0}
+.panel,aside{padding:16px;border-radius:14px;background:#f0f6ff;margin:12px 0}
+.grid .panel{margin:0}
+aside{background:#fff6e6;color:#74440a}
+label{display:block;margin:8px 0}
+input{accent-color:#1164c7;vertical-align:middle}
+input[type=range]{width:100%;margin:8px 0;cursor:pointer}
+button{border:1px solid #bbd7f8;color:#0958aa;background:white;border-radius:10px;font:inherit;padding:6px 14px;margin:4px 5px 4px 0;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#075abe;color:white}
+button:disabled{opacity:.5;cursor:default}
+strong,output{color:#075abe;font-weight:700;font-variant-numeric:tabular-nums}
+small{display:block;color:#526078;font-size:14px}
+.track{display:flex;background:#dfebfa;border-radius:8px;overflow:hidden;height:14px;margin:8px 0}
+.track i{background:#196ad1}
+.track i+i{background:#008578}
+ul{padding-left:21px}
+li{margin:8px 0}
+code{font-size:.94em}
+details{margin:12px 0}
+summary{cursor:pointer;color:#075abe}
+@media(max-width:520px){header{padding:38px 0 30px}header p{font-size:16px}.wrap{padding:0 8px}}
+</style></head>
+<body>
+<header><div class="wrap"><span>X 技术拆解 · 2026-03-07 UTC · @karpathy</span><h1>让智能体跑一夜，怎样选出更好的训练代码？</h1><p>每轮训练只给 5 分钟。你来判断哪些修改值得保留，再算算一张 GPU 一晚能完成多少次实验。</p><a href="https://x.com/karpathy/status/2030371219518931079">X 原帖 ↗</a><a href="https://github.com/karpathy/autoresearch">作者仓库 ↗</a></div></header>
+<nav><div class="nav"><a href="../../index.html">← 解读目录</a><a href="#s0">实验设计</a><a href="#s1">逐轮判断</a><a href="#s2">异常处理</a><a href="#s3">时间预算</a></div></nav>
+<main><section id="s0"><h2><em>01</em>人写研究规则，智能体修改训练代码</h2><p>假设你想知道，调高学习率能否让模型在相同时间里学得更多。先跑一次原始代码作为基线，接着在独立分支上每次提交一个想法。跑完就比较验证指标，留下好的改动，撤回退步的改动，再从已保留的版本出发。</p>
+<div class="grid"><div class="panel"><b>人 · <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md">program.md</a></b><p>规定允许修改的范围、怎样记日志、什么结果值得留下。</p></div><div class="panel"><b>智能体 · <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/train.py">train.py</a></b><p>在约 630 行的单 GPU 训练脚本中调整架构、优化器或批量大小。</p></div><div class="panel"><b>固定 · <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/prepare.py">prepare.py</a></b><p>锁定数据准备、训练时限和评估逻辑，避免通过换考题提高分数。</p></div></div>
+<p><strong>val_bpb 越低越好。</strong>它把模型在验证文本上付出的负对数概率换算为每字节所需的比特数。按字节归一化有助于比较每个词元对应字节数不同的模型。这里仍需使用相同的验证数据。</p></section>
+<section id="s1"><h2><em>02</em>你会保留这次改动吗？</h2><p>以下四行取自 <a href="https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md#L81-L87">program.md 的 results.tsv 格式示例</a>，用于演练决策。它们没有证明特定学习率或激活函数更好。</p>
+<div class="panel" id="trial" aria-live="polite"></div>
+<div id="choices"><button data-choice="keep">保留 keep</button><button data-choice="discard">回退 discard</button><button data-choice="crash">失败 crash</button></div>
+<p id="feedback" role="status"></p><button id="next" disabled>下一轮 →</button><button id="again">从头再来</button>
+<div id="log"></div>
+<details><summary>为什么有时指标改善，仍值得回退？</summary><p>作者还要求权衡代码复杂度。为了 0.001 的改善引入一大段脆弱逻辑，可能得不偿失。若删掉冗余代码后指标持平，也可能值得保留。这里按示例标签判定。</p></details></section>
+<section id="s2"><h2><em>03</em>一个零怎样让排行榜失效</h2><p>把四轮记录放在一起，看看直接取最小值会选中谁。</p>
+<label><input type="checkbox" id="ignore" checked> 排名之前先排除 crash</label>
+<div class="panel" id="winner" aria-live="polite"></div>
+<aside>显存不足（OOM）时，没有可用的验证结果。日志仍用 0.000000 和 0.0 占住指标与显存两列。应先检查状态，再取最小值。实际失败时还要查看日志，评估能否修复。</aside></section>
+<section id="s3"><h2><em>04</em>一晚能尝试多少个想法？</h2><p>300 秒是每轮训练预算。启动、编译、验证和智能体思考都要额外占用时间。这里假设单卡串行执行，各轮均跑满训练预算。</p>
+<div class="grid"><div class="panel"><label>可用时长　<output id="hoursOut"></output><input type="range" id="hours" min="1" max="24" value="8"></label><label>每轮额外开销　<output id="costOut"></output><input type="range" id="cost" min="0" max="300" step="15" value="60"></label><button id="ideal">只算训练</button><button id="normal">每轮多花 1 分钟</button></div>
+<div class="panel" id="budget" aria-live="polite"></div></div>
+<p>固定时间让吞吐量也影响结果。更大的模型单步表现可能更好，却可能在截止前只读到更少的数据。换一张 GPU，最优配置也可能改变。</p>
+<p>短期领先的修改不一定适合长时间训练。反复根据同一验证集筛选方案还可能放大偶然优势。实际采用前，建议更换随机种子重复运行，并在未参与筛选的数据上做长训复核。</p>
+<small>原帖发布于北京时间 2026 年 3 月 8 日。本页未能直接读取 X 正文，发帖信息经文字转存核对，实验规则与示例均来自作者仓库的 228791f 版本。页面只做本地计算，不启动训练。</small></section></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const runs=[
+ ['a1b2c3d','原始基线',.9979,44,'keep','先记下原始成绩，后续改动才有比较对象。'],
+ ['b2c3d4e','将学习率调到 0.04',.9932,44.2,'keep','每字节少用 0.004700 比特，峰值显存多 0.2 GB。'],
+ ['c3d4e5f','改用 GeLU 激活函数',1.005,44,'discard','指标高于 0.993200，回到已保留的学习率版本。'],
+ ['d4e5f6g','模型宽度翻倍 · OOM',0,0,'crash','显存不足，零只是日志占位符。上一轮有效最优值仍为 0.993200。']
+];
+let step=0,done=false;
+const buttons=document.querySelectorAll('[data-choice]');
+function display(){
+ const [id,name,v,m]=runs[step];
+ const kept=runs.slice(0,step).filter(r=>r[4]==='keep').pop();
+ el('trial').innerHTML='<small>第 '+(step+1)+' / 4 轮 · '+id+'</small><b>'+name+'</b><p>val_bpb　<strong>'+v.toFixed(6)+'</strong>　峰值显存 '+m.toFixed(1)+' GB</p>此前保留值　'+(kept?kept[2].toFixed(6):'尚无基线');
+ el('feedback').textContent='';
+ el('next').disabled=true;
+ el('next').textContent=step===3?'最后一轮':'下一轮 →';
+ buttons.forEach(b=>b.disabled=false);
+ done=false;historyLog();
+}
+function historyLog(){
+ el('log').innerHTML=runs.slice(0,step+Number(done)).map(r=>'<small>'+r[0]+' · '+r[2].toFixed(6)+' · '+r[4]+' · '+r[1]+'</small>').join('');
+}
+buttons.forEach(b=>b.onclick=()=>{
+ const r=runs[step];
+ done=true;buttons.forEach(t=>t.disabled=true);
+ el('feedback').textContent=(b.dataset.choice===r[4]?'判断一致。':'官方示例选择 '+r[4]+'。')+r[5]+(step===3?' 四轮结束。':'');
+ el('next').disabled=step===3;historyLog();
+});
+el('next').onclick=()=>{step++;display()};
+el('again').onclick=()=>{step=0;display()};
+function winner(){
+ const top=runs.filter(r=>!el('ignore').checked||r[4]!=='crash').sort((a,b)=>a[2]-b[2])[0];
+ el('winner').innerHTML='<strong>'+top[1]+' · '+top[2].toFixed(6)+'</strong><br>'+(top[4]==='crash'?'错误结果。这个版本没有完成训练。':'有效最优值比基线降低约 '+((1-top[2]/runs[0][2])*100).toFixed(3)+'%。');
+}
+el('ignore').onchange=winner;
+function budget(){
+ const h=+el('hours').value,c=+el('cost').value,n=Math.floor(h*3600/(300+c));
+ el('hoursOut').textContent=h+' 小时';
+ el('costOut').textContent=c+' 秒';
+ el('budget').innerHTML='<b>最多完成 <strong>'+n+' 轮</strong></b><br>扣除一次基线，还能尝试 '+(n-1)+' 个改动。<div class="track"><i style="width:'+30000/(300+c)+'%"></i><i style="flex:1"></i></div><small>蓝色为训练，绿色为额外开销</small><p>'+h*3600+' 秒 ÷ '+(300+c)+' 秒，向下取整。比纯训练少 '+(12*h-n)+' 轮。</p>';
+}
+el('hours').oninput=el('cost').oninput=budget;
+el('ideal').onclick=()=>{el('cost').value=0;budget()};
+el('normal').onclick=()=>{el('cost').value=60;budget()};
+display();winner();budget();
+</script></body></html>

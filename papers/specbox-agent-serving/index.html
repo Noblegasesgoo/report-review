@@ -146,6 +146,7 @@
 
 <!-- ============ NAV ============ -->
 <nav class="toc"><div class="inner">
+  <a href="../../index.html">← 解读目录</a>
   <a href="#ch0">🎒 热身：智能体与沙箱</a>
   <a href="#ch1">⏱️ 概念基础：一步有多慢</a>
   <a href="#ch2">🎯 核心方法：三板斧</a>
@@ -671,7 +672,7 @@ function mkDraw(){
       ctx.fillText('预取 ✓',px(j),py(j)-r-8);}
   });
   // 读出
-  const eligible=MK_NODES.map((nd,j)=>j).filter(j=>j!==mkCur&&nd.L>=MK_LAM);
+  const eligible=MK_NODES.map((_,j)=>j).filter(j=>j!==mkCur&&MK_NODES[j].L>=MK_LAM);
   const passed=eligible.filter(j=>MK_P[mkCur][j]>=tau);
   let html='当前在 <b style="color:#8fb8ff">'+MK_NODES[mkCur].n+'</b>。'+
     '成本筛（L≥λ='+MK_LAM+'）剩 '+eligible.length+' 个；'+

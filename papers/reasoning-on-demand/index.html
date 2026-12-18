@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多智能体助手，什么时候需要再想一步？｜RoD 论文解读</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#172d4c;font:16px/1.8 system-ui,sans-serif}header{background:linear-gradient(120deg,#123375,#1858bd 67%,#147fc1);color:white;padding:52px 0 38px}main,header>div,nav>div{width:min(1020px,92%);margin:auto}h1,h2,h3{line-height:1.4;margin:0 0 14px}h1{font-size:clamp(29px,4.7vw,47px);margin:12px 0}h2{font-size:clamp(22px,3vw,28px)}header p{max-width:800px;color:#e2edff;margin:8px 0}a{color:#135bb9;text-underline-offset:4px}header a{color:white}nav{position:sticky;top:0;background:#fffffff7;border-bottom:1px solid #dce4f1;z-index:2}nav>div,.controls{display:flex;gap:10px;align-items:center}nav>div{overflow:auto;gap:24px;white-space:nowrap;padding:13px 0}nav a{text-decoration:none;font-size:14px;font-weight:650}section{scroll-margin-top:76px;margin:26px 0;background:white;border-radius:20px;padding:clamp(18px,4vw,38px);border:1px solid #dee6f4;box-shadow:0 5px 18px #1b468305}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.grid>div,.panel{background:#f1f6ff;border-radius:13px;padding:18px}header .grid>div{background:#ffffff17;border:1px solid #ffffff38}header .grid{margin-bottom:0}.grid strong{display:block;font-size:clamp(23px,3vw,33px);line-height:1.35}.tag,small{font-size:14px}.tag{font-weight:750;color:#1859bb;letter-spacing:.08em;display:block;margin-bottom:9px}small{display:block;color:#516681;margin-top:13px}button,select{font:inherit;font-size:15px;color:#174987;background:white;border:1px solid #bcd0ed;border-radius:9px;padding:8px 14px;cursor:pointer;max-width:100%}button:hover{border-color:#1466cc}button[aria-pressed=true]{color:white;background:#185bc2;border-color:#185bc2}.controls{flex-wrap:wrap;margin:14px 0}.panel{margin:18px 0}.panel p{margin:9px 0}.track{height:10px;background:#dae5f6;overflow:hidden;border-radius:7px;margin:7px 0 12px}.track i{display:block;height:100%;background:#2875d7;border-radius:7px}.scroll{overflow:auto}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e0e8f5;padding:10px}td:first-child,th:first-child{text-align:left}th,td:last-child{background:#f0f6ff;color:#154f9e}p{margin:12px 0}b{color:#164b9d}.note{border-left:4px solid #38a1aa;background:#effafa;padding:13px 17px;margin-top:16px}footer{padding:10px 0 50px;color:#435d80;font-size:14px}svg{width:100%;display:block;border-radius:12px} @media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:32px 0 20px}header .grid{grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px}header .grid>div{padding:10px 6px}header .grid strong{font-size:19px}section{margin:16px 0}button{padding:7px 10px}td,th{padding:7px;font-size:13px}}
+</style>
+<header><div>
+<div>AI 论文解读　 /　多智能体系统　 ·　2026-12-04</div>
+<h1>多智能体助手，什么时候需要再想一步？</h1>
+<p>Reasoning on Demand for Production Multi-Agent Assistants</p>
+<p>让助手先排好工作顺序。只有遇到异常，或即将提出广告变更时，才请大模型再做一次判断。这样能省下多少时间，又会漏掉什么？</p>
+<div class="grid"><div><strong>400</strong>条测试请求</div><div><strong>43.9 秒</strong>RoD 中位延迟</div><div><strong>92.2%</strong>RoD 满分率</div></div>
+</div></header>
+<nav><div><a href="../../index.html">← 解读目录</a><a href="#how">三种调度</a><a href="#lab">试做调度员</a><a href="#data">实验对照</a><a href="#limits">边界与原文</a></div></nav>
+<main>
+<section id="how"><span class="tag">01　 /　问题</span><h2>查到了数据，下一步就能改广告吗？</h2>
+<p>假设你要暂停昨天花费超过 500 元的广告组。检索助手返回了 800 元，但那是一整个广告活动的合计。直接转交给负责变更的助手，就可能把合计数误当成单个广告组的花费。</p>
+<div class="grid"><div><h3>ReAct · 每步判断</h3>每次拿到结果都交给大模型决定下一步。能看见最新结果，但每一轮都要等待。</div><div><h3>Upfront · 先排计划</h3>模型一次排好顺序，之后由程序按规则执行。遇到格式正确、语义有误的数据，规则可能放行。</div><div><h3>RoD · 按需判断</h3>沿用预排计划，在异常时请求救援，交给变更助手前再检查证据。普通只读查询可以直接走完。</div></div>
+<p>三种方案共用检索、知识问答和变更助手。变化的是谁来决定下一步。即使调度模型没有介入，专家助手仍可能调用模型。</p>
+<small><a href="https://arxiv.org/pdf/2612.06883#page=3">第 3 页表 1 · 调度层分工 ↗</a></small></section>
+<section id="lab"><span class="tag">02　 /　教学模拟</span><h2>你来决定，继续、重查还是停止？</h2>
+<p>请求为“暂停昨天花费超过 500 元的广告组”。选择一条模拟返回结果，再做决策。金额和情境由本页编写。</p>
+<label>检索返回　<select id="scenario"><option>活动合计 800 元</option><option>广告组 A 花费 480 元</option><option>广告组 A 花费 520 元</option><option>空结果，日期筛选错误</option><option>空结果，确认账户无广告组</option></select></label>
+<div class="panel" aria-live="polite"><span class="tag" id="stage"></span><p id="question"></p><div class="controls" id="choices"></div><div id="feedback"></div></div>
+<div class="note">救援处理“这一步还能不能走下去”，交接检查处理“证据够不够支持用户要求的变更”。通过检查也只能生成提案。执行器仍会检查规则，每次请求最多五轮，两次检索都没有实体就转入总结。</div>
+<small><a href="https://arxiv.org/pdf/2612.06883#page=4">第 4–5 页 §3–4 · 两处判断与执行限制 ↗</a></small></section>
+<section id="data"><span class="tag">03　 /　论文实测</span><h2>省下的时间，花在哪些判断上？</h2>
+<p>作者让三个系统近乎同时访问同一批生产数据，每条请求在每个系统跑一次。调度统一使用 GPT-4o，温度为 0。两名领域专家一起看回答和执行记录，商定 0、0.5 或 1 分。</p>
+<div class="scroll"><table><thead><tr><th>400 条请求</th><th>ReAct</th><th>Upfront</th><th>RoD</th></tr></thead><tbody>
+<tr><td>平均调度调用数</td><td>2.72</td><td>1.00</td><td>1.57</td></tr>
+<tr><td>中位延迟（秒）</td><td>85.8</td><td>43.4</td><td>43.9</td></tr>
+<tr><td>平均费用（美元）</td><td>0.147</td><td>0.087</td><td>0.091</td></tr>
+<tr><td>端到端均分</td><td>0.907</td><td>0.868</td><td>0.949</td></tr>
+<tr><td>满分率</td><td>86.0%</td><td>79.0%</td><td>92.2%</td></tr>
+<tr><td>不安全变更提案数</td><td>11</td><td>15</td><td>3</td></tr></tbody></table></div>
+<small><a href="https://arxiv.org/pdf/2612.06883#page=5">第 5 页表 2 ↗</a>　费用按供应商标价计入所有模型调用。延迟在客户端测量。</small>
+<p>和 ReAct 相比，RoD 每条平均少花 0.056 美元，中位延迟缩短 41.9 秒。换成与 Upfront 比，RoD 则多花 0.004 美元。多出的判断在哪类请求上最有用？</p>
+<div class="panel"><label>切换工作流　<select id="work"></select></label><div id="plot" aria-live="polite"></div></div>
+<small><a href="https://arxiv.org/pdf/2612.06883#page=6">第 6 页表 3 ↗</a>　条形长度为均分，范围 0–1。差值使用作者未四舍五入的结果。仅交接检查与触发救援是分开的统计类别。</small>
+</section>
+<section id="limits"><span class="tag">04　 /　如何理解结果</span><h2>三条不安全提案，仍需有人把关</h2>
+<p>错误对象、未经请求的变更或忽略用户条件，都可能计入不安全提案。评估时没有人确认提案，没有实际修改线上广告，因此这些数据无法估算真实损失。</p>
+<p>结果来自一家公司的广告系统。每个方案只跑一次，评分也只有三档。只读检索中两种额外检查都没触发，其微小分差不能归功于检查机制。迁移到别的业务时，先找出高代价交接点，再用当地的错误样本检验触发规则。</p>
+<p>Rohit Kumar、Eeshan Dhawan（共同一作）、Prateek Kulkarni · MiQ Digital，印度班加罗尔。</p>
+<a href="https://arxiv.org/abs/2612.06883">arXiv 摘要与版本 ↗</a>　<a href="https://arxiv.org/pdf/2612.06883#page=1">论文 PDF ↗</a></section>
+<footer><a href="../../index.html">← 解读目录</a>　/　RoD · arXiv:2612.06883</footer></main>
+<script>
+const byId=id=>document.getElementById(id);
+const cases=[
+[1,'活动下可能有多个广告组。请按广告组重新汇总，再检查每组花费。'],
+[2,'480 元未超过阈值。停止变更，向用户解释条件未满足。'],
+[0,'对象和金额都符合要求。把“暂停广告组 A”交给变更助手生成提案。'],
+[1,'检索条件错误。纠正日期后重试，拿到有效结果再检查是否满足条件。'],
+[2,'已确认没有可操作对象。停止执行，说明未找到广告组。']];
+function scenario(){
+ const i=byId('scenario').selectedIndex, rescue=i>2;
+ byId('stage').textContent=rescue?'检索 → 空结果 → 异常救援':'检索 → 交接前检查 → 等待判断';
+ byId('question').textContent=rescue?'检索没有返回行。是否值得重试？':'检查返回对象的层级，以及每组花费是否超过阈值。';
+ byId('feedback').textContent='';
+ const box=byId('choices');box.replaceChildren();
+ ['生成提案','重新检索','停止变更'].forEach((name,j)=>{
+ if(rescue&&j===0)return;
+ const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{for(const el of box.children)el.setAttribute('aria-pressed',String(el===b));byId('feedback').textContent=(cases[i][0]===j?'判断正确。':'再看一下证据。')+cases[i][1]};box.append(b)
+ });
+}
+byId('scenario').onchange=scenario;scenario();
+const rows=[
+['异常变更',62,.77,.67,.90,.23,52,45],['只读检索',125,.93,.92,.96,.04,0,0],['知识问答',37,.95,.88,.95,.07,0,0],['明确要求变更',109,.93,.96,1,.04,22,78],['投放进度建议',21,.88,.81,.88,.07,5,81],['附条件变更',36,.94,.76,.88,.11,25,67],['意图不清',10,1,.85,1,.15,0,0]];
+const work=byId('work');rows.forEach(r=>work.add(new Option(r[0]+' · '+r[1]+' 条')));
+function chart(){
+ const r=rows[work.selectedIndex];
+ byId('plot').innerHTML='<p>端到端均分</p>'+['ReAct','Upfront','RoD'].map((n,j)=>n+'　<b>'+r[j+2].toFixed(2)+'</b><div class="track"><i style="width:'+r[j+2]*100+'%;background:'+['#8197b5','#4883cc','#008880'][j]+'"></i></div>').join('')+'RoD 比 Upfront 高 <b>'+r[5].toFixed(2)+'</b> 分。RoD 触发救援 '+r[6]+'%，仅交接检查 '+r[7]+'%。';
+}
+work.onchange=chart;chart();
+</script></html>

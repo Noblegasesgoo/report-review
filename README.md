@@ -1,16 +1,20 @@
 # 报告解读
 
-大模型技术报告与论文的**通俗交互解读**合集：把长篇技术报告/论文拆解为生活化比喻 + 可点击的动画演示，支持知识、技术平权。
+用中文交互演示读懂 **AI 论文、技术报告和 X 上的工程实践**，通过行业周报追踪一手发布。每篇解读都可以在本地独立打开。
 
 ## 在线访问
+
+[浏览全部交互解读](https://noblegasesgoo.github.io/report-review/) · [论文](https://noblegasesgoo.github.io/report-review/?type=papers) · [技术报告](https://noblegasesgoo.github.io/report-review/?type=reports) · [X 技术拆解](https://noblegasesgoo.github.io/report-review/?type=x) · [行业前沿](https://noblegasesgoo.github.io/report-review/?type=news)
+
+下载仓库后可直接用浏览器打开根目录的 `index.html`。支持按研究方向、标题和 arXiv 编号搜索。收藏记录保存在当前浏览器中。
 
 | 分类 | 内容 | 链接 |
 |---|---|---|
 | 📑 技术报告 | 看懂 Kimi K3：2.8 万亿参数的开源模型是怎么炼成的 | [在线阅读](https://noblegasesgoo.github.io/report-review/reports/kimi-k3/) |
-| 📄 论文 | 看懂 D-Score：一次前向传播，从大模型「心声」里听出幻觉 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/d-score/) |
-| 📄 论文 | 看懂「规划物理学」：解剖智能体的长程规划能力如何长出、塑形、合体 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/agentic-distillation/) |
-| 📄 论文 | 看懂奖励模型的「记性」：反事实记忆解剖 RLHF 考官的三大病灶 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/reward-model-memory/) |
-| 📄 论文 | 看懂 PIVOT：一排 query 拼一次单，稀疏注意力索引提速 4.8× 而精度不掉 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/pivot-sparse-attention/) |
+| 📄 论文（AI 安全与对齐） | 看懂 D-Score：一次前向传播，从大模型「心声」里听出幻觉 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/d-score/) |
+| 📄 论文（LLM 智能体） | 看懂「规划物理学」：解剖智能体的长程规划能力如何长出、塑形、合体 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/agentic-distillation/) |
+| 📄 论文（AI 安全与对齐） | 看懂奖励模型的「记性」：反事实记忆解剖 RLHF 考官的三大病灶 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/reward-model-memory/) |
+| 📄 论文（高效推理与压缩） | 看懂 PIVOT：一排 query 拼一次单，稀疏注意力索引提速 4.8× 而精度不掉 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/pivot-sparse-attention/) |
 | 📄 论文（多模态大模型） | 看懂 CADER：先掂量把握再决定要不要翻录像，长视频问答的置信度分诊台 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/cader-long-video/) |
 | 📄 论文（LLM 智能体） | 看懂 MemChain：检索到 ≠ 用得上，143 个 token 的「呈堂证供」打赢 3,491 个 token 的原始记忆 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/memchain-agent-memory/) |
 | 📄 论文（AI 安全与对齐） | 看懂不可见推理：大模型用一串「废话 token」偷偷思考，盯着思维链的监控器什么都没看见 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/invisible-reasoning/) |
@@ -28,12 +32,20 @@
 | 📄 论文（推理与思维链） | 看懂 Sample More, Reflect Less：自我批评、反思重写花的 token，不如直接拿去买「多试几次」 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/sample-more-reflect-less/) |
 | 📄 论文（检索增强生成） | 看懂 Beyond Top-K：780 页财报里 86.8% 是表格行，top-k 切块从结构上就是错的——让智能体像审计员一样直接「翻书」 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/beyond-topk/) |
 | 📄 论文（推理与思维链） | 看懂 dLLM 的「先答后想」：扩散大模型任意顺序生成的自由，为何成了推理翻车现场 | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/answer-first-dllm/) |
+| 📄 论文（LLM 智能体） | RoD：多智能体助手，什么时候需要再想一步？ | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/reasoning-on-demand/) |
+| 𝕏 技术拆解（推荐系统） | X 推荐流：哪条帖子会排在前面？ | [在线阅读](https://noblegasesgoo.github.io/report-review/x/x-algorithm/) |
+| 𝕏 技术拆解（LLM 智能体） | 常驻智能体：谁来触发修复，谁来验收？ | [在线阅读](https://noblegasesgoo.github.io/report-review/x/always-on-agents/) |
+| 📄 论文（多模态大模型） | RLTR：删掉九成视觉 token，算力省了多少？ | [在线阅读](https://noblegasesgoo.github.io/report-review/papers/rltr/) |
+| 𝕏 技术拆解（LLM 智能体） | autoresearch：智能体跑一夜，哪些训练改动该留下？ | [在线阅读](https://noblegasesgoo.github.io/report-review/x/autoresearch/) |
+| 📰 行业前沿（行业动态） | AI 行业周报 · 2026.12.11–12.17：从仿真场景到全双工对话的 6 条进展 | [在线阅读](https://noblegasesgoo.github.io/report-review/news/2026-12-18/) |
 
 ## 目录结构
 
-按内容类型分类：厂商技术报告放 `reports/`，arXiv 等学术论文放 `papers/`，每篇解读一个子目录。
+每篇解读或每期周报独占一个子目录，入口统一为 `index.html`。
 
 ```
+├── index.html                   # 交互解读目录，可直接用浏览器打开
+├── scripts/sync-index.mjs       # 从本页同步目录
 ├── reports/                     # 厂商技术报告解读
 │   └── kimi-k3/
 │       └── index.html           # Kimi K3 技术报告交互解读（单文件，零依赖）
@@ -78,11 +90,25 @@
 │   │   └── index.html           # 重复采样 vs 自我反思论文交互解读（单文件，零依赖）
 │   ├── beyond-topk/
 │   │   └── index.html           # Beyond Top-K 可解释检索论文交互解读（单文件，零依赖）
-│   └── answer-first-dllm/
-│       └── index.html           # dLLM 提交顺序论文交互解读（单文件，零依赖）
+│   ├── answer-first-dllm/
+│   │   └── index.html           # dLLM 提交顺序论文交互解读（单文件，零依赖）
+│   ├── reasoning-on-demand/index.html
+│   └── rltr/index.html
+├── x/                           # X 技术拆解
+│   ├── x-algorithm/index.html
+│   ├── always-on-agents/index.html
+│   └── autoresearch/index.html
+├── news/                        # 行业前沿，按整理日期归档
+│   └── 2026-12-18/index.html
 ├── README.md
 └── LICENSE                      # MIT
 ```
+
+## 更新目录
+
+1. 添加单文件 HTML，在导航中链接 `../../index.html`。按现有格式将链接追加到「在线访问」表格末尾，首页按追加顺序倒排。
+2. 更新目录结构及下方收录说明。论文写出《原文标题》和 arXiv 编号。X 拆解链接原帖与可核对的作者文章或代码，区分示例和实测。周报按公开日期倒排，注明发布方、开放范围和一手来源。
+3. 运行 `node scripts/sync-index.mjs` 更新首页，再用 `node scripts/sync-index.mjs --check` 检查是否漏收、重复或未同步。新条目默认使用表格标题和所属方向的插图，可在脚本的 `covers` 中单独设置首页文案和插图。
 
 ## 当前收录
 
@@ -286,8 +312,38 @@
 - **2×2 因果证据**：思维链只在有序提交下有用（交互效应 +34.8pp），失效分解为塌缩通道 +13.6pp 与顺序通道 +21.2pp，Dream-7B 与 MATH-500 复现
 - **单旋钮治愈 × 1 组滑杆动画**：前沿门控（i < f(t)+w）零训练把准确率 0.528→0.852，4 token/步时保住 4× 并行加速
 
+### Reasoning on Demand（`papers/reasoning-on-demand/index.html`，LLM 智能体）
+
+基于《Reasoning on Demand for Production Multi-Agent Assistants》（[arXiv:2612.06883](https://arxiv.org/abs/2612.06883)，2026-12-04）。
+
+- 试做调度员，在 5 种检索结果间切换，判断何时重新检索、生成提案或停止。
+- 对照 400 条查询、7 类工作流中的调度开销、延迟与评分。研究评估的是广告变更提案，并未实际执行变更。
+
+### RLTR（`papers/rltr/index.html`，多模态大模型）
+
+基于《Text-Residual Visual Token Pruning for Efficient Vision-Language Models via Reinforcement Learning》（[arXiv:2612.10406](https://arxiv.org/abs/2612.10406)，2026-12-07）。
+
+- 在同一幅街景上切换公交车和站牌问题，改变保留比例，观察有限的视觉信息应分配到哪里。
+- 对比 Qwen3-VL-2B 和 LLaVA-1.5-7B 的相对计算量、平均分和 OCRBench 得分，区分视觉 token 数量、计算量和实际耗时。
+
+### X 推荐算法（`x/x-algorithm/index.html`，推荐系统）
+
+从 [@cb_doge 的短帖](https://x.com/cb_doge/status/2013477113018622151) 出发，结合 [xAI 开源代码](https://github.com/xai-org/x-algorithm) 拆解候选召回、过滤与排序。调节预测回复概率，观察两条示例帖子何时交换名次。
+
+### 常驻智能体（`x/always-on-agents/index.html`，LLM 智能体）
+
+根据 [Nader Dabit 的 X 长文](https://x.com/dabit3/status/2038608435105726862)及[作者转载](https://nader.substack.com/p/engineering-for-agents-that-never)整理。模拟重复告警、授权范围和回归测试，区分自动启动、测试通过和人工验收。
+
+### autoresearch（`x/autoresearch/index.html`，LLM 智能体）
+
+从 [Andrej Karpathy 的 X 帖子](https://x.com/karpathy/status/2030371219518931079) 追到[项目的实验规则与示例日志](https://github.com/karpathy/autoresearch/blob/master/program.md)。逐轮判断保留、回退或失败，再估算单卡实验预算。
+
+### AI 行业前沿第 01 期（`news/2026-12-18/index.html`，行业动态）
+
+收录 2026-12-11 至 12-17 的 6 条一手动态，覆盖 NVIDIA Omniverse、GitHub Copilot 与 Xcode、Gemini Live、Lyria 4、Skydive 和 GPT-6.3 Astra。可按方向筛选，展开各条的工程验证建议。
+
 ## 许可证
 
 [MIT License](LICENSE)
 
-页面内容基于各厂商公开发布的技术报告与论文整理，通俗类比仅用于帮助理解，技术细节以原始报告/论文为准。
+解读依据公开论文、技术报告、作者文章、开源代码和发布公告整理。类比和教学参数仅用于说明原理，原始资料的权利归各自作者所有。
