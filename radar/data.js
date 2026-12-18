@@ -23,8 +23,17 @@ window.RADAR = {
     "xblog": {
       "name": "X 原帖 · 作者标注",
       "feed": "https://nader.substack.com/feed",
-      "stale": true,
       "latest": "2026-03-05"
+    },
+    "xnano": {
+      "name": "X 引用 · NanoGPT",
+      "feed": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/master/README.md",
+      "latest": "2026-08-09"
+    },
+    "xtech": {
+      "name": "X 引用 · Simon Willison",
+      "feed": "https://simonwillison.net/atom/everything/",
+      "latest": "2026-12-13"
     },
     "x": {
       "name": "X 原帖 · 人工选录",
@@ -471,6 +480,78 @@ window.RADAR = {
       "url": "https://openai.com/index/dynamic-weird-machine-programming",
       "topic": "AI 安全与对齐",
       "guide": "阅读前先确认文中“怪机器”的定义，再看演示依赖哪些特定条件。"
+    },
+    {
+      "source": "xtech",
+      "title": "引用文章 · GPT-6.3 Astra is a beast at video creation and 3D modeling（@zeeg）",
+      "date": "2026-12-13",
+      "url": "https://x.com/zeeg/status/2131913871875281297",
+      "article": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "topic": "视觉与语音",
+      "guide": "先读 Simon Willison 引用这条帖子的上下文，再对照原帖，区分作者评价、演示效果和可复现的测试结果。"
+    },
+    {
+      "source": "xtech",
+      "title": "引用文章 · GPT-6.3 Astra（@ArtificialAnlys）",
+      "date": "2026-12-11",
+      "url": "https://x.com/ArtificialAnlys/status/2131467789378683090",
+      "article": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+      "topic": "行业动态",
+      "guide": "先读 Simon Willison 引用这条帖子的上下文，再对照原帖，区分作者评价、演示效果和可复现的测试结果。"
+    },
+    {
+      "source": "xnano",
+      "title": "项目记录 · MLP down projection in FP8 with efficient delayed scaling metric",
+      "date": "2026-08-09",
+      "url": "https://x.com/classiclarryd/status/2086582390135406713",
+      "article": "https://github.com/KellerJordan/modded-nanogpt#world-record-history",
+      "topic": "训练与推理",
+      "guide": "对照 NanoGPT 项目记录与引用的 X 帖子，核对训练配置、运行时间和精度要求是否一致。"
+    },
+    {
+      "source": "xnano",
+      "title": "项目记录 · Faster Implementation of Relu^2 Kernel",
+      "date": "2026-08-02",
+      "url": "https://x.com/classiclarryd/status/2083739041338630372",
+      "article": "https://github.com/KellerJordan/modded-nanogpt#world-record-history",
+      "topic": "训练与推理",
+      "guide": "对照 NanoGPT 项目记录与引用的 X 帖子，核对训练配置、运行时间和精度要求是否一致。"
+    },
+    {
+      "source": "xnano",
+      "title": "项目记录 · Prefix token prediction auxiliary loss",
+      "date": "2026-08-02",
+      "url": "https://x.com/classiclarryd/status/2083961001930834419",
+      "article": "https://github.com/KellerJordan/modded-nanogpt#world-record-history",
+      "topic": "训练与推理",
+      "guide": "对照 NanoGPT 项目记录与引用的 X 帖子，核对训练配置、运行时间和精度要求是否一致。"
+    },
+    {
+      "source": "xnano",
+      "title": "项目记录 · Algebraic rewrite of XSA, same math faster execution",
+      "date": "2026-07-28",
+      "url": "https://x.com/classiclarryd/status/2081909171554071027",
+      "article": "https://github.com/KellerJordan/modded-nanogpt#world-record-history",
+      "topic": "训练与推理",
+      "guide": "对照 NanoGPT 项目记录与引用的 X 帖子，核对训练配置、运行时间和精度要求是否一致。"
+    },
+    {
+      "source": "xnano",
+      "title": "项目记录 · MUDD gates and Lightweight Dynamically Composable MHA",
+      "date": "2026-07-26",
+      "url": "https://x.com/classiclarryd/status/2081451521229881374",
+      "article": "https://github.com/KellerJordan/modded-nanogpt#world-record-history",
+      "topic": "训练与推理",
+      "guide": "对照 NanoGPT 项目记录与引用的 X 帖子，核对训练配置、运行时间和精度要求是否一致。"
+    },
+    {
+      "source": "xnano",
+      "title": "项目记录 · Sign Trick on Bigram Embed",
+      "date": "2026-06-06",
+      "url": "https://x.com/classiclarryd/status/2063061926092099868",
+      "article": "https://github.com/KellerJordan/modded-nanogpt#world-record-history",
+      "topic": "训练与推理",
+      "guide": "对照 NanoGPT 项目记录与引用的 X 帖子，核对训练配置、运行时间和精度要求是否一致。"
     },
     {
       "source": "x",

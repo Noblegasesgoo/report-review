@@ -143,7 +143,9 @@ node --test scripts/*.test.mjs
 
 ## 每日更新
 
-[Daily AI radar](https://github.com/Noblegasesgoo/report-review/actions/workflows/radar.yml) 计划每天北京时间 15:27 运行，也支持手动触发。任务读取 arXiv 的 cs.AI、cs.CL、cs.CV、cs.RO、cs.LG，按九个研究方向挑选候选，同时收集 OpenAI、Hugging Face 与 X 推荐算法开源项目的更新。X 技术文章来自人工选录，以及 Nader Dabit 在本人公开博客中明确标注的 X 首发链接。自动收集范围不包含完整 X 时间线。
+[Daily AI radar](https://github.com/Noblegasesgoo/report-review/actions/workflows/radar.yml) 计划每天北京时间 15:27 运行，也支持手动触发。任务读取 arXiv 的 cs.AI、cs.CL、cs.CV、cs.RO、cs.LG，按九个研究方向挑选候选，同时收集 OpenAI、Hugging Face 与 X 推荐算法开源项目的更新。
+
+X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接，以及 [NanoGPT 的训练纪录表](https://github.com/KellerJordan/modded-nanogpt#world-record-history) 和 [Simon Willison 的技术博客](https://simonwillison.net/) 引用的帖子。引用条目的标题取自对应的项目记录或博文。自动采集不读取 X 时间线，个别订阅源拒绝访问时会保留之前的记录。
 
 本地执行 `node scripts/radar.mjs` 可联网刷新快照。采集器只接受指定来源，去掉重复链接，每个来源最多保留 120 条。单个来源失败时保留历史并提示，全部失败时中止更新。导读中的自动分类和阅读提示基于标题关键词。工作流只会提交 `radar/data.js` 和 `feed.xml`，并对照线上文件检查 Pages 是否完成更新。
 

@@ -44,7 +44,7 @@ jobs:
             git commit -m "Refresh AI radar and review RSS"
             git -c credential.helper='!gh auth git-credential' push origin HEAD:main
           fi
-      # Push with GITHUB_TOKEN doesn't trigger legacy branch-based Pages builds.
+      # Check for a branch build first. Some bot pushes require an explicit rebuild.
       - name: Rebuild stale Pages and verify deployed files
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,7 +55,13 @@ jobs:
             done
           }
           if live_matches; then exit 0; fi
-          gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          sleep 10
+          sha="$(git rev-parse HEAD)"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + " " + .status')"
+          case "$current" in
+            "$sha queued"|"$sha building"|"$sha built") echo "Pages build found for $sha" ;;
+            *) gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds" ;;
+          esac
           for i in {1..18}; do
             sleep 15
             if live_matches; then exit 0; fi

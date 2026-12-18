@@ -10,8 +10,12 @@ const sources = {
   hf: {name:'Hugging Face 博客', feed:'https://huggingface.co/blog/feed.xml',host:'huggingface.co',limit:6},
   github: {name:'X 推荐算法 · 项目更新', feed:'https://github.com/xai-org/x-algorithm/commits/main.atom',host:'github.com',limit:3},
   xblog: {name:'X 原帖 · 作者标注',feed:'https://nader.substack.com/feed',host:'x.com',limit:12},
+  xnano: {name:'X 引用 · NanoGPT',feed:'https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/master/README.md',host:'x.com',limit:6},
+  xtech: {name:'X 引用 · Simon Willison',feed:'https://simonwillison.net/atom/everything/',host:'x.com',limit:6},
   x: {name:'X 原帖 · 人工选录',host:'x.com'}
 }
+const projectHistory='https://github.com/KellerJordan/modded-nanogpt#world-record-history'
+const techArticle=/^https:\/\/simonwillison\.net\/20\d\d\/[A-Z][a-z]{2}\/\d{1,2}\/[a-zA-Z0-9_-]+\/$/
 // Posts linked and cross-checked in the corresponding site reviews. Dates in UTC.
 const posts = [
   ['2026-03-30','dabit3/status/2038608435105726862','@dabit3 · 长时间运行的智能体','LLM 智能体','留意任务中断之后，智能体从哪里恢复进度，又在什么时候请求人工确认。'],
@@ -49,6 +53,7 @@ function allowed(source,url){
     if(u.origin!=='https://'+sources[source].host || u.username || u.password || u.href!==url || url.length>500) return false
     return ({
       xblog:/^\/dabit3\/status\/\d{18,19}$/,
+      xnano:/^\/\w{1,15}\/status\/\d{18,19}$/,xtech:/^\/\w{1,15}\/status\/\d{18,19}$/,
       github:/^\/xai-org\/x-algorithm\/commit\/[a-f0-9]{40}$/,
       arxiv:/^\/abs\/\d{4}\.\d{4,5}$/,
       hf:/^\/blog\/.+/,openai:/^\/[a-z-]+\/.+/,x:/^\/\w+\/status\/\d+$/
@@ -66,6 +71,10 @@ function field(block,tag){
     })
   return value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()
 }
+function postDate(id){
+  const timestamp=Number(BigInt(id) >> 22n)+1288834974657
+  if(timestamp<=Date.now()) return new Date(timestamp).toISOString().slice(0,10)
+}
 // Only collect first-party, explicitly attributed cross-posts. Never fetch X or render feed HTML.
 function authorPost(block,title){
   const article=field(block,'link')
@@ -75,19 +84,53 @@ function authorPost(block,title){
   if(!firstQuote) return
   const anchor=firstQuote.match(/^([^<]*)<a href="https:\/\/(?:x|twitter)\.com\/dabit3\/status\/(\d{18,19})(?:\?[^"]*)?">([^<]+)<\/a>/i)
   if(!anchor || !/^(?:originally posted on x|original x post here|this is cross-posted from (?:the original on x|this post on x))\.?$/i.test((anchor[1]+anchor[3]).trim())) return
-  const timestamp=Number(BigInt(anchor[2]) >> 22n)+1288834974657
-  if(timestamp>Date.now() || !/(?:agent|programming|devin|openclaw|claude|software|coding|\bai\b|llm)/i.test(title)) return
+  const date=postDate(anchor[2])
+  if(!date || !/(?:agent|programming|devin|openclaw|claude|software|coding|\bai\b|llm)/i.test(title)) return
   const [topic,guide]=classify('xblog',title)
-  return {source:'xblog',title:'@dabit3 · '+title,date:new Date(timestamp).toISOString().slice(0,10),
+  return {source:'xblog',title:'@dabit3 · '+title,date,
     url:'https://x.com/dabit3/status/'+anchor[2],article,topic,guide}
 }
+// These sources cite posts by other people. Titles describe the citing material only.
+function projectPosts(markdown){
+  const records=markdown.split(/^## World record history\s*$/m)[1]?.split(/^## /m)[0]||''
+  const result=[]
+  for(const line of records.split('\n')){
+    const cols=line.split('|').map(c=>c.trim())
+    if(cols.length!==6 || !/^\d+$/.test(cols[0]) || !/^\d\d\/\d\d\/\d\d$/.test(cols[3])) continue
+    const link=cols[2].match(/^\[([^\]\x00-\x1f\u202a-\u202e\u2066-\u2069]{1,300})\]\(https:\/\/x\.com\/(\w{1,15})\/status\/(\d{18,19})\)$/)
+    if(!link) continue
+    const date=postDate(link[3])
+    if(date) result.push({source:'xnano',title:'项目记录 · '+link[1],date,
+      url:'https://x.com/'+link[2]+'/status/'+link[3],article:projectHistory,topic:'训练与推理',
+      guide:'对照 NanoGPT 项目记录与引用的 X 帖子，核对训练配置、运行时间和精度要求是否一致。'})
+  }
+  return result
+}
+function techPosts(block,title){
+  const article=block.match(/<link href="([^"]+)" rel="alternate"\/>/)?.[1]
+  if(!techArticle.test(article)||!/<category term="(?:ai|llms|generative-ai)"\/>/.test(block)) return []
+  const links=field(block,'summary').matchAll(/<a href="https:\/\/x\.com\/(\w{1,15})\/status\/(\d{18,19})(?:\?[^"]*)?"/g)
+  const result=[]
+  for(const [,user,id] of links){
+    const date=postDate(id)
+    if(date) result.push({source:'xtech',title:'引用文章 · '+title+'（@'+user+'）',date,
+      url:'https://x.com/'+user+'/status/'+id,article,topic:classify('xtech',title)[0],
+      guide:'先读 Simon Willison 引用这条帖子的上下文，再对照原帖，区分作者评价、演示效果和可复现的测试结果。'})
+  }
+  return result
+}
 export function parse(source,xml){
-  const atom = source==='github'
+  if(source==='xnano') return projectPosts(xml)
+  const atom = source==='github'||source==='xtech'
   const pattern = atom ? /<entry>([\s\S]*?)<\/entry>/g : /<item>([\s\S]*?)<\/item>/g
   const items=[]
   for(const [,block] of xml.matchAll(pattern)){
     const title=field(block,'title')
     if(!title || title.length>400) continue
+    if(source==='xtech'){
+      items.push(...techPosts(block,title))
+      continue
+    }
     if(source==='xblog'){
       const post=authorPost(block,title)
       if(post && !posts.some(i=>i.url===post.url)) items.push(post)
@@ -109,9 +152,10 @@ export function merge(fresh,history){
   const seen=new Set(), counts={}, result=[]
   for(const item of [...fresh,...history].sort((a,b)=>b.date.localeCompare(a.date) || a.source.localeCompare(b.source))){
     const key=item.source+' '+item.title.toLowerCase()
-    if(seen.has(key)||seen.has(item.url)||(counts[item.source]||0)>=120) continue
+    const urlKey=item.source.startsWith('x')?'status:'+item.url.split('/').at(-1):item.url
+    if(seen.has(key)||seen.has(urlKey)||(counts[item.source]||0)>=120) continue
     counts[item.source]=(counts[item.source]||0)+1
-    seen.add(key); seen.add(item.url)
+    seen.add(key); seen.add(urlKey)
     result.push(item)
   }
   return result
@@ -164,7 +208,10 @@ export async function collect(old,read=download,warn=()=>{}){
     status[source]={name,feed}
     if(!feed) return
     try{
-      const candidates=parse(source,await read(feed))
+      const body=await read(feed)
+      const candidates=parse(source,body)
+      // An Atom feed may contain a full window of new posts with no X references.
+      if(source==='xtech' && !candidates.length && body.includes('<entry>') && body.includes('</feed>')) return
       const rows=source==='arxiv'?samplePapers(candidates):merge(candidates,[]).slice(0,limit)
       if(!rows.length) throw Error('no valid entries')
       fresh.push(...rows)
@@ -200,6 +247,8 @@ async function main(){
   for(const item of snapshot.items){
     assert(allowed(item.source,item.url))
     if(item.source==='xblog') assert(/^https:\/\/nader\.substack\.com\/p\/[a-z0-9-]+$/.test(item.article))
+    if(item.source==='xtech') assert(techArticle.test(item.article))
+    if(item.source==='xnano') assert.equal(item.article,projectHistory)
     assert.equal(new Date(item.date).toISOString().slice(0,10),item.date)
     assert(item.title && item.topic && item.guide)
   }

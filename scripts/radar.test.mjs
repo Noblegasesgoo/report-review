@@ -84,3 +84,31 @@ test('Pick across nine research directions even when one dominates the combined 
   assert.equal(new Set(papers.map(i=>i.topic)).size,9)
   assert.equal(new Set(papers.map(i=>i.url)).size,27)
 })
+
+test('Accept only direct X links from the project history description column',()=>{
+  const record='3 | 24.9 minutes | [Introduced the Muon optimizer](https://x.com/kellerjordan0/status/1842300916864844014) | 10/04/24 | none | @kellerjordan0, @jxbz'
+  const body='## World record history\n'+record+'\n## Rules\n'+record
+  const entries=parse('xnano',body)
+  assert.equal(entries.length,1)
+  assert.equal(entries[0].title,'项目记录 · Introduced the Muon optimizer')
+  assert.equal(entries[0].url,'https://x.com/kellerjordan0/status/1842300916864844014')
+  assert.match(entries[0].article,/^https:\/\/github\.com\/KellerJordan\//)
+  for(const [a,b] of [['x.com','x.com.invalid'],['https:','http:'],['World record history','Other heading'],['10/04/24','unknown']]){
+    assert.deepEqual(parse('xnano',body.replace(a,b)),[])
+  }
+})
+test('Link AI blog citations to both sources and deduplicate X post IDs',async()=>{
+  const article='https://simonwillison.net/2026/Dec/13/astra-is-a-beast/'
+  const post='https://x.com/zeeg/status/2131913871875281297'
+  const body='<feed><entry><title>Demo</title><link href="'+article+'" rel="alternate"/><summary type="html">&lt;a href="'+post+'"&gt;example&lt;/a&gt;</summary><category term="ai"/></entry></feed>'
+  const [item]=parse('xtech',body)
+  assert.equal(item.article,article)
+  assert.equal(item.url,post)
+  assert.equal(merge([item],[{...item,title:'Other',url:post.replace('zeeg','other')}]).length,1)
+  for(const [a,b] of [['x.com','x.com.invalid'],['simonwillison.net','simonwillison.net.invalid'],['term="ai"','term="other"'],['status/','intent/']]){
+    assert.deepEqual(parse('xtech',body.replace(a,b)),[])
+  }
+  const quiet=await collect({items:[item]},async url=>url.includes('arxiv')?arxiv:body.replace('term="ai"','term="other"'))
+  assert.ok(!quiet.sources.xtech.stale)
+  assert.ok(quiet.items.some(i=>i.url===post))
+})

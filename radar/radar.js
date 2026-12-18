@@ -42,13 +42,15 @@
     meta.className='meta'
     meta.append(make('b',sources[item.source].name),make('time',item.date))
     const heading=make('h2')
-    heading.append(link(item.url,item.title))
+    const citation=item.source==='xtech'||item.source==='xnano'
+    heading.append(link(citation?item.article:item.url,item.title))
     const foot=make('div')
     foot.className='meta'
     const tag=make('span',item.topic)
     tag.className='tag'
     foot.append(tag)
     if(item.source==='xblog') foot.append(link(item.article,'作者博客 ↗'))
+    if(citation) foot.append(link(item.article,item.source==='xnano'?'项目记录 ↗':'引用文章 ↗'))
     foot.append(link(item.url,item.source==='github'?'查看提交 ↗':item.source.startsWith('x')?'X 原帖 ↗':'阅读原文 ↗'))
     article.append(meta,heading,make('p',item.guide),foot)
     return article
