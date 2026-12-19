@@ -3,12 +3,13 @@ window.RADAR = {
     "arxiv": {
       "name": "arXiv · 五个分类",
       "feed": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.CV+cs.RO+cs.LG",
+      "stale": true,
       "latest": "2026-12-18"
     },
     "openai": {
       "name": "OpenAI 新闻",
       "feed": "https://openai.com/news/rss.xml",
-      "latest": "2026-12-17"
+      "latest": "2026-12-18"
     },
     "hf": {
       "name": "Hugging Face 博客",
@@ -401,6 +402,54 @@ window.RADAR = {
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
       "topic": "LLM 智能体",
       "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "openai",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "openai",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "topic": "行业动态",
+      "guide": "先看发布方、适用对象和时间，再区分已经提供的功能和后续计划。"
+    },
+    {
+      "source": "openai",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "topic": "视觉与语音",
+      "guide": "先确认输入和输出的形式，再找噪声、视角或语言变化下的表现。"
+    },
+    {
+      "source": "openai",
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "date": "2026-12-18",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "topic": "工程实践",
+      "guide": "从运行环境和接口开始，留意复现步骤、版本依赖与部署限制。"
+    },
+    {
+      "source": "openai",
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "date": "2026-12-18",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "topic": "工程实践",
+      "guide": "从运行环境和接口开始，留意复现步骤、版本依赖与部署限制。"
+    },
+    {
+      "source": "openai",
+      "title": "Market beyond your means",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "topic": "行业动态",
+      "guide": "先看发布方、适用对象和时间，再区分已经提供的功能和后续计划。"
     },
     {
       "source": "x",
