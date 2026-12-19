@@ -38,7 +38,7 @@ window.RADAR = {
     },
     "x": {
       "name": "X 原帖 · 人工选录",
-      "latest": "2026-03-30"
+      "latest": "2026-12-18"
     }
   },
   "items": [
@@ -403,6 +403,15 @@ window.RADAR = {
       "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
     },
     {
+      "source": "x",
+      "title": "OpenAI 发布支持实时视频与手机屏幕共享的 GPT-Live-1.2",
+      "date": "2026-12-18",
+      "url": "https://x.com/OpenAI/status/2133960979360985268",
+      "topic": "多模态",
+      "guide": "你指着手机上的一行数字问「这笔怎么来的」，话音未落，页面已经滚走。实时助手要答对，得先弄清你说「这笔」的那一刻，屏幕上究竟是哪一行。",
+      "review": "gpt-live-1-2"
+    },
+    {
       "source": "hf",
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
       "date": "2026-12-17",
@@ -489,6 +498,24 @@ window.RADAR = {
       "url": "https://openai.com/index/dynamic-weird-machine-programming",
       "topic": "AI 安全与对齐",
       "guide": "阅读前先确认文中“怪机器”的定义，再看演示依赖哪些特定条件。"
+    },
+    {
+      "source": "x",
+      "title": "Anthropic 公布内部智能体团队的工作时长与并发规模",
+      "date": "2026-12-15",
+      "url": "https://x.com/AnthropicAI/status/2132907661876142081",
+      "topic": "智能体",
+      "guide": "两个智能体同时跑一小时，账上就有两个小时的工作量。Anthropic 披露的约 500 倍增长是怎么算的？用一批待复核的实验，把累计工时、交付时间和有效产出分开算。",
+      "review": "anthropic-agent-teams"
+    },
+    {
+      "source": "x",
+      "title": "OpenAI 发布 ChatGPT 桌面助手 Skydive",
+      "date": "2026-12-14",
+      "url": "https://x.com/OpenAI/status/2132557293476823050",
+      "topic": "智能体",
+      "guide": "让助手把 24 张海报的日期统一改掉。第一张就改错了，等你发现时，已经改了几张？从 Skydive 的实时桌面操作出发，试算在哪一步停下来验收最划算。",
+      "review": "skydive-x"
     },
     {
       "source": "xtech",

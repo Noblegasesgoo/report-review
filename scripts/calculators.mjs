@@ -19,6 +19,25 @@ function model(ids,title,intro,label,values,initial,calculate){
 }
 export const calculator=slug=>examples.get(slug)
 
+model('gpt-live-1-2',
+  '能拍到一闪而过的高亮吗？','高亮持续 180 毫秒。假设按固定间隔瞬时采样，没有丢帧，高亮在任意两帧间开始的时刻均匀分布。','采样频率',range(12),3,n=>{
+    const interval=1000/n, hit=Math.min(1,180/interval)
+    return step(n+' 帧/秒',[probability('至少拍到一次',hit),probability('完全错过',1-hit)],
+      `每隔约 ${fixed(interval)} 毫秒采一帧。${hit===1?'间隔比高亮时间短，无论何时开始都能拍到。':'高亮有可能落在相邻两帧之间。拍到的概率为 180 毫秒除以采样间隔，约为 '+pct(hit)+'。'}`)
+  })
+
+model('anthropic-agent-teams',
+  '并行多开几个，交付能提前多久？','24 项独立实验，每个智能体一次跑一项，每项 10 分钟。全部完成后，一位研究员逐项复核，每项 2 分钟。忽略派工和返工。','同时工作的智能体数',range(12),4,n=>{
+    const rounds=Math.ceil(24/n), run=rounds*10, review=24*2
+    return step(n+' 个',[bar('实验耗时',run,288,' 分钟'),bar('复核耗时',review,288,' 分钟'),bar('交付总耗时',run+review,288,' 分钟')],
+      `24 项分 ${rounds} 轮跑完，累计仍用 240 个智能体分钟。交付需要 ${run} + ${review} = ${run+review} 分钟。和只开一个智能体相比，全程提速到约 ${fixed(288/(run+review))} 倍。`)
+  })
+
+model('skydive-x',
+  '每批改多少张再停下来检查？','24 张海报平均分批，每批结束核对一次。假设错误从某批第一张开始重复，核对时一定会发现。比较正常完成时的核对次数与出错时最多要重做的张数。','每批海报数量',[1,2,3,4,6,8,12,24],8,n=>
+    step(n+' 张',[bar('正常核对',24/n,24,' 次'),bar('最多返工',n,24,' 张')],
+      `正常完成要核对 24 ÷ ${n} = ${24/n} 次。若每次核对花 10 秒，共需 ${240/n} 秒。一次模板错误最多影响 ${n} 张，想进一步减少返工就要更频繁地检查。`))
+
 model('shannon-communication-1948 shannon-1951 perplexity brown-classes nnlm-2003 rnnlm-2010 rnnkarpathy gpt-2018 gpt2-2019 gpt2-announcement-2019 gpt2illustrated gpt2-release-2019',
   '下一步有多难猜？','假设每一步只有两个候选符号 A 和 B。调节 A 的概率，看平均每步需要多少比特来描述结果。','A 出现的概率',range(19),10,i=>{
     const p=i/20, h=-p*Math.log2(p)-(1-p)*Math.log2(1-p)

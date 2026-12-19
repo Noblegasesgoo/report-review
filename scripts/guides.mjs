@@ -46,6 +46,18 @@ export function readGuides(root,nodes){
   return guides
 }
 
+function snapshotLinks(snapshot){
+  if(!snapshot) return ''
+  const {views,at,url,reference,label}=snapshot
+  const beijing=new Date(Date.parse(at)+8*3600000).toISOString().slice(0,16).replace('T',' ')
+  return `
+    <a class="reference" href="${esc(reference)}" rel="noopener noreferrer" target="_blank"><small>对照资料 · 官方说明</small>${esc(label)} ↗</a>
+    <aside class="snapshot">
+      <strong>${views.toLocaleString('zh-CN')} 次浏览</strong> · <a href="${esc(url)}" rel="noopener noreferrer" target="_blank">第三方数据快照 ↗</a>
+      <small>快照生成于北京时间 <time datetime="${esc(at)}">${beijing}</time>。浏览量可能包含重复查看，页面不实时更新。</small>
+    </aside>`
+}
+
 function readingLink(a,{other,kind,reason}){
   const compare=a.type==='papers'&&other.type==='papers'
     ? `<a class="compare" href="../../compare/index.html?a=${a.id}&amp;b=${other.id}">并排对比 →</a>`:''
@@ -75,7 +87,10 @@ export function guidePages(guides,archive,relations){
     const fields={
       css,js,slug:a.id.slice(8),title:esc(a.title),original:esc(a.original),topic:esc(a.topic),
       summary:esc(a.summary),label:labels[a.type],date:a.date,source,host:esc(host),
-      tags:a.tags.map(tag=>`<a target="_blank" rel="noopener noreferrer" href="${source}">${esc(tag)} ↗</a>`).join(''),
+      snapshot:snapshotLinks(a.snapshot),
+      tags:a.tags.map(tag=>tag==='热帖精选'
+        ? `<a href="../../index.html?type=x&amp;q=${encodeURIComponent(tag)}">${tag} →</a>`
+        : `<a target="_blank" rel="noopener noreferrer" href="${source}">${esc(tag)} ↗</a>`).join(''),
       method:esc(a.brief[1]),scenario:esc(a.focus),evidence:esc(a.evidence),limits:esc(a.brief[2]),
       evidenceTitle:evidenceTitle[a.type],linkCount:related.length,
       choices:choices.map(([name],i)=>`<button type="button" aria-controls="outcome-${i}" aria-pressed="${!i}"><b>${'AB'[i]}</b>${esc(name)}</button>`).join(''),

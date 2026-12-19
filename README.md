@@ -97,6 +97,8 @@ npm run build
 
 X 技术帖来自人工选录、Nader Dabit 在本人博客标注的首发链接，以及 [NanoGPT 的训练纪录表](https://github.com/KellerJordan/modded-nanogpt#world-record-history) 和 [Simon Willison 的技术博客](https://simonwillison.net/) 引用的帖子。引用条目的标题取自对应的项目记录或博文。自动采集不读取 X 时间线，个别订阅源拒绝访问时会保留之前的记录。
 
+[热帖精选](https://noblegasesgoo.github.io/report-review/?type=x&q=热帖精选) 由编辑从有公开浏览量快照的 X 原帖中挑选。`content/history/hot-x.json` 记录 UTC 发帖日期、原帖链接和 `snapshot`。其中 `views` 是快照中的浏览量，`at` 和 `url` 是快照生成时间与固定版本链接，`reference` 和 `label` 指向官方对照资料。添加逐篇解读后，运行 `node scripts/radar.mjs --manual` 可离线同步人工选录，再运行 `npm test`。每日更新会保留这些解读入口。
+
 本地执行 `npm run radar` 可联网刷新快照并重建静态站点。采集器只接受指定来源，去掉重复链接，每个来源最多保留 120 条。单个来源失败时保留历史并提示，全部失败时中止更新。导读中的自动分类和阅读提示基于标题关键词。雷达工作流只会提交更新后的 `frontend/radar/data.js`，有变化时调用同一套静态发布流程。
 
 ## 首批解读的原始出处与演示说明

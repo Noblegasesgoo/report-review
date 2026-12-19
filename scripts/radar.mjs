@@ -1,4 +1,5 @@
 import guides from "./radar-guides.json" with {type:"json"}
+import hotPosts from '../content/history/hot-x.json' with {type:'json'}
 import {readFile, writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
@@ -22,6 +23,9 @@ const posts = [
   ['2026-03-07','karpathy/status/2030371219518931079','@karpathy · 自动化训练实验','训练与推理','每轮训练限时五分钟。对照实验记录，看哪些代码改动会被保留。'],
   ['2026-01-20','XEng/status/2013471689087086804','@XEng · X 推荐算法开源公告','推荐系统','对照公告日期和仓库提交记录，区分首发时的算法与后续实现。']
 ].map(([date,path,title,topic,guide])=>({source:'x',title,date,url:'https://x.com/'+path,topic,guide}))
+for(const {slug,title,date,source,topic,summary} of hotPosts){
+  posts.push({source:'x',title,date,url:source,topic,guide:summary,review:slug})
+}
 
 const rules = [
   [/video.{0,30}(?:generat|synthesi|diffusion|editing|prediction)|(?:text|image)[ -]to[ -]video|generat\w* video|\bt2v\b/i,'视频生成','逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。'],
@@ -224,7 +228,10 @@ export async function collect(old,read=download,warn=()=>{}){
     }
   }))
   if(!fresh.length) throw Error('全部订阅源读取失败，保留原快照')
-  const items=merge([...fresh,...posts],old.items.filter(i=>i.source!=='x'))
+  return withPosts(status,[...fresh,...old.items])
+}
+function withPosts(status,rows){
+  const items=merge(posts,rows.filter(i=>i.source!=='x'))
   for(const [source,state] of Object.entries(status)){
     state.latest=items.find(i=>i.source===source)?.date||''
   }
@@ -240,12 +247,13 @@ async function main(){
     return ''
   })
   const old=raw?JSON.parse(raw.slice(prefix.length,-2)):{items:[]}
-  const snapshot=check?old:await collect(old,download,console.warn)
+  const snapshot=check?old:process.argv.includes('--manual')?withPosts(old.sources,old.items):await collect(old,download,console.warn)
   assert(snapshot.items.length>0)
   assert.deepEqual(merge(snapshot.items,[]),snapshot.items)
   assert.deepEqual(Object.keys(snapshot.sources),Object.keys(sources))
   for(const item of snapshot.items){
     assert(allowed(item.source,item.url))
+    if(item.review) assert(item.source==='x'&&hotPosts.some(p=>p.slug===item.review&&p.source===item.url))
     if(item.source==='xblog') assert(/^https:\/\/nader\.substack\.com\/p\/[a-z0-9-]+$/.test(item.article))
     if(item.source==='xtech') assert(techArticle.test(item.article))
     if(item.source==='xnano') assert.equal(item.article,projectHistory)

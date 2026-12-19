@@ -49,6 +49,11 @@
     const tag=make('span',item.topic)
     tag.className='tag'
     foot.append(tag)
+    if(item.source==='x'&&/^[a-z0-9-]+$/.test(item.review||'')){
+      const review=make('a','阅读交互解读 →')
+      review.href='../history/'+item.review+'/index.html'
+      foot.append(review)
+    }
     if(item.source==='xblog') foot.append(link(item.article,'作者博客 ↗'))
     if(citation) foot.append(link(item.article,item.source==='xnano'?'项目记录 ↗':'引用文章 ↗'))
     foot.append(link(item.url,item.source==='github'?'查看提交 ↗':item.source.startsWith('x')?'X 原帖 ↗':'阅读原文 ↗'))

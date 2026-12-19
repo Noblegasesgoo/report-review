@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "skydive-x",
+    "date": "2026-12-14",
+    "type": "x",
+    "title": "OpenAI 发布 ChatGPT 桌面助手 Skydive",
+    "source": "https://x.com/OpenAI/status/2132557293476823050",
+    "topic": "智能体",
+    "tags": ["热帖精选", "Skydive", "电脑操作", "人机协作"],
+    "summary": "让助手把 24 张海报的日期统一改掉。第一张就改错了，等你发现时，已经改了几张？从 Skydive 的实时桌面操作出发，试算在哪一步停下来验收最划算。",
+    "snapshot": {
+      "views": 38996052,
+      "at": "2026-12-19T11:23:27.250Z",
+      "url": "https://gist.githubusercontent.com/wuaishare/a17ad727368e33ce9ed7c025e34186d2/raw/6799d14559752c6e10bab9b0e588ca39801f47b8/ai-social.json",
+      "reference": "https://openai.com/index/meet-skydive/",
+      "label": "OpenAI 产品说明 · Meet Skydive"
+    },
+    "related": [
+      {"to": "osworld", "kind": "验收方法", "reason": "OSWorld 用任务完成后的电脑状态评分。改海报也可以检查导出文件里的日期与版式，光看鼠标轨迹容易漏掉错误。"},
+      {"to": "webarena", "kind": "操作环境", "reason": "WebArena 把网页任务放进有状态的站点。换到桌面后，还得确认当前窗口和选中的文件是否仍是刚才的目标。"},
+      {"to": "llm-os", "kind": "观点对照", "reason": "Karpathy 曾把大模型比作操作系统内核。Skydive 提供了一个具体场景，可以观察用户如何把跨应用的操作交给助手。"}
+    ]
+  },
+  {
+    "slug": "anthropic-agent-teams",
+    "date": "2026-12-15",
+    "type": "x",
+    "title": "Anthropic 公布内部智能体团队的工作时长与并发规模",
+    "source": "https://x.com/AnthropicAI/status/2132907661876142081",
+    "topic": "智能体",
+    "tags": ["热帖精选", "Anthropic", "多智能体", "并行研究"],
+    "summary": "两个智能体同时跑一小时，账上就有两个小时的工作量。Anthropic 披露的约 500 倍增长是怎么算的？用一批待复核的实验，把累计工时、交付时间和有效产出分开算。",
+    "snapshot": {
+      "views": 1298036,
+      "at": "2026-12-19T11:23:27.250Z",
+      "url": "https://gist.githubusercontent.com/wuaishare/a17ad727368e33ce9ed7c025e34186d2/raw/6799d14559752c6e10bab9b0e588ca39801f47b8/ai-social.json",
+      "reference": "https://www.anthropic.com/institute/scaling-agents",
+      "label": "Anthropic Institute · 智能体团队如何改变研究工作"
+    },
+    "related": [
+      {"to": "autogen", "kind": "协作机制", "reason": "AutoGen 用多方对话组织分工，能帮助解释为什么多加一位参与者还会多出协调消息。"},
+      {"to": "multi-research", "kind": "工程实践", "reason": "Anthropic 早先拆解过主智能体如何派发和汇总检索任务，正好对照这次披露的内部并发规模。"},
+      {"to": "paperbench", "kind": "产出评估", "reason": "PaperBench 按复现要求逐项评分。把通过复核的实验项作为产出，才有依据比较相同工时下的研究进展。"},
+      {"to": "cloud-fleet", "kind": "实践对照", "reason": "Nader Dabit 描述个人如何分派云端编程任务，可与研究团队的并发峰值对读，检查验收责任落在谁身上。"}
+    ]
+  },
+  {
+    "slug": "gpt-live-1-2",
+    "date": "2026-12-18",
+    "type": "x",
+    "title": "OpenAI 发布支持实时视频与手机屏幕共享的 GPT-Live-1.2",
+    "source": "https://x.com/OpenAI/status/2133960979360985268",
+    "topic": "多模态",
+    "tags": ["热帖精选", "GPT-Live-1.2", "全双工", "屏幕共享"],
+    "summary": "你指着手机上的一行数字问「这笔怎么来的」，话音未落，页面已经滚走。实时助手要答对，得先弄清你说「这笔」的那一刻，屏幕上究竟是哪一行。",
+    "snapshot": {
+      "views": 2077643,
+      "at": "2026-12-19T11:23:27.250Z",
+      "url": "https://gist.githubusercontent.com/wuaishare/a17ad727368e33ce9ed7c025e34186d2/raw/6799d14559752c6e10bab9b0e588ca39801f47b8/ai-social.json",
+      "reference": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "label": "OpenAI 产品说明 · GPT-Live-1.2 与全双工视频"
+    },
+    "related": [
+      {"to": "flamingo", "kind": "多模态输入", "reason": "Flamingo 展示了怎样让视觉内容与文字交错输入。换成实时视频，还要确定一句话指向哪段画面。"},
+      {"to": "gpt4o", "kind": "产品演进", "reason": "对照 GPT-4o 发布时的语音和视觉示例，观察手机屏幕在说话过程中变化时，助手需要保留哪些上下文。"},
+      {"to": "qwen25-omni", "kind": "技术对照", "reason": "Qwen2.5-Omni 的技术报告介绍如何按时间组织音视频信息，提供了一种公开可读的实现思路，不能据此推断 GPT-Live 的内部结构。"},
+      {"to": "skydive-x", "kind": "交互边界", "reason": "在手机屏幕上说明某一行的含义，和在电脑上实际修改这一行，需要不同的确认步骤。把这两条发布帖放在一起看，能分清观察与执行的边界。"}
+    ]
+  }
+]

@@ -2,8 +2,27 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { historyCSV } from './history.mjs'
+import hotPosts from '../content/history/hot-x.json' with {type:'json'}
 const read=file=>readFileSync(new URL('../dist/history/'+file,import.meta.url),'utf8')
 const {nodes,relations}=JSON.parse(read('sources.json'))
+
+test('精选 X 原帖保留可追溯的浏览量、官方说明和直连论文',()=>{
+  assert(hotPosts.length)
+  for(const {slug,source,snapshot} of hotPosts){
+    const node=nodes.find(n=>n.id==='history/'+slug)
+    assert.equal(node.type,'x')
+    assert(node.tags.includes('热帖精选'))
+    assert.deepEqual(node.snapshot,snapshot)
+    const page=read(slug+'/index.html')
+    for(const link of [source,snapshot.url,snapshot.reference]){
+      assert(page.includes('href="'+link.replaceAll('&','&amp;')+'"'),link)
+    }
+    assert(page.includes('datetime="'+snapshot.at+'"'))
+    assert(page.includes(snapshot.views.toLocaleString('zh-CN')+' 次浏览'))
+    assert(relations.some(r=>[r.from,r.to].includes(node.id)&&
+      nodes.some(n=>n.type==='papers'&&[r.from,r.to].includes(n.id))),slug)
+  }
+})
 
 test('历史时间线、下载目录和关系网共用同一批可追溯的来源',()=>{
   const html=read('index.html'), csv=read('sources.csv')

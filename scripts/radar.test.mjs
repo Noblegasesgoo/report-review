@@ -2,6 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {parse,collect,merge,download} from './radar.mjs'
 import {feed} from './feed.mjs'
+import hotPosts from '../content/history/hot-x.json' with {type:'json'}
 
 const row=(url,title='A &amp; B')=>`<item><title>${title}</title><link>${url}</link><pubDate>Wed, 02 Jan 2019 03:04:00 GMT</pubDate><arxiv:announce_type>new</arxiv:announce_type></item>`
 const arxiv=row('https://arxiv.org/abs/1901.00001v2')
@@ -53,6 +54,16 @@ test('Stable repeat, partial failure and total failure',async()=>{
   assert.equal(partial.sources.openai.stale,true)
   assert.deepEqual(partial.items,first.items)
   await assert.rejects(collect(first,async()=>''),/全部订阅源/)
+})
+test('雷达更新保留精选原帖的解读入口，并按帖子编号合并重复引用',async()=>{
+  const old={items:hotPosts.map(p=>({source:'xtech',url:p.source,date:p.date,title:'引用 '+p.slug}))}
+  const result=await collect(old,async url=>url.includes('arxiv')?arxiv:news)
+  for(const post of hotPosts){
+    const matches=result.items.filter(item=>item.url===post.source)
+    assert.equal(matches.length,1)
+    assert.equal(matches[0].source,'x')
+    assert.equal(matches[0].review,post.slug)
+  }
 })
 test('Feed escapes raw titles, HTML descriptions and limits item links to site',()=>{
   const review={title:'a & b',href:'papers/a/index.html',summary:'<img>',date:'2026-03-04',topic:'测试'}

@@ -12,7 +12,7 @@ export function getHistory(root,archive){
   const tables=(existsSync(dir)?readdirSync(dir):[]).filter(f=>f.endsWith('.json') && f!=='links.json').sort()
   const records=tables.flatMap(f=>read(join(dir,f))).sort((a,b)=>a.date.localeCompare(b.date))
   for(const r of records){
-    const {slug,title,summary,topic,tags,source,date,type}=r
+    const {slug,title,summary,topic,tags,source,date,type,snapshot}=r
     assert.ok(/^[a-z0-9][a-z0-9-]*$/.test(slug) && !ids.has(slug),'无效或重复的史料编号 '+slug)
     assert.ok(Object.hasOwn(labels,type) && [title,summary,topic,source].every(v=>typeof v==='string'&&v.trim()),'请补齐史料条目 '+slug)
     assert.ok(Array.isArray(tags)&&tags.length&&tags.every(v=>typeof v==='string'&&v.trim()),'缺少标签 '+slug)
@@ -20,12 +20,21 @@ export function getHistory(root,archive){
     const u=new URL(source)
     assert.ok(u.protocol==='https:'&&!u.username&&!u.password,'来源须为 HTTPS '+source)
     if(type==='x') assert.match(source,/^https:\/\/(?:www\.)?(?:twitter|x)\.com\/\w+\/status\/\d+/)
+    if(snapshot!==undefined){
+      assert.ok(type==='x'&&Number.isSafeInteger(snapshot?.views)&&snapshot.views>0,'X 浏览量无效 '+slug)
+      assert.ok(typeof snapshot.at==='string'&&Date.parse(snapshot.at)>=Date.parse(date)&&new Date(snapshot.at).toISOString()===snapshot.at,'热度快照时间无效 '+slug)
+      assert.ok(typeof snapshot.label==='string'&&snapshot.label.trim(),'缺少对照资料标题 '+slug)
+      for(const link of [snapshot.url,snapshot.reference]){
+        const ref=new URL(link)
+        assert.ok(ref.protocol==='https:'&&!ref.username&&!ref.password,'快照与对照资料须为 HTTPS '+slug)
+      }
+    }
     const arxiv=source.match(/^https:\/\/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/)?.[1]||''
     const key=arxiv||source.split('?')[0].replace(/\/$/,'')
     assert.ok(!sources.has(key),'重复的史料链接 '+key)
     sources.add(key)
     ids.add(slug)
-    nodes.push({id:keyOf(slug),type,title,summary,topic,tags,source,date,arxiv,href:'history/index.html#'+slug})
+    nodes.push({id:keyOf(slug),type,title,summary,topic,tags,source,date,arxiv,href:'history/index.html#'+slug,snapshot})
   }
   function connect(from,to,kind,reason){
     assert.ok(from!==to&&kind?.trim()&&reason?.trim(),'关系类型或理由缺失 '+from+' '+to)
