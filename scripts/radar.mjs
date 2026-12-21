@@ -1,5 +1,6 @@
 import guides from "./radar-guides.json" with {type:"json"}
 import hotPosts from '../content/history/hot-x.json' with {type:'json'}
+import {daily} from './daily.mjs'
 import {readFile, writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
@@ -23,7 +24,8 @@ const posts = [
   ['2026-03-07','karpathy/status/2030371219518931079','@karpathy · 自动化训练实验','训练与推理','每轮训练限时五分钟。对照实验记录，看哪些代码改动会被保留。'],
   ['2026-01-20','XEng/status/2013471689087086804','@XEng · X 推荐算法开源公告','推荐系统','对照公告日期和仓库提交记录，区分首发时的算法与后续实现。']
 ].map(([date,path,title,topic,guide])=>({source:'x',title,date,url:'https://x.com/'+path,topic,guide}))
-for(const {slug,title,date,source,topic,summary} of hotPosts){
+const reviews=[...hotPosts,...daily.filter(row=>row.type==='x')]
+for(const {slug,title,date,source,topic,summary} of reviews){
   posts.push({source:'x',title,date,url:source,topic,guide:summary,review:slug})
 }
 
@@ -253,7 +255,7 @@ async function main(){
   assert.deepEqual(Object.keys(snapshot.sources),Object.keys(sources))
   for(const item of snapshot.items){
     assert(allowed(item.source,item.url))
-    if(item.review) assert(item.source==='x'&&hotPosts.some(p=>p.slug===item.review&&p.source===item.url))
+    if(item.review) assert(item.source==='x'&&reviews.some(p=>p.slug===item.review&&p.source===item.url))
     if(item.source==='xblog') assert(/^https:\/\/nader\.substack\.com\/p\/[a-z0-9-]+$/.test(item.article))
     if(item.source==='xtech') assert(techArticle.test(item.article))
     if(item.source==='xnano') assert.equal(item.article,projectHistory)

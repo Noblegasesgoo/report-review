@@ -8,6 +8,7 @@
 
 | 功能 | 使用方式 |
 |---|---|
+| [每日九篇](https://noblegasesgoo.github.io/report-review/daily/) | 按北京时间收录日期浏览 3 条热门推文、3 篇论文、3 份技术报告，逐篇查看证据、交互实验与关联阅读。详见[收录和定时发布说明](DAILY.md)。 |
 | [大语言模型发展史](https://noblegasesgoo.github.io/report-review/history/) | 按时期、研究方向和资料类型浏览逐篇交互解读，动手做实验、核对原文和对比相关研究。可下载 [CSV 目录](https://noblegasesgoo.github.io/report-review/history/sources.csv) 或 [JSON 与关联记录](https://noblegasesgoo.github.io/report-review/history/sources.json)。 |
 | [关联路径](https://noblegasesgoo.github.io/report-review/explore/) | 从解读或收藏里选两篇，找到步数最少的标注路径。点选中间节点可以绕过这篇，再看其他走法。支持分享链接和导出 Markdown 阅读清单。 |
 | [年代回放](https://noblegasesgoo.github.io/report-review/explore/?view=replay) | 按发表年份回放模型史，逐年查看新收录资料和当时已有的关联。弧线连接不同年份的相关资料，粗细反映关联条数。 |

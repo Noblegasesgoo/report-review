@@ -51,6 +51,11 @@
   .discover a:hover { border-color:#9bb9fc;box-shadow:0 3px 14px #24498c0c;color:var(--blue) }
   .discover svg { width:38px;height:38px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:var(--tint);border-radius:11px;color:var(--accent);padding:8px }
   .discover span { display:block;font-size:13px;color:#516689;overflow-wrap:anywhere }
+  .daily-link {display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:11px 17px;font-size:14px;color:#1444bb;background:#e8f0ff;border-radius:12px}
+  .daily-link time,.daily-link span {color:#435b80}
+  .daily-link b {margin-left:auto}
+  .daily-link:hover b {text-decoration:underline}
+  @media(max-width:600px){.daily-link{font-size:13px;gap:7px;padding:10px 12px}.daily-link span{display:none}}
   @media(max-width:1020px){.discover{grid-template-columns:1fr 1fr}}
   @media(max-width:550px){
     .discover{gap:8px;margin-top:16px}
@@ -331,6 +336,7 @@
       <a class="indigo" href="explore/index.html?view=replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v5h5M3 11a9 9 0 1 1 2 7M12 7v5l4 2"/></svg><div><b>年代回放</b><span>按年份看研究如何演进 →</span></div></a>
       <a class="amber" href="explore/index.html?view=challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg><div><b>实验挑战</b><span>每日三题，先猜再试 →</span></div></a>
     </nav>
+    <!-- daily -->
     <div class="filters">
       <div class="tabs" role="group" aria-label="内容类型">
         <button data-type="" aria-pressed="true">全部<span></span></button>

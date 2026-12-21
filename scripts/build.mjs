@@ -6,6 +6,7 @@ import { guidePages, readGuides } from './guides.mjs'
 import { challenges } from './challenges.mjs'
 import { feed } from './feed.mjs'
 import { getHistory, historyPage, historyCSV } from './history.mjs'
+import { dailyPage, readDaily } from './daily.mjs'
 
 const project=fileURLToPath(new URL('../',import.meta.url))
 const {validate}=globalThis.ArchiveModel
@@ -79,8 +80,9 @@ export function stage(root=project,state=publicArchive(root)){
       writeFileSync(join(target,a.id,'index.html'),render(a,root))
     }
     const {articles,relations}=catalog(state)
-    const history=getHistory(root,{articles,relations})
-    const guides=readGuides(root,history.nodes)
+    const issues=readDaily(root)
+    const history=getHistory(root,{articles,relations},issues)
+    const guides=readGuides(root,history.nodes,issues)
     for(const {id,body} of guidePages(guides,articles,history.relations)){
       mkdirSync(join(target,id),{recursive:true})
       writeFileSync(join(target,id,'index.html'),body)
@@ -95,11 +97,17 @@ export function stage(root=project,state=publicArchive(root)){
     const cards=[...state.articles,...byId.values()].sort((a,b)=>b.date.localeCompare(a.date))
     const reviews=catalog({articles:cards,relations}).articles
     const timeline=join(target,'history/index.html')
+    const digest=join(target,'daily/index.html')
+    writeFileSync(digest,dailyPage(read(digest),history.nodes))
+    const index=cards.map(a=>({id:a.id,title:a.original||a.title,source:a.source,date:a.date}))
+    writeFileSync(join(target,'daily/sources.json'),json(index)+'\n')
     writeFileSync(join(target,'history/sources.csv'),historyCSV(history))
     writeFileSync(join(target,'history/sources.json'),json(history)+'\n')
     writeFileSync(timeline,historyPage(read(timeline),history,{articles,relations}))
     writeFileSync(join(target,'assets/history.js'),'window.HISTORY_INDEX = '+json(history)+';\n')
-    writeFileSync(join(target,'index.html'),home.replaceAll('%%HISTORY%%',String(history.nodes.length)).replace('<!-- catalog -->',()=>cards.map(card).join('\n')))
+    const latest=issues.at(-1)?.issue
+    const dailyLink=latest?`<a class="daily-link" href="daily/index.html"><strong>每日九篇</strong><time>${latest}</time><span>热门推文、论文、技术报告各 3 篇</span><b>阅读本期 →</b></a>`:''
+    writeFileSync(join(target,'index.html'),home.replaceAll('%%HISTORY%%',String(history.nodes.length)).replace('<!-- daily -->',dailyLink).replace('<!-- catalog -->',()=>cards.map(card).join('\n')))
     writeFileSync(join(target,'assets/catalog.js'),'window.REVIEWS = '+json(reviews)+';\nwindow.ARCHIVE_RELATIONS = '+json(relations)+';\n')
     writeFileSync(join(target,'feed.xml'),feed(articles))
     writeFileSync(join(target,'.nojekyll'),'')

@@ -13,11 +13,13 @@ const arts={模型架构:'matrix',智能体:'branches',神经网络:'matrix',多
   对齐:'split',安全:'focus',微调:'flask',评测:'flask',检索增强:'document',推理:'branches',分词:'tokens',
   词向量:'matrix',工程:'boxes',上下文:'memory',模型压缩:'split',可解释性:'focus',预训练:'tokens',语言建模:'tokens'}
 
-export function readGuides(root,nodes){
+export function readGuides(root,nodes,daily=[]){
   const dir=join(root,'content/guides')
   const content=new Map(), titles=new Set(), scenarios=new Set()
-  for(const file of (existsSync(dir)?readdirSync(dir):[]).filter(f=>f.endsWith('.json')).sort()){
-    const entries=JSON.parse(readFileSync(join(dir,file),'utf8'))
+  const tables=(existsSync(dir)?readdirSync(dir):[]).filter(f=>f.endsWith('.json')).sort()
+    .map(file=>JSON.parse(readFileSync(join(dir,file),'utf8')))
+  tables.push(Object.fromEntries(daily.map(row=>[row.slug,row.guide])))
+  for(const entries of tables){
     for(const [slug,row] of Object.entries(entries)){
       const id='history/'+slug
       assert(!content.has(id),'重复解读 '+id)
@@ -48,13 +50,13 @@ export function readGuides(root,nodes){
 
 function snapshotLinks(snapshot){
   if(!snapshot) return ''
-  const {views,at,url,reference,label}=snapshot
-  const beijing=new Date(Date.parse(at)+8*3600000).toISOString().slice(0,16).replace('T',' ')
+  const {views,at,url,reference,label,observedAt}=snapshot
+  const beijing=time=>new Date(Date.parse(time)+8*3600000).toISOString().slice(0,16).replace('T',' ')
   return `
     <a class="reference" href="${esc(reference)}" rel="noopener noreferrer" target="_blank"><small>对照资料 · 官方说明</small>${esc(label)} ↗</a>
     <aside class="snapshot">
       <strong>${views.toLocaleString('zh-CN')} 次浏览</strong> · <a href="${esc(url)}" rel="noopener noreferrer" target="_blank">第三方数据快照 ↗</a>
-      <small>快照生成于北京时间 <time datetime="${esc(at)}">${beijing}</time>。浏览量可能包含重复查看，页面不实时更新。</small>
+      <small>${observedAt?'采集记录为北京时间 '+beijing(observedAt)+'。':''}快照生成于北京时间 <time datetime="${esc(at)}">${beijing(at)}</time>。浏览量可能包含重复查看，页面不实时更新。</small>
     </aside>`
 }
 
@@ -87,8 +89,9 @@ export function guidePages(guides,archive,relations){
     const fields={
       css,js,slug:a.id.slice(8),title:esc(a.title),original:esc(a.original),topic:esc(a.topic),
       summary:esc(a.summary),label:labels[a.type],date:a.date,source,host:esc(host),
-      snapshot:snapshotLinks(a.snapshot),
-      tags:a.tags.map(tag=>tag==='热帖精选'
+      snapshot:snapshotLinks(a.snapshot)+(a.popularity?
+        `<a class="reference" href="${esc(a.popularity.url)}" rel="noopener noreferrer" target="_blank"><small>入选依据 · ${a.issue} 收录</small>${esc(a.popularity.label)} ↗</a>`:''),
+      tags:(a.issue?`<a href="../../daily/index.html#d${a.issue}">每日九篇 · ${a.issue} →</a>`:'')+a.tags.map(tag=>tag==='热帖精选'
         ? `<a href="../../index.html?type=x&amp;q=${encodeURIComponent(tag)}">${tag} →</a>`
         : `<a target="_blank" rel="noopener noreferrer" href="${source}">${esc(tag)} ↗</a>`).join(''),
       method:esc(a.brief[1]),scenario:esc(a.focus),evidence:esc(a.evidence),limits:esc(a.brief[2]),

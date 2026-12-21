@@ -1,8 +1,10 @@
 // Small, explicit teaching models. Build only the selected model into a page.
 // Each step stores the accessible value, bar labels, percentages and an interpretation.
 import assert from 'node:assert/strict'
+import {daily} from './daily.mjs'
 
-const examples=new Map()
+const examples=new Map(daily.map(({slug,lab:{title,intro,label,steps,initial}})=>
+  [slug,{title,intro,label,steps,initial}]))
 const range=(max,min=1)=>Array.from({length:max-min+1},(_,i)=>min+i)
 const fixed=n=>Number(n.toFixed(2))
 const pct=n=>fixed(n*100)+'%'

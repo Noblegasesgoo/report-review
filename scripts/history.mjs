@@ -1,16 +1,19 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
+import {dedupeDaily} from './daily.mjs'
 
 const labels={papers:'论文',reports:'技术报告',x:'X 原帖',posts:'技术博文'}
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const read=file=>JSON.parse(readFileSync(file,'utf8'))
 const keyOf=slug=>'history/'+slug
-export function getHistory(root,archive){
+export function getHistory(root,archive,daily=[]){
   const dir=join(root,'content/history')
   const sources=new Set(),ids=new Set(),edges=new Map(),nodes=[]
   const tables=(existsSync(dir)?readdirSync(dir):[]).filter(f=>f.endsWith('.json') && f!=='links.json').sort()
-  const records=tables.flatMap(f=>read(join(dir,f))).sort((a,b)=>a.date.localeCompare(b.date))
+  const previous=tables.flatMap(f=>read(join(dir,f)))
+  if(daily.length)dedupeDaily(daily,[...archive.articles,...previous])
+  const records=[...previous,...daily].sort((a,b)=>a.date.localeCompare(b.date))
   for(const r of records){
     const {slug,title,summary,topic,tags,source,date,type,snapshot}=r
     assert.ok(/^[a-z0-9][a-z0-9-]*$/.test(slug) && !ids.has(slug),'无效或重复的史料编号 '+slug)
@@ -34,7 +37,7 @@ export function getHistory(root,archive){
     assert.ok(!sources.has(key),'重复的史料链接 '+key)
     sources.add(key)
     ids.add(slug)
-    nodes.push({id:keyOf(slug),type,title,summary,topic,tags,source,date,arxiv,href:'history/index.html#'+slug,snapshot})
+    nodes.push({id:keyOf(slug),type,title,summary,topic,tags,source,date,arxiv,href:'history/index.html#'+slug,snapshot,issue:r.issue,popularity:r.popularity})
   }
   function connect(from,to,kind,reason){
     assert.ok(from!==to&&kind?.trim()&&reason?.trim(),'关系类型或理由缺失 '+from+' '+to)

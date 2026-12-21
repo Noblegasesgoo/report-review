@@ -3,6 +3,7 @@ node_modules/
 dist/
 .build-*/
 .local/
+.daily-work/
 .env
 .env.*
 *.log

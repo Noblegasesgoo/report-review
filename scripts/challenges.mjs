@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {calculator} from './calculators.mjs'
+import {daily} from './daily.mjs'
 
 // Each task is defined against one teaching model, including when several articles
 // use it. The answer is an input label from the model, never an array offset.
@@ -85,6 +86,8 @@ task('gpt6-sol',5,'若希望输入成本从 12 个单位降为 8，缓存需要�
 task('gpt-live-1-2','6 帧/秒','在这个理想模型里，每秒最少采几帧才能保证拍到高亮？','把 1 秒换算成 1000 毫秒，比较相邻两帧的间隔和高亮持续时间。')
 task('anthropic-agent-teams','8 个','包括复核在内，要求在 80 分钟内交付，至少需要几个智能体同时工作？','先扣掉 24 次复核的时间，再算最多能跑几轮完整实验。')
 task('skydive-x','4 张','一次错误最多允许返工 4 张，怎样分批能让正常核对次数最少？','每批越大，需要核对的次数越少。留意一整批都改错的情形。')
+
+for(const {slug,lab} of daily)task(slug,lab.steps[lab.answer].value,lab.question,lab.hint)
 
 export function challenges(guides){
   const groups=new Map()
