@@ -509,6 +509,33 @@ window.RADAR = {
       "guide": "阅读 PerfectTed 案例时，找出具体团队的用法和衡量收益的依据。"
     },
     {
+      "source": "x",
+      "title": "Claude 桌面端推出跨应用口述与代写功能 Quick Write",
+      "date": "2026-12-17",
+      "url": "https://x.com/claudeai/status/2133624240683589660",
+      "topic": "多模态",
+      "guide": "「周四能寄样品」和「周四能收到样品」只差几个字。试着口述一封回信，看看哪些话可以请助手润色，哪些承诺要逐句核对。",
+      "review": "claude-quick-write"
+    },
+    {
+      "source": "x",
+      "title": "Claude Code 团队分享长会话中的代码仓库准备方法",
+      "date": "2026-12-17",
+      "url": "https://x.com/ClaudeDevs/status/2133677663692947473",
+      "topic": "代码生成",
+      "guide": "修复「满 100 元免邮」后，购物车里正好 100 元的订单过了测试。99 元呢？用四种错误实现，检验仓库里的测试能挡住几种错误。",
+      "review": "claude-code-repo-checks"
+    },
+    {
+      "source": "x",
+      "title": "Grok Bot 宣布本月新增 150 多个连接器",
+      "date": "2026-12-17",
+      "url": "https://x.com/bot/status/2133703414232367600",
+      "topic": "智能体",
+      "guide": "让助手找个空档开会，它需要知道上一场会议的标题吗？把查空闲、读详情和改日程拆开，给同一个约会请求选一组够用的权限。",
+      "review": "grok-bot-connectors"
+    },
+    {
       "source": "hf",
       "title": "Hugging Face Memo Series",
       "date": "2026-12-16",
