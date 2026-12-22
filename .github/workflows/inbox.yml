@@ -1,0 +1,15 @@
+name: Daily inbox updated
+
+on:
+  push:
+    branches: [codex/daily-inbox]
+    paths: ['content/daily/*.json']
+
+# Signal only. Import and deployment run from the trusted main workflow.
+permissions: {}
+jobs:
+  received:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Received a daily issue. The main branch will validate it.'

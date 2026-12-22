@@ -26,6 +26,8 @@
 ## 提交和验收
 
 - 只将当期文件写到 `codex/daily-inbox` 分支的 `content/daily/YYYY-MM-DD.json`。这个分支属于公开仓库。先检查文件是否存在，避免重复写入。只修正尚未发布的当天数据，不合并整个分支。使用 GitHub 连接器或云端仓库身份，保持隐私邮箱。
-- [Publish daily nine](https://github.com/Noblegasesgoo/report-review/actions/workflows/daily.yml) 计划每天北京时间 10:17 从收件分支只读取当天 JSON。运行器使用 main 上的构建脚本，校验 3 + 3 + 3 配额及全库关系，更新 X 雷达索引并运行测试。通过后由 GitHub Actions 机器人提交当期文件及雷达索引，调用 Pages 发布。实际执行可能受 GitHub 排队影响。
+- 云端日程按北京时间早上约 7 点开始。请确认 ChatGPT 的 GitHub App 已单独获准访问本仓库。若遇到 403，先查安装设置里的仓库列表。读取公开内容成功不能说明连接器有写入权限。交稿失败应保留完整 JSON，并保持后续日程启用。
+- 收件分支收到当期 JSON 后，由无写权限的 [Daily inbox updated](https://github.com/Noblegasesgoo/report-review/actions/workflows/inbox.yml) 通知 main 上的 [Publish daily nine](https://github.com/Noblegasesgoo/report-review/actions/workflows/daily.yml)。后者只读取对应日期的 JSON，使用 main 上的脚本校验 3 + 3 + 3 配额及全库关系，更新 X 雷达索引并运行测试。通过后由 GitHub Actions 机器人提交当期文件及雷达索引，调用 Pages 发布。每天北京时间 10:17 另有一次定时检查。实际执行可能受 GitHub 排队影响。
+- 发布后自动核对线上目录以及 9 篇解读的日期、正文和实验入口。同日再次运行也会检查线上结果，不会重复提交。
 - 缺稿、来源不符或校验失败时保留已发布站点。补齐后可在该工作流的 Run workflow 选择 main 并填入对应日期重跑。已入库的日期直接跳过。若只有 Pages 发布失败，可单独重跑 Publish GitHub Pages。
 - 每日雷达保留原本独立的订阅源刷新。前沿候选与九篇正式解读分开计数，已入库的原帖按编号合并为一个关系图节点。
