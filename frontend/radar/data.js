@@ -799,6 +799,15 @@ window.RADAR = {
       "guide": "Brex 怎样测试 Daybreak 的安全审查能力？留意误报、漏报和人工复核环节。"
     },
     {
+      "source": "x",
+      "title": "Claude 宣布 Outlook 版正式开放，并更新 Word 修订和 PowerPoint 制作功能",
+      "date": "2026-12-16",
+      "url": "https://x.com/claudeai/status/2133249367868092649",
+      "topic": "办公协作",
+      "guide": "邮件同意改了交付日，文档里却连验收期也变了。用 Word 的修订清单逐项核对，看看哪些修改有明确依据。",
+      "review": "claude-office-redlining"
+    },
+    {
       "source": "openai",
       "title": "The judgement bubble",
       "date": "2026-12-15",
@@ -822,6 +831,24 @@ window.RADAR = {
       "topic": "智能体",
       "guide": "两个智能体同时跑一小时，账上就有两个小时的工作量。Anthropic 披露的约 500 倍增长是怎么算的？用一批待复核的实验，把累计工时、交付时间和有效产出分开算。",
       "review": "anthropic-agent-teams"
+    },
+    {
+      "source": "x",
+      "title": "Grok Bot 用代码模式把例行任务转成可复用脚本",
+      "date": "2026-12-15",
+      "url": "https://x.com/bot/status/2132945446033133958",
+      "topic": "智能体",
+      "guide": "每天重算一次库存，值得先花时间写脚本吗？把首次准备和每次运行分开计时，找出开始省时的那一天。",
+      "review": "grok-bot-scripted-routines"
+    },
+    {
+      "source": "x",
+      "title": "Claude Devs 用 /eval-builder 回放旧 PR，检查代码审查漏掉了哪些缺陷",
+      "date": "2026-12-15",
+      "url": "https://x.com/ClaudeDevs/status/2132635379463537078",
+      "topic": "模型评测",
+      "guide": "审查机器人留下十条评论，到底抓住几个老问题？用历史修复记录做答案，按缺陷去重，再看多找出一个问题要多核查多少条误报。",
+      "review": "claude-code-eval-builder"
     },
     {
       "source": "x",
