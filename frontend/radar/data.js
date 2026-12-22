@@ -956,6 +956,15 @@ window.RADAR = {
       "review": "gpt-live-1-2"
     },
     {
+      "source": "x",
+      "title": "OpenAI 调查研究人员能否说清 Codex 做过哪些实验决策",
+      "date": "2026-12-18",
+      "url": "https://x.com/OpenAI/status/2134016302587035725",
+      "topic": "使用研究",
+      "guide": "研究人员回看自己的 Codex 会话，能认出智能体做过的关键决定吗？把「没把握」单列出来，看看一道选择题的分母怎样影响解读。",
+      "review": "openai-codex-research-oversight"
+    },
+    {
       "source": "hf",
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
       "date": "2026-12-17",
@@ -1029,6 +1038,24 @@ window.RADAR = {
       "topic": "智能体",
       "guide": "让助手找个空档开会，它需要知道上一场会议的标题吗？把查空闲、读详情和改日程拆开，给同一个约会请求选一组够用的权限。",
       "review": "grok-bot-connectors"
+    },
+    {
+      "source": "x",
+      "title": "Claude Devs 介绍 Claude Code 桌面端如何在任务中回应追问",
+      "date": "2026-12-17",
+      "url": "https://x.com/ClaudeDevs/status/2133656801111679125",
+      "topic": "智能体",
+      "guide": "测试还在跑，你临时想加一项检查。即便 Claude 已经回话，刚才那组测试也可能没有用上新要求。怎么知道要补跑哪几组？",
+      "review": "claude-code-midtask-messages"
+    },
+    {
+      "source": "x",
+      "title": "Claude Devs 分享团队如何用 Artifacts 维护评审队列",
+      "date": "2026-12-17",
+      "url": "https://x.com/ClaudeDevs/status/2133640119160598638",
+      "topic": "工程",
+      "guide": "一张图用完就能收起，评审队列明天还要打开。看看 Claude Code 团队怎样决定保留什么，再替一个两小时的评审班次安排刷新。",
+      "review": "claude-code-living-artifacts"
     },
     {
       "source": "hf",
