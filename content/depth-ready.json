@@ -1,1 +1,5 @@
-["history/smat-agent-teams", "history/openai-codex-research-oversight", "history/epoch-laptop-eci"]
+[
+  "history/claude-56-system-card",
+  "history/hidden-positives",
+  "history/epoch-output-similarity"
+]
