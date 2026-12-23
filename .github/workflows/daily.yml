@@ -44,7 +44,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Fetch only the dated JSON from the cloud inbox
+      - name: Validate one inbox commit before creating the daily issue
         id: inbox
         env:
           REQUESTED: ${{ inputs.day }}
@@ -65,16 +65,7 @@ jobs:
             echo "Issue $day is already published. Skipping duplicate."
             exit 0
           fi
-          # Never check out code, workflows, or dependencies from the inbox branch.
-          mkdir -p content/daily
-          if ! gh api -H 'Accept: application/vnd.github.raw+json' \
-            "repos/$GITHUB_REPOSITORY/contents/$path?ref=codex%2Fdaily-inbox" > "$RUNNER_TEMP/issue.json"; then
-            echo "::error::Could not read $path. Check the cloud submission and GitHub App repository access."
-            exit 1
-          fi
-          test -s "$RUNNER_TEMP/issue.json"
-          test "$(wc -c < "$RUNNER_TEMP/issue.json")" -lt 262144
-          mv "$RUNNER_TEMP/issue.json" "$path"
+          # Trusted main code reads and validates the entire batch in memory.
           node scripts/import-depth.mjs daily "$day"
           echo "day=$day" >> "$GITHUB_OUTPUT"
       - name: Validate all nine reviews, radar, links and challenges
@@ -87,12 +78,18 @@ jobs:
         if: steps.inbox.outputs.day != ''
         env:
           DAY: ${{ steps.inbox.outputs.day }}
+          VERIFIED: ${{ steps.inbox.outputs.verified }}
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          path=content/daily/$DAY.json
-          git add -- "$path" frontend/radar/data.js
-          if test -d content/depth; then git add -- content/depth; fi
-          git diff --cached --check
+          set -euo pipefail
+          test -n "$VERIFIED"
+          while read -r sha path; do
+            git -c core.autocrlf=false add -- "$path"
+            test "$(git rev-parse ":$path")" = "$sha"
+          done <<< "$VERIFIED"
+          git -c core.autocrlf=false add -- frontend/radar/data.js
+          git -c core.whitespace=cr-at-eol diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Publish daily nine for $DAY"

@@ -33,9 +33,38 @@
 
 ## 提交和验收
 
-- 从 2026-12-24 起，在 `codex/daily-inbox` 分支先写九个 `content/depth/history/<slug>.json`，再写 `content/daily/YYYY-MM-DD.json` 触发发布。本期每篇均执行 [Kimi K3 长文标准](DEPTH.md)。这个分支属于公开仓库。先检查文件是否存在，避免重复写入。只修正尚未发布的当天数据，不合并整个分支。使用 GitHub 连接器或云端仓库身份，保持隐私邮箱。若补交长文，更新当期目录 JSON 触发重验。
+从 2026-12-24 起，尚未入库的期次按以下顺序提交到 `codex/daily-inbox`。该分支公开，请先检查是否已有文件，只修正尚未发布的当期数据。使用 GitHub 连接器或云端仓库身份及隐私邮箱，不合并整个分支。
+
+1. 按 [Kimi K3 长文标准](DEPTH.md) 写入九个 `content/depth/history/<slug>.json`。
+2. 将完整九条目录数组保存为 `content/daily-review/YYYY-MM-DD/draft.json`，交给独立验收者逐篇核对目录和对应长文。
+3. 九篇全部通过后，写入同目录的 `approved.json`。下例只展示一项，实际 `passed` 的键必须恰好是本期九个不同的完整 `history/<slug>` 编号。
+4. 最后把 `draft.json` 的原始字节复制为 `content/daily/YYYY-MM-DD.json` 触发发布。任何一篇未通过时，先修正并重新验收，不提前交最终日报。
+
+```json
+{
+  "day": "YYYY-MM-DD",
+  "issueBlob": "草稿的 Git blob SHA",
+  "passed": {
+    "history/example-slug": {
+      "blob": "该篇长文的 Git blob SHA",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    }
+  }
+}
+```
+
+`day` 必须与期号一致。清单严格使用上列字段，不得缺项、增加字段或出现重复键。四项都必须是 JSON 布尔值 `true`。它们记录逐篇验收声明。程序核对声明是否齐全及版本是否一致，无法验证验收者身份或代替事实核查。
+
+文件用无 BOM 的 UTF-8 JSON。两个 SHA 字段都填 40 位小写十六进制的 Git blob SHA。可直接使用 GitHub 返回的文件 blob SHA，或对原始文件运行 `git hash-object --no-filters <文件>`。空格、换行、末尾换行和任何正文修改都会影响版本。修改后重新验收受影响的稿件并更新清单，目录变动须同步更新草稿和最终文件。验收目录仅在收件分支使用，不提交到 `main` 或发布到站点。
+
+## 发布和重跑
+
 - 云端日程按北京时间早上约 7 点开始。请确认 ChatGPT 的 GitHub App 已单独获准访问本仓库。若遇到 403，先查安装设置里的仓库列表。读取公开内容成功不能说明连接器有写入权限。交稿失败应保留完整 JSON，并保持后续日程启用。
-- 收件分支收到当期 JSON 后，由无写权限的 [Daily inbox updated](https://github.com/Noblegasesgoo/report-review/actions/workflows/inbox.yml) 通知 main 上的 [Publish daily nine](https://github.com/Noblegasesgoo/report-review/actions/workflows/daily.yml)。后者只读取对应日期的 JSON，使用 main 上的脚本校验 3 + 3 + 3 配额及全库关系，更新 X 雷达索引并运行测试。通过后由 GitHub Actions 机器人提交当期文件及雷达索引，调用 Pages 发布。每天北京时间 10:17 另有一次定时检查。实际执行可能受 GitHub 排队影响。
+- 收件分支收到当期 JSON 后，由无写权限的 [Daily inbox updated](https://github.com/Noblegasesgoo/report-review/actions/workflows/inbox.yml) 通知 main 上的 [Publish daily nine](https://github.com/Noblegasesgoo/report-review/actions/workflows/daily.yml)。后者使用 `main` 的脚本，从触发提交的 `head_sha` 读取全部收件文件。定时和手动重跑时，只解析一次收件分支的提交 SHA。两种方式都只读该固定版本的 JSON，不检出或执行收件分支代码。
+- 导入程序在内存中核验最终日报、草稿、清单和九篇长文，保留 3 + 3 + 3 配额、全库查重与关系、长文及实验校验。整期通过才写入当期九篇和最终日报。更新 X 雷达索引并运行测试后，再逐个比对 Git 暂存区和核验过的文件版本。GitHub Actions 机器人仅提交当期文件和雷达索引，调用 Pages 发布。每天北京时间 10:17 另有一次定时检查。实际执行可能受 GitHub 排队影响。
 - 发布后自动核对线上目录以及 9 篇解读的日期、正文和实验入口，并逐篇核对趋势索引的来源和原文日期。同日再次运行也会检查线上结果，不会重复提交。
 - 缺稿、来源不符或校验失败时保留已发布站点。补齐后可在该工作流的 Run workflow 选择 main 并填入对应日期重跑。已入库的日期直接跳过。若只有 Pages 发布失败，可单独重跑 Publish GitHub Pages。
 - 每日雷达保留原本独立的订阅源刷新。前沿候选与九篇正式解读分开计数，已入库的原帖按编号合并为一个关系图节点。
