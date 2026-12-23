@@ -8,6 +8,7 @@
 
 | 功能 | 使用方式 |
 |---|---|
+| [行业趋势与预演](https://noblegasesgoo.github.io/report-review/trends/) | 按年、季度或月比较六个方向的样本占比，追溯具体材料。用已发布的实验数据调整假设，预演未来 6、12 或 24 个月。 |
 | [每日九篇](https://noblegasesgoo.github.io/report-review/daily/) | 按北京时间收录日期浏览 3 条热门推文、3 篇论文、3 份技术报告，逐篇查看证据、交互实验与关联阅读。详见[收录和定时发布说明](DAILY.md)。 |
 | [大语言模型发展史](https://noblegasesgoo.github.io/report-review/history/) | 按时期、研究方向和资料类型浏览逐篇交互解读，动手做实验、核对原文和对比相关研究。可下载 [CSV 目录](https://noblegasesgoo.github.io/report-review/history/sources.csv) 或 [JSON 与关联记录](https://noblegasesgoo.github.io/report-review/history/sources.json)。 |
 | [关联路径](https://noblegasesgoo.github.io/report-review/explore/) | 从解读或收藏里选两篇，找到步数最少的标注路径。点选中间节点可以绕过这篇，再看其他走法。支持分享链接和导出 Markdown 阅读清单。 |

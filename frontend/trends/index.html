@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行业趋势与预演 · 报告解读</title>
+<meta name="description" content="从论文、技术报告与 X 原帖追溯六个 AI 研究方向的变化，再用公开实验数据预演行业应用场景。">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="trends.css">
+<script defer src="../assets/site.js"></script>
+<script defer src="data.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="scenarios.js"></script>
+<script defer src="trends.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <div class="mast">
+    <div><h1>行业趋势与预演</h1><p id="coverage"></p></div>
+    <nav aria-label="本页导航"><a href="#simulation">进入行业预演 ↓</a><a href="#method">统计方法</a></nav>
+  </div>
+  <noscript>打开 JavaScript 即可使用趋势图和预演工具。也可浏览<a href="../daily/index.html">每日九篇</a>。</noscript>
+  <section class="atlas" aria-label="研究方向占比" id="trends">
+    <div class="chart">
+      <div class="bar">
+        <h2>研究重心的变化</h2>
+        <div class="tools">
+          <select id="scope" aria-label="统计来源">
+            <option value="all">全部解读</option><option value="research">论文和技术报告</option>
+            <option value="papers">只看论文</option>
+            <option value="reports">只看技术报告</option><option value="x">只看 X 原帖</option>
+            <option value="posts">只看技术博文</option><option value="expanded">解读和雷达候选</option>
+          </select>
+          <div class="segment" id="scale" role="group" aria-label="时间粒度">
+            <button data-scale="1">年</button><button data-scale="4">季</button><button data-scale="12">月</button>
+          </div>
+        </div>
+      </div>
+      <div class="key"><span>气泡面积代表当期占比，数字为篇数。</span>
+        <div><button id="prev" aria-label="更早六期">‹</button><button id="today">最近六期</button><button id="next" aria-label="更近六期">›</button></div>
+      </div>
+      <div id="matrix"></div>
+      <p class="footnote" id="sample"></p>
+    </div>
+    <aside class="insight">
+      <div aria-live="polite" id="detail"></div>
+      <div class="links"><a href="#sources" id="inspect">查看资料</a><a href="#simulation">预演这一方向 ↓</a></div>
+    </aside>
+  </section>
+  <section id="signal" aria-label="本期讨论焦点" hidden></section>
+  <section id="simulation" aria-labelledby="sim-heading">
+    <div class="bar"><h2 id="sim-heading">行业预演</h2>
+      <select id="topic" aria-label="选择预演方向"></select>
+    </div>
+    <div class="case">
+      <div class="story">
+        <h3 id="headline"></h3>
+        <div id="evidence"></div>
+      </div>
+      <div class="simulator">
+        <div class="plot">
+          <h3 id="question"></h3>
+          <p id="intro"></p>
+          <div class="bar legend"><div id="legend"></div><span id="unit"></span></div>
+          <figure id="curves" aria-label="情景曲线"></figure>
+          <div class="scrub"><label for="cursor">查看月份</label><input id="cursor" type="range" min="0"><output for="cursor" id="month"></output></div>
+          <div id="reading" aria-live="polite"></div>
+        </div>
+        <div class="inputs">
+          <div class="bar"><h4>预演假设</h4><button id="reset">恢复默认</button></div>
+          <div id="horizon" class="segment" role="group" aria-label="预演时长">
+            <button data-months="6">6 个月</button><button data-months="12">12 个月</button><button data-months="24">24 个月</button>
+          </div>
+          <div id="sliders"></div>
+          <p>曲线按假设计算，不代表真实预测或发生概率。</p>
+        </div>
+      </div>
+      <div class="verdict" aria-live="polite"><strong id="result"></strong><p id="interpretation"></p></div>
+      <div class="watch"><b>下一步观察</b><p id="watch"></p></div>
+      <details><summary>计算方法与逐月数值</summary><p id="formula"></p><div id="table"></div></details>
+    </div>
+  </section>
+  <section id="sources">
+    <div class="bar"><h2>追溯趋势依据</h2><a href="#trends">返回趋势图 ↑</a></div>
+    <p id="list-info"></p>
+    <button id="clear" hidden>取消线索筛选</button>
+    <ol id="items"></ol>
+    <button id="more">显示更多</button>
+  </section>
+  <section id="method">
+    <h2>统计方法</h2>
+    <p>每次构建从公开解读提取原文日期、方向与标签。按原文链接、arXiv 编号或 X 帖子编号去重，同源优先保留正式解读。可选择加入前沿雷达的候选，候选按雷达记录的日期归期。来源只精确到年份的条目仅参加年度统计。</p>
+    <p>每份材料先按方向，再按标签归入一个主题。占比为该主题篇数除以同一期、同一来源范围内可归类的总篇数。未分类材料不进入分母。空白期缺少样本，不能当作关注度为零。</p>
+    <p>讨论焦点按标题和标签中的关键词分组，列出所选方向内至少有两篇资料的高频线索。同一篇可命中多个线索。上期指相邻的自然年、季度或月份，最近一期可能尚未结束。</p>
+    <p>选题、发布时间和每日固定配额都会改变样本构成。这张图只反映本站资料的主题分布，无法据此估算市场份额或投资规模。预演使用各方向列明的研究案例，切换时期只改变趋势样本，不会将历史占比外推到未来。</p>
+    <a href="../daily/index.html">查看每日九篇</a> · <a href="../radar/index.html">浏览前沿雷达</a>
+  </section>
+</main>
+</body>
+</html>

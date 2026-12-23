@@ -24,7 +24,7 @@
 #rr-subscribe div { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:16px; color:#245bef }
 #rr-subscribe div button { color:white; background:#245bef; padding:9px 15px; border-radius:9px }
 #rr-subscribe small { display:block; min-height:20px; color:#51607a; margin-top:8px }
-@media(max-width:1080px) {
+@media(max-width:1160px) {
   #site-header .rr-header { min-height:61px }
   #site-header .rr-menu { display:flex; padding:5px }
   #site-header .rr-nav { display:none; position:absolute; inset:100% 0 auto; box-shadow:0 10px 18px #19366a16; border:1px solid #e0e8f8; background:white; padding:14px 4%; white-space:normal }

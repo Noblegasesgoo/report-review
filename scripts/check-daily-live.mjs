@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {setTimeout as delay} from 'node:timers/promises'
 import {daily} from './daily.mjs'
+import {checkTrendIssue} from './trends.mjs'
 
 const day=process.argv[2]
 const rows=daily.filter(row=>row.issue===day)
@@ -12,7 +13,8 @@ async function read(path){
   return res.text()
 }
 async function verify(){
-  const html=await read('daily/')
+  const [html,trendIndex]=await Promise.all([read('daily/'),read('trends/data.js')])
+  checkTrendIssue(trendIndex,day,rows)
   const section=html.split(`<section id="d${day}">`)[1]?.split('</section>')[0]
   assert(section,'公开目录尚未包含 '+day)
   assert.equal((section.match(/<article>/g)||[]).length,9,'公开目录应有 9 条')
@@ -27,7 +29,7 @@ async function verify(){
 for(let attempt=1;attempt<=6;attempt++){
   try{
     await verify()
-    console.log(day+' 已上线，三类各 3 篇，9 个解读页面及交互实验可访问。')
+    console.log(day+' 已上线，三类各 3 篇，9 个解读页面及交互实验可访问，趋势索引已同步。')
     break
   }catch(error){
     if(attempt===6)throw error

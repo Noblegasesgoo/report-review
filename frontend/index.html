@@ -55,6 +55,10 @@
   .daily-link time,.daily-link span {color:#435b80}
   .daily-link b {margin-left:auto}
   .daily-link:hover b {text-decoration:underline}
+  .editions{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+  .editions .outlook{background:#e0f4f1;color:#096b65}
+  @media(max-width:1120px){.editions .daily-link span{display:none}}
+  @media(max-width:660px){.editions{grid-template-columns:1fr;gap:0}.editions .outlook{margin-top:8px}}
   @media(max-width:600px){.daily-link{font-size:13px;gap:7px;padding:10px 12px}.daily-link span{display:none}}
   @media(max-width:1020px){.discover{grid-template-columns:1fr 1fr}}
   @media(max-width:550px){
@@ -336,7 +340,10 @@
       <a class="indigo" href="explore/index.html?view=replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v5h5M3 11a9 9 0 1 1 2 7M12 7v5l4 2"/></svg><div><b>年代回放</b><span>按年份看研究如何演进 →</span></div></a>
       <a class="amber" href="explore/index.html?view=challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg><div><b>实验挑战</b><span>每日三题，先猜再试 →</span></div></a>
     </nav>
-    <!-- daily -->
+    <div class="editions">
+      <!-- daily -->
+      <a class="daily-link outlook" href="trends/index.html"><strong>行业趋势与预演</strong><span>追溯研究依据，调整情景假设</span><b>探索趋势 →</b></a>
+    </div>
     <div class="filters">
       <div class="tabs" role="group" aria-label="内容类型">
         <button data-type="" aria-pressed="true">全部<span></span></button>

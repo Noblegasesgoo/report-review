@@ -7,6 +7,7 @@ import { challenges } from './challenges.mjs'
 import { feed } from './feed.mjs'
 import { getHistory, historyPage, historyCSV } from './history.mjs'
 import { dailyPage, readDaily } from './daily.mjs'
+import { trendData } from './trends.mjs'
 
 const project=fileURLToPath(new URL('../',import.meta.url))
 const {validate}=globalThis.ArchiveModel
@@ -106,6 +107,8 @@ export function stage(root=project,state=publicArchive(root)){
     writeFileSync(timeline,historyPage(read(timeline),history,{articles,relations}))
     writeFileSync(join(target,'assets/history.js'),'window.HISTORY_INDEX = '+json(history)+';\n')
     const latest=issues.at(-1)?.issue
+    const radar=JSON.parse(read(join(target,'radar/data.js')).slice('window.RADAR = '.length,-2))
+    writeFileSync(join(target,'trends/data.js'),'window.TREND_DATA = '+json(trendData(reviews,radar.items,latest))+';\n')
     const dailyLink=latest?`<a class="daily-link" href="daily/index.html"><strong>每日九篇</strong><time>${latest}</time><span>热门推文、论文、技术报告各 3 篇</span><b>阅读本期 →</b></a>`:''
     writeFileSync(join(target,'index.html'),home.replaceAll('%%HISTORY%%',String(history.nodes.length)).replace('<!-- daily -->',dailyLink).replace('<!-- catalog -->',()=>cards.map(card).join('\n')))
     writeFileSync(join(target,'assets/catalog.js'),'window.REVIEWS = '+json(reviews)+';\nwindow.ARCHIVE_RELATIONS = '+json(relations)+';\n')
