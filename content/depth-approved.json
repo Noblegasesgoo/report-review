@@ -1,0 +1,7 @@
+{
+  "passed": {
+    "history/claude-56-system-card": "89b6dc500a3258569555317517a88eb4d206dd9a",
+    "history/hidden-positives": "a0bc8d5e79c46dde668af87ea9186f80e7cf11b4",
+    "history/epoch-output-similarity": "385fec5dcf5c8b91c156984ff651fdd9b3c855ca"
+  }
+}
