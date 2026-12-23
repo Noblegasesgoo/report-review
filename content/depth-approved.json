@@ -2,6 +2,9 @@
   "passed": {
     "history/claude-56-system-card": "89b6dc500a3258569555317517a88eb4d206dd9a",
     "history/hidden-positives": "a0bc8d5e79c46dde668af87ea9186f80e7cf11b4",
-    "history/epoch-output-similarity": "385fec5dcf5c8b91c156984ff651fdd9b3c855ca"
+    "history/epoch-output-similarity": "385fec5dcf5c8b91c156984ff651fdd9b3c855ca",
+    "history/claude-code-living-artifacts": "8355d720badd525eb073bde4cd49a6ea20d9c279",
+    "history/claude-code-midtask-messages": "392a3c022692ea8c47d7b605c756c4d101403f81",
+    "history/web2longtraj": "1da1ebc10436746509fc5d0f11c0b81a55707ceb"
   }
 }
