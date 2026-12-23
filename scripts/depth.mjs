@@ -10,6 +10,15 @@ const han=s=>(s.match(/\p{Script=Han}/gu)||[]).length
 const canonical=s=>s.normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'')
 const only=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>keys.includes(k))
 const validId=/^(history|reports|papers|x|news|posts)\/[a-z0-9][a-z0-9_-]*$/
+function validVisual(v){
+  if(!only(v,['type','names','rows','label','unit'])||!['overlap','mix','growth'].includes(v.type))return false
+  if(!Array.isArray(v.names)||v.names.length!==2||!v.names.every(filled)||new Set(v.names).size!==2)return false
+  if(!Array.isArray(v.rows)||v.rows.length!==2||!v.rows.every(Array.isArray))return false
+  if(v.type==='overlap')return v.rows[0].length>=3&&v.rows[0].length<=8&&
+    v.rows[0].length===v.rows[1].length&&v.rows.flat().every(n=>n===0||n===1)
+  return filled(v.label)&&filled(v.unit)&&v.rows.every(row=>row.length===2)&&
+    v.rows.flat().every(n=>Number.isFinite(n)&&n>=0&&n<1e8)&&v.rows.flat().some(n=>n>0)
+}
 export function depthPath(id){
   assert(validId.test(id),'无效的文章编号')
   return 'content/depth/'+id+'.json'
@@ -33,7 +42,8 @@ export function validateDepth(article,doc,seen=new Map()){
     check(only(chapter,['title','parts'])&&Array.isArray(chapter.parts)&&chapter.parts.length,'章节缺少小节')
     add(titles,chapter.title,'章标题为空或重复')
     for(const part of chapter.parts){
-      check(only(part,['title','body','url','where','demo','formula']),'小节字段错误')
+      check(only(part,['title','body','url','where','demo','formula','visual']),'小节字段错误')
+      if(part.visual!==undefined)check(validVisual(part.visual),'图解参数无效')
       if(part.formula!==undefined)check(filled(part.formula),'缺少算式')
       const {title,body,url,where,demo}=part
       add(labels,title,'小节标题为空或重复')

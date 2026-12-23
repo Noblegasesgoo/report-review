@@ -27,5 +27,13 @@
   <nav aria-label="按收录日期浏览"><!-- dates --></nav>
   <!-- issues -->
 </main>
+<script>
+  function openReadingList(){
+    const list=document.getElementById('long-reads')
+    if(list&&location.hash==='#long-reads')list.open=true
+  }
+  window.addEventListener('hashchange',openReadingList)
+  openReadingList()
+</script>
 </body>
 </html>

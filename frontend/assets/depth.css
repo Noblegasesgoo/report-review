@@ -1,6 +1,7 @@
 .dp,.dp *{box-sizing:border-box}
 .dp{max-width:920px;margin:22px auto;text-align:left;color:#142c50;font:17px/1.96 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
-.dp,.dp-chapter{scroll-margin-top:105px}
+.dp,.dp-chapter,.dp-figure{scroll-margin-top:105px}
+.dp .dp-jumps{border-top:1px solid #e5ecf6;padding-top:12px;margin-top:1px;font-size:15px;font-weight:600}
 .dp [hidden]{display:none!important}
 .dp a,.dp-jump{color:#134dbd;text-decoration:none}
 .dp a:hover,.dp-jump:hover{text-decoration:underline;text-underline-offset:4px}
@@ -30,7 +31,24 @@
 .dp .dp-measure{display:flex;gap:10px;align-items:center;padding:10px 0;color:#146355;font-size:14px;font-variant-numeric:tabular-nums}
 .dp .dp-measure>div{min-width:50px;flex:1;background:#d6eee9;height:12px;border-radius:6px;overflow:hidden}
 .dp .dp-measure i{height:100%;display:block;background:#078979}
+.dp .dp-figure{padding:clamp(12px,2.2vw,26px);background:white;border:1px solid #c9dbed;border-radius:16px;margin:20px 0}
+.dp .dp-figure p,.dp .dp-figure label{font-size:15px;line-height:1.65}
+.dp .dp-figure .dp-result{background:#eff8f6;border-radius:8px;padding:10px 14px;color:#0d574c;font-variant-numeric:tabular-nums}
+.dp .dp-figure button{all:unset;box-sizing:border-box;cursor:pointer;color:#1956bf;font:600 14px/1.6 system-ui,sans-serif;margin-right:20px;min-height:36px}
+.dp .dp-figure button:focus-visible{outline:3px solid #078979;outline-offset:2px}
+.dp .dp-grid{display:grid;grid-template-columns:minmax(44px,2fr) repeat(var(--tests),minmax(0,1fr));gap:4px;text-align:center;font-size:14px;align-items:center}
+.dp .dp-grid button{background:#eff2f7;color:#697797;min-width:0;margin:0;text-align:center;border-radius:6px;font-size:18px}
+.dp .dp-grid button[aria-pressed=true]{color:white;background:#1f5acd}
+.dp .dp-grid b{color:#214367;line-height:1.4;padding:7px 0}
+.dp .dp-grid b.dp-union{color:#076859}
+.dp .dp-figure svg{display:block;width:100%;max-width:620px;position:static;margin:12px auto;font:14px system-ui,sans-serif;fill:#435974}
+.dp .dp-figure input{display:block;width:100%;accent-color:#1759ce;cursor:pointer;margin:10px 0;min-height:24px}
+.dp .dp-curves{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:15px;line-height:1.6;color:#1c58c7}
+.dp .dp-curves b::before{content:"";display:inline-block;width:20px;border-top:3px solid;margin:0 7px 4px 0}
+.dp .dp-curves b+b{color:#087568}
+.dp .dp-curves b+b::before{border-top-style:dashed}
 @media(max-width:690px){
+ .dp .dp-figure svg{font-size:18px}
  .dp{font-size:16px}.dp .dp-links{grid-template-columns:1fr}.dp .dp-links a{font-size:14px}
  .dp-chapter,.dp-toc{padding:18px 15px}.dp .dp-step{padding:10px 12px;font-size:15px}
  .dp .dp-pick button{padding:8px 10px}

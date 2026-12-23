@@ -53,6 +53,8 @@ test('按小节正文计字，缺少图表、实质内容、出处、独立推�
   bad(p=>p.url='javascript:alert(1)',/HTTPS/)
   bad(p=>p.where='',/定位/)
   bad(p=>p.demo.chart.values[1]=-1,/非负值/)
+  bad(p=>p.visual={type:'mix',names:['A','B'],rows:[[1,-3],[2,3]],unit:'分',label:'权重'},/图解/)
+  bad(p=>p.visual={type:'overlap',names:['A','B'],rows:[[1,0,1],[1,1]]},/图解/)
   bad(p=>p.demo.steps[0]=p.demo.steps[2],/重复/)
   bad(p=>delete p.demo,/6 组/)
   bad((_,d)=>d.chapters.pop(),/10 章/)
