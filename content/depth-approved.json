@@ -5,6 +5,9 @@
     "history/epoch-output-similarity": "385fec5dcf5c8b91c156984ff651fdd9b3c855ca",
     "history/claude-code-living-artifacts": "8355d720badd525eb073bde4cd49a6ea20d9c279",
     "history/claude-code-midtask-messages": "392a3c022692ea8c47d7b605c756c4d101403f81",
-    "history/web2longtraj": "1da1ebc10436746509fc5d0f11c0b81a55707ceb"
+    "history/web2longtraj": "1da1ebc10436746509fc5d0f11c0b81a55707ceb",
+    "history/anthropic-alignment-evals": "a228b8792c516598d224a41cd3b22ffcefe46cc8",
+    "history/anthropic-alignment-interventions": "f7c4a9cb1b0739a0859346e8517ac043cb9c0dbe",
+    "history/gpt-ada-oeci": "b2e4e4655f26817fccbc33bd9cea6bc50c71e378"
   }
 }
