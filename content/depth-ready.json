@@ -1,5 +1,5 @@
 [
-  "history/claude-code-living-artifacts",
-  "history/claude-code-midtask-messages",
-  "history/web2longtraj"
+  "history/anthropic-alignment-evals",
+  "history/anthropic-alignment-interventions",
+  "history/gpt-ada-oeci"
 ]
