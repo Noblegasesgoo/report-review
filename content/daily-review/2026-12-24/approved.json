@@ -1,0 +1,69 @@
+{
+  "day": "2026-12-24",
+  "issueBlob": "754927fcbe663bcfdd4ea09b5285a8c51bdcbdbf",
+  "passed": {
+    "history/antigravity-remote-execution": {
+      "blob": "3c6a5a8891bd625030cdafe5a97380ea684ebe89",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/claude-managed-agents-data-path": {
+      "blob": "08ecbb92fca0af23e9ef3c99f7c234e514dd2e5f",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/exa-atlas-search-rows": {
+      "blob": "e0a761cf4fd9c8503ed5cf09de7b621cefa8ac8e",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/omegaloop": {
+      "blob": "a0fd9ecc44a5b694016d1d44b8f5665709b5b583",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/stridekv": {
+      "blob": "4cf0da1e709258a89e098133af91f93e40b7bc3a",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/seed-noise-pretraining": {
+      "blob": "8ac90f53563337dc9a23ae44767df3e0587e7011",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/lfm3-dflash2-edge": {
+      "blob": "315a3cfb6d4fb4b6194f08008357181b3ee4c7a6",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/nemotron-arabic-prompt": {
+      "blob": "e9f74b24e4c40acb711dae8cccb72ec53cb16100",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/qwen4-pi-effort": {
+      "blob": "ec63394e54b4d68cd703bcb7f9db89b95d140a34",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    }
+  }
+}
