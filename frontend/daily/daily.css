@@ -25,4 +25,12 @@ article h3{font-size:20px;line-height:1.5;margin:7px 0}
 article small{font-weight:600;color:var(--color)}
 article p{font-size:15px;margin-bottom:14px}
 .source{display:block;border-top:1px solid #e9eef7;padding-top:12px;line-height:1.6}
+#long-reads{margin:22px 0 12px;background:white;border:1px solid #d9e5f5;border-radius:14px;padding:15px 20px;scroll-margin-top:24px}
+#long-reads summary{cursor:pointer;font-weight:600;color:#12376a}
+#long-reads summary span{font-weight:450;font-size:14px;color:#475c76;margin-left:10px}
+#long-reads p{font-size:14px;margin:12px 0}
+#long-reads ol{padding-left:24px;margin:12px 0 4px;max-height:52vh;overflow:auto}
+#long-reads li{font-size:15px;padding:6px 0}
+#long-reads small{display:block;color:#45607e;font-size:13px}
+.long-link{display:inline-block;color:#076c62;font-size:14px;margin:0 0 12px;font-weight:550}
 @media(max-width:820px){main{margin-top:24px}.columns{grid-template-columns:1fr}.intro svg{display:none}article{padding:17px}}

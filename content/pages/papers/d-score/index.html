@@ -74,6 +74,11 @@
   table.tbl td{padding:10px 12px;border-bottom:1px solid var(--line)}
   table.tbl tr:last-child td{border-bottom:none}
   table.tbl tr:nth-child(even) td{background:#f7faff}
+  @media(max-width:760px){
+    table.tbl{display:block;overflow-x:auto}
+    .grid2{grid-template-columns:minmax(0,1fr)}
+    a.src{white-space:normal;overflow-wrap:anywhere}
+  }
   .hl{color:var(--blue-d);font-weight:700}
 
   /* ===== 公式（纯 HTML/CSS，无 MathJax）===== */

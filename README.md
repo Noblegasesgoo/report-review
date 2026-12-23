@@ -8,6 +8,7 @@
 
 | 功能 | 使用方式 |
 |---|---|
+| [全站深读目录](https://noblegasesgoo.github.io/report-review/daily/#long-reads) | 以 Kimi K3 为参照，逐章读原理与工程取舍，按小节查证原文并试算参数变化。可查[长文格式与存量补写进度](DEPTH.md)。 |
 | [行业趋势与预演](https://noblegasesgoo.github.io/report-review/trends/) | 按年、季度或月比较六个方向的样本占比，追溯具体材料。用已发布的实验数据调整假设，预演未来 6、12 或 24 个月。 |
 | [每日九篇](https://noblegasesgoo.github.io/report-review/daily/) | 按北京时间收录日期浏览 3 条热门推文、3 篇论文、3 份技术报告，逐篇查看证据、交互实验与关联阅读。详见[收录和定时发布说明](DAILY.md)。 |
 | [大语言模型发展史](https://noblegasesgoo.github.io/report-review/history/) | 按时期、研究方向和资料类型浏览逐篇交互解读，动手做实验、核对原文和对比相关研究。可下载 [CSV 目录](https://noblegasesgoo.github.io/report-review/history/sources.csv) 或 [JSON 与关联记录](https://noblegasesgoo.github.io/report-review/history/sources.json)。 |

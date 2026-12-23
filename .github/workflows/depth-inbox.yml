@@ -1,0 +1,13 @@
+name: Long reads received
+on:
+  push:
+    branches: [codex/depth-inbox]
+    paths: ['content/depth-ready.json']
+
+permissions: {}
+jobs:
+  received:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "The main branch will validate the reading list."

@@ -8,6 +8,8 @@ import { feed } from './feed.mjs'
 import { getHistory, historyPage, historyCSV } from './history.mjs'
 import { dailyPage, readDaily } from './daily.mjs'
 import { trendData } from './trends.mjs'
+import { loadDepth } from './depth.mjs'
+import { withDepth } from './depth-page.mjs'
 
 const project=fileURLToPath(new URL('../',import.meta.url))
 const {validate}=globalThis.ArchiveModel
@@ -75,18 +77,20 @@ export function stage(root=project,state=publicArchive(root)){
     cpSync(join(root,'frontend'),target,{recursive:true,filter:file=>!file.split('/').at(-1).startsWith('.')})
     const home=read(join(target,'index.html'))
     if(!home.includes('<!-- catalog -->')) throw Error('缺少目录模板')
-    for(const a of state.articles){
-      if(!home.includes('id="art-'+a.art+'"')) throw Error('封面缺失 '+a.id)
-      mkdirSync(join(target,a.id),{recursive:true})
-      writeFileSync(join(target,a.id,'index.html'),render(a,root))
-    }
     const {articles,relations}=catalog(state)
     const issues=readDaily(root)
     const history=getHistory(root,{articles,relations},issues)
+    const {documents,index:depthIndex}=loadDepth(root,[...articles,...history.nodes])
+    writeFileSync(join(target,'daily/depth.json'),json(depthIndex)+'\n')
+    for(const a of state.articles){
+      if(!home.includes('id="art-'+a.art+'"')) throw Error('封面缺失 '+a.id)
+      mkdirSync(join(target,a.id),{recursive:true})
+      writeFileSync(join(target,a.id,'index.html'),withDepth(render(a,root),documents.get(a.id)))
+    }
     const guides=readGuides(root,history.nodes,issues)
     for(const {id,body} of guidePages(guides,articles,history.relations)){
       mkdirSync(join(target,id),{recursive:true})
-      writeFileSync(join(target,id,'index.html'),body)
+      writeFileSync(join(target,id,'index.html'),withDepth(body,documents.get(id),true))
     }
     writeFileSync(join(target,'explore/tasks.js'),'window.CHALLENGES = '+JSON.stringify(challenges(guides)).replaceAll('<','\\u003c')+';\n')
     const byId=new Map(guides.map(({article})=>[article.id,article]))
@@ -97,9 +101,13 @@ export function stage(root=project,state=publicArchive(root)){
     }
     const cards=[...state.articles,...byId.values()].sort((a,b)=>b.date.localeCompare(a.date))
     const reviews=catalog({articles:cards,relations}).articles
+    for(const a of reviews)if(documents.has(a.id)){
+      a.deep='deep-reading'
+      a.depth=documents.get(a.id).stats
+    }
     const timeline=join(target,'history/index.html')
     const digest=join(target,'daily/index.html')
-    writeFileSync(digest,dailyPage(read(digest),history.nodes))
+    writeFileSync(digest,dailyPage(read(digest),history.nodes,reviews,depthIndex.pending.length))
     const index=cards.map(a=>({id:a.id,title:a.original||a.title,source:a.source,date:a.date}))
     writeFileSync(join(target,'daily/sources.json'),json(index)+'\n')
     writeFileSync(join(target,'history/sources.csv'),historyCSV(history))

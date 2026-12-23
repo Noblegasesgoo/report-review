@@ -1,0 +1,88 @@
+name: Publish long reads
+on:
+  workflow_run:
+    workflows: ['Long reads received']
+    branches: [codex/depth-inbox]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: daily-radar
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: >-
+      github.ref == 'refs/heads/main' && github.repository == 'Noblegasesgoo/report-review' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.push.outputs.revision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Validate up to three JSON documents at the exact inbox commit
+        id: docs
+        env:
+          RECEIVED: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref="${RECEIVED:-$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/codex/depth-inbox" --jq .object.sha)}"
+          node scripts/import-depth.mjs backfill "$ref"
+      - name: Build and test before publishing
+        if: steps.docs.outputs.added != '0'
+        run: npm test
+      - name: Commit the verified articles
+        if: steps.docs.outputs.added != '0'
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- content/depth
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish reviewed long reads"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: import
+    if: needs.import.outputs.revision != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.import.outputs.revision }}
+  verify:
+    needs: [import, publish]
+    if: needs.publish.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.import.outputs.revision }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node scripts/check-depth-live.mjs $(git diff --name-only HEAD^ HEAD -- content/depth)

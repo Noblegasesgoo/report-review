@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {setTimeout as delay} from 'node:timers/promises'
 import {daily} from './daily.mjs'
 import {checkTrendIssue} from './trends.mjs'
+import {firstRequiredIssue} from './depth.mjs'
 
 const day=process.argv[2]
 const rows=daily.filter(row=>row.issue===day)
@@ -21,6 +22,7 @@ async function verify(){
   for(const row of rows)assert(section.includes(`href="../history/${row.slug}/index.html"`),row.slug+' 未进入当期目录')
   await Promise.all(rows.map(async row=>{
     const page=await read('history/'+row.slug+'/')
+    if(day>=firstRequiredIssue)assert(Number(page.match(/data-depth="(\d+)"/)?.[1])>=7200,row.slug+' 缺少长文')
     assert(page.includes(`href="../../daily/index.html#d${day}"`),row.slug+' 收录日期不符')
     for(const id of ['method','experiment','evidence','limits','related','dial'])
       assert(page.includes(`id="${id}"`),row.slug+' 缺少 '+id)

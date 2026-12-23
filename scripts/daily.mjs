@@ -90,18 +90,30 @@ export function readDaily(project=root){
 export const daily=readDaily()
 
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-export function dailyPage(template,nodes){
+export function dailyPage(template,nodes,reviews=[],pending=0){
+  const articles=new Map(reviews.map(r=>[r.id,r]))
+  const full=reviews.filter(r=>r.depth||r.id==='reports/kimi-k3')
+  const library=full.length?`<details id="long-reads">
+    <summary>全站深读目录 · ${full.length} 篇<span>${pending?'另有 '+pending+' 篇待补写':'全部完成'}</span></summary>
+    <p>以 Kimi K3 的讲解深度为参照。新长文从基础概念讲到复现与反例，每节附出处。字数仅统计小节正文中的汉字。</p>
+    <ol>${full.map(({href,title,depth})=>`<li><a href="../${href}">${esc(title)}</a><small>${depth?
+      depth.chapters+' 章 · '+depth.parts+' 节 · '+depth.han+' 字 · '+depth.demos+' 组推演':'原版示例 · 10 章'}</small></li>`).join('')}</ol>
+  </details>`:''
   const groups=Map.groupBy(nodes.filter(n=>n.issue),n=>n.issue)
   const days=[...groups.keys()].sort().reverse()
   function card(n){
     const note=n.snapshot?n.snapshot.views.toLocaleString('zh-CN')+' 次浏览 · 快照':n.topic
+    const depth=articles.get(n.id)?.depth
     return `<article><small>${esc(note)}</small><h3><a href="../${n.reviewHref}">${esc(n.question)}</a></h3>
-      <p>${esc(n.summary)}</p><a class="source" href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${esc(n.title)} ↗</a></article>`
+      <p>${esc(n.summary)}</p>
+      ${depth?`<a class="long-link" href="../${n.reviewHref}#deep-reading">精读 ${depth.chapters} 章 · ${depth.demos} 组推演 →</a>`:''}
+      <a class="source" href="${esc(n.source)}" target="_blank" rel="noopener noreferrer">${esc(n.title)} ↗</a></article>`
   }
   const issues=days.map(day=>`<section id="d${day}"><h2><a href="#d${day}"><time>${day}</time></a> <span>收录 9 篇</span></h2>
     <div class="columns">${Object.entries(categories).map(([type,label])=>
       `<div class="${type}"><h3>${label}</h3>${groups.get(day).filter(n=>n.type===type).map(card).join('')}</div>`
     ).join('')}</div></section>`)
   return template.replace('<!-- issues -->',()=>issues.join('\n')||'<p>首期正在整理。</p>')
+    .replace('<!-- depth -->',()=>library)
     .replace('<!-- dates -->',()=>days.map(day=>`<a href="#d${day}">${day}</a>`).join(''))
 }
