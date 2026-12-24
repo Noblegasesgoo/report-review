@@ -3,12 +3,12 @@ window.RADAR = {
     "arxiv": {
       "name": "arXiv · 五个分类",
       "feed": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.CV+cs.RO+cs.LG",
-      "latest": "2026-12-23"
+      "latest": "2026-12-24"
     },
     "openai": {
       "name": "OpenAI 新闻",
       "feed": "https://openai.com/news/rss.xml",
-      "latest": "2026-12-22"
+      "latest": "2026-12-23"
     },
     "hf": {
       "name": "Hugging Face 博客",
@@ -18,7 +18,7 @@ window.RADAR = {
     "github": {
       "name": "X 推荐算法 · 项目更新",
       "feed": "https://github.com/xai-org/x-algorithm/commits/main.atom",
-      "latest": "2026-12-23"
+      "latest": "2026-12-24"
     },
     "xblog": {
       "name": "X 原帖 · 作者标注",
@@ -42,6 +42,230 @@ window.RADAR = {
     }
   },
   "items": [
+    {
+      "source": "arxiv",
+      "title": "EverMem: Online Updating and Evolving World States for Long Video Generation",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37775",
+      "topic": "视频生成",
+      "guide": "逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Reveal Policies in Diffusion Language Models",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37904",
+      "topic": "扩散模型",
+      "guide": "对比采样步数、噪声设置与生成质量，看看改进依赖训练过程还是采样策略。"
+    },
+    {
+      "source": "arxiv",
+      "title": "BayesianRAG: Community-Grounded Belief Propagation for Adaptive Multi-Hop Retrieval-Augmented Generation",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38516",
+      "topic": "检索增强生成",
+      "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
+    },
+    {
+      "source": "arxiv",
+      "title": "From Passive Phantoms to Sensorized Testbeds: Physical Simulators for Robot-Assisted Surgery",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37938",
+      "topic": "具身智能与机器人",
+      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Reading More from the Kept Tokens: Receiver-Side Adaptation for Visual Token Compression",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38367",
+      "topic": "高效推理与压缩",
+      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
+    },
+    {
+      "source": "arxiv",
+      "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37840",
+      "topic": "AI 安全与对齐",
+      "guide": "先找风险出现的条件，再看防护措施覆盖哪些场景，误判会带来什么代价。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38127",
+      "topic": "多模态大模型",
+      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Emergence of a minimal world model in model-free agents -- shaped by the body it helps regulate",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37772",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "arxiv",
+      "title": "SIRA: Visibility-Coupled Memory for Grounded Reasoning in Long-Term Indoor Video",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37863",
+      "topic": "推理与思维链",
+      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Anchor Frame Bridging for Coherent First-Last Frame Video Generation",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38254",
+      "topic": "视频生成",
+      "guide": "逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。"
+    },
+    {
+      "source": "arxiv",
+      "title": "RhythmFlow: Adaptive and Uncertainty-Aware Remote Photoplethysmography with Flow Matching",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38131",
+      "topic": "扩散模型",
+      "guide": "对比采样步数、噪声设置与生成质量，看看改进依赖训练过程还是采样策略。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Event-ReHead: Event-Aware Head Retrieval and Memory-Augmented Streaming Video Understanding",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38729",
+      "topic": "检索增强生成",
+      "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Learning Embodied Spatial Hearing in Physically Faithful Acoustic Worlds",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38003",
+      "topic": "具身智能与机器人",
+      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "PASTree: Pairwise-Scored Tree-Based Speculative Decoding for Block-Parallel Drafters",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38485",
+      "topic": "高效推理与压缩",
+      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
+    },
+    {
+      "source": "arxiv",
+      "title": "HausaPref: Toward LLM Alignment in Hausa with a Native-Speaker Preference Dataset",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37883",
+      "topic": "AI 安全与对齐",
+      "guide": "先找风险出现的条件，再看防护措施覆盖哪些场景，误判会带来什么代价。"
+    },
+    {
+      "source": "arxiv",
+      "title": "ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38133",
+      "topic": "多模态大模型",
+      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "arxiv",
+      "title": "From Olympiads to Word Problems: Exposing Reasoning Gaps in Large Language Models",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37882",
+      "topic": "推理与思维链",
+      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
+    },
+    {
+      "source": "arxiv",
+      "title": "MemReVeil: Agentic Predictive Multimodal Memory with Recursive Self-Improvement for Out-of-Sight Video Generation",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38307",
+      "topic": "视频生成",
+      "guide": "逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。"
+    },
+    {
+      "source": "arxiv",
+      "title": "AnticipSteer: Closed-Loop Anticipatory Steering of Motion Diffusion in Real Crowds",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38400",
+      "topic": "扩散模型",
+      "guide": "对比采样步数、噪声设置与生成质量，看看改进依赖训练过程还是采样策略。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Drift-Proof RAG: Contrastive Hypothesis and Debate for Robust Rare Disease Diagnosis",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.39138",
+      "topic": "检索增强生成",
+      "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Towards End-to-End Aerial Robotic Litter Collection",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38032",
+      "topic": "具身智能与机器人",
+      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "TRPQuant: Token Rearrangement and Channel Pruning for Quantizing Large Vision-Language Models",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38659",
+      "topic": "高效推理与压缩",
+      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Multimodal Context Understanding for Safe and Adaptive Autonomous Decision-Making",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37891",
+      "topic": "AI 安全与对齐",
+      "guide": "先找风险出现的条件，再看防护措施覆盖哪些场景，误判会带来什么代价。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Trust Me, I'm the Chief: Rank Overrides Relevant Expertise in VLMs on Brain MRI",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.38134",
+      "topic": "多模态大模型",
+      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Efficient Assertion Judgment Needs More than a Good Detector: A Measurement Audit of Budget-Constrained Agentic Verification",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37895",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
+      "source": "arxiv",
+      "title": "Spectral Latent World Models for Cadence-Flexible Planning",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37900",
+      "topic": "推理与思维链",
+      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
+    },
+    {
+      "source": "github",
+      "title": "Open-source X Recommendation Algorithm",
+      "date": "2026-12-24",
+      "url": "https://github.com/xai-org/x-algorithm/commit/303c941ad2758d42e51c1224782d25782e9dcdb6",
+      "topic": "推荐系统",
+      "guide": "打开提交差异，查看推荐管线中哪些文件发生变化。相同标题仅保留最近一次提交。"
+    },
     {
       "source": "arxiv",
       "title": "MemoryRoPE: Camera-Ray Rotary Position Embedding with Memory for View-Consistent Video Generation",
@@ -259,12 +483,20 @@ window.RADAR = {
       "guide": "从摘要找出研究问题与对照方法，再到实验部分核对证据和局限。"
     },
     {
-      "source": "github",
-      "title": "Open-source X Recommendation Algorithm",
+      "source": "openai",
+      "title": "Animating worlds",
       "date": "2026-12-23",
-      "url": "https://github.com/xai-org/x-algorithm/commit/7e15606a396122627075f34345461fa9090c8ac2",
-      "topic": "推荐系统",
-      "guide": "打开提交差异，查看推荐管线中哪些文件发生变化。相同标题仅保留最近一次提交。"
+      "url": "https://openai.com/index/animating-worlds",
+      "topic": "行业动态",
+      "guide": "先看发布方、适用对象和时间，再区分已经提供的功能和后续计划。"
+    },
+    {
+      "source": "openai",
+      "title": "A Sonnet for Another Machine",
+      "date": "2026-12-23",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "topic": "行业动态",
+      "guide": "先看发布方、适用对象和时间，再区分已经提供的功能和后续计划。"
     },
     {
       "source": "arxiv",
@@ -873,222 +1105,6 @@ window.RADAR = {
       "url": "https://arxiv.org/abs/2612.28091",
       "topic": "检索增强生成",
       "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
-    },
-    {
-      "source": "arxiv",
-      "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27334",
-      "topic": "具身智能与机器人",
-      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Predictable Output Harmonics When Key Quantization Breaks RoPE Shift Invariance",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27635",
-      "topic": "高效推理与压缩",
-      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Demo: Blocking Silent Safety Regressions in Prompt Optimization for Health AI",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27693",
-      "topic": "AI 安全与对齐",
-      "guide": "先找风险出现的条件，再看防护措施覆盖哪些场景，误判会带来什么代价。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Beyond Object-Centric Explanations: A Mechanistic View of Spatial Reasoning in Vision-Language Models",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27517",
-      "topic": "多模态大模型",
-      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
-    },
-    {
-      "source": "arxiv",
-      "title": "SAEarth: Interpreting Earth Embeddings with Sparse Representations and LLM Agents",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27330",
-      "topic": "LLM 智能体",
-      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
-    },
-    {
-      "source": "arxiv",
-      "title": "LeShell: Planning on the Gaussian Shell of LeWorldModel",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27309",
-      "topic": "推理与思维链",
-      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
-    },
-    {
-      "source": "arxiv",
-      "title": "GenLoop: Adaptive Looped Diffusion Transformer for Video Generation",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.28061",
-      "topic": "视频生成",
-      "guide": "逐帧看画面质量，再观察人物、物体和镜头运动能否在长时间内保持一致。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Phase-MoE: A Co-Design to Bound the Expert Explosion in Block Diffusion Language Models",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27657",
-      "topic": "扩散模型",
-      "guide": "对比采样步数、噪声设置与生成质量，看看改进依赖训练过程还是采样策略。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.28115",
-      "topic": "检索增强生成",
-      "guide": "先检查检索能否找到证据，再看生成的回答能否忠实引用证据。"
-    },
-    {
-      "source": "arxiv",
-      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27404",
-      "topic": "具身智能与机器人",
-      "guide": "关注任务是在仿真还是真实环境中完成，换场景或物体之后成功率如何变化。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27765",
-      "topic": "高效推理与压缩",
-      "guide": "在相同硬件与批量下对照速度、显存和精度，看看加速需要牺牲什么。"
-    },
-    {
-      "source": "arxiv",
-      "title": "NebulaGuard: A Unified Content-Safety and Action-Risk Guardrail for Mobile GUI Agents",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27884",
-      "topic": "AI 安全与对齐",
-      "guide": "先找风险出现的条件，再看防护措施覆盖哪些场景，误判会带来什么代价。"
-    },
-    {
-      "source": "arxiv",
-      "title": "SkipBand: Training VLMs on Questions That Are Hard, but Not Too Hard",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27653",
-      "topic": "多模态大模型",
-      "guide": "检查模型怎样关联不同模态的信息，缺少一种输入时表现会发生什么变化。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27408",
-      "topic": "LLM 智能体",
-      "guide": "诊断智能体如何区分过往经验与临床证据？关注记忆写入和纠错机制。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Evaluating Foundation Models and Language Reasoning over Explicit and Implicit Command Understanding for Indoor Navigation",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27440",
-      "topic": "推理与思维链",
-      "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
-    },
-    {
-      "source": "arxiv",
-      "title": "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27260",
-      "topic": "其他研究",
-      "guide": "药物警戒报告可能重复。重点看二次判定怎样平衡漏查与误删。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Reliable Activation Steering under Sampling",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27282",
-      "topic": "训练与推理",
-      "guide": "对比不同采样条件，观察调节模型内部激活值后，输出能否稳定地朝预期方向变化。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27331",
-      "topic": "评测",
-      "guide": "看 Agent Arena 如何随机分组，又用什么结果衡量智能体的表现。"
-    },
-    {
-      "source": "arxiv",
-      "title": "The Cost of Freezing the Logging Policy in Finite-Alphabet Policy Evaluation",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27533",
-      "topic": "评测",
-      "guide": "当收集数据的策略固定不变时，论文如何衡量由此产生的评估代价？"
-    },
-    {
-      "source": "arxiv",
-      "title": "acumen: optimizing package-specific agentic skills",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27552",
-      "topic": "LLM 智能体",
-      "guide": "聚焦具体软件包的技能如何优化？检查作者用哪些任务验证改进。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27557",
-      "topic": "推理与思维链",
-      "guide": "多智能体路径规划算法迁移到新的智能体模型时，哪些约束需要重新表达？"
-    },
-    {
-      "source": "arxiv",
-      "title": "From Claims to Context: Holistic Information Verification Requires Contextual Signals",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27575",
-      "topic": "知识与记忆",
-      "guide": "核实一条说法时，补充上下文会改变哪些判断？留意论文怎样构造对照。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Uncovering the Agentic Cost of Low-Rank Compression",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27611",
-      "topic": "LLM 智能体",
-      "guide": "模型经过低秩压缩后，哪些智能体任务最受影响？对照压缩比例和任务表现。"
-    },
-    {
-      "source": "arxiv",
-      "title": "MDOBench: A Coding Benchmark for Multidisciplinary Design Optimization",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27619",
-      "topic": "评测",
-      "guide": "多学科设计优化涉及哪些编程任务？看 MDOBench 怎样验证代码和优化结果。"
-    },
-    {
-      "source": "arxiv",
-      "title": "Governing an AI-Built Evaluation: A Controlled Study of the audit-xls Agent Skill",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27668",
-      "topic": "评测",
-      "guide": "当 AI 自己构建评测时，谁来检查评分标准？留意这项对照研究如何安排审核。"
-    },
-    {
-      "source": "arxiv",
-      "title": "PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27692",
-      "topic": "LLM 智能体",
-      "guide": "从任务特征到技能选择，PRISM-DS 如何让数据科学智能体利用先前经验？"
-    },
-    {
-      "source": "arxiv",
-      "title": "Inference Scaling",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27736",
-      "topic": "训练与推理",
-      "guide": "推理阶段多花的计算量用在哪里？对照任务难度、响应时间和性能变化。"
     },
     {
       "source": "hf",
