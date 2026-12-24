@@ -1173,6 +1173,24 @@ window.RADAR = {
       "review": "openai-codex-research-oversight"
     },
     {
+      "source": "x",
+      "title": "Google Antigravity 公布远程会话侧栏、网页语音与文件预览等五项更新",
+      "date": "2026-12-18",
+      "url": "https://x.com/antigravity/status/2133725794681725145",
+      "topic": "智能体远程执行",
+      "guide": "手机上看得到星图预览，合上正在排版的电脑后，余下的星图还会生成吗？把控制端、执行主机和输出文件分开追踪，试算一次断线会让哪一步晚交。",
+      "review": "antigravity-remote-execution"
+    },
+    {
+      "source": "x",
+      "title": "Claude Devs 解释自托管 Managed Agents 的会话、沙箱与推理分工",
+      "date": "2026-12-18",
+      "url": "https://x.com/ClaudeDevs/status/2134007389573517371",
+      "topic": "智能体基础设施",
+      "guide": "装订车间把一千二百行测量记录留在自有机器上，只想问哪些设备连续三本超差。顺着一条工具返回值去看，原表放在哪里、模型读到了什么、任务结束后还留下什么，是三个不同的问题。",
+      "review": "claude-managed-agents-data-path"
+    },
+    {
       "source": "hf",
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
       "date": "2026-12-17",
@@ -1264,6 +1282,15 @@ window.RADAR = {
       "topic": "工程",
       "guide": "一张图用完就能收起，评审队列明天还要打开。看看 Claude Code 团队怎样决定保留什么，再替一个两小时的评审班次安排刷新。",
       "review": "claude-code-living-artifacts"
+    },
+    {
+      "source": "x",
+      "title": "OpenAI Developers 介绍 Exa 插件和评估检索完整性的 ATLAS 基准",
+      "date": "2026-12-17",
+      "url": "https://x.com/OpenAIDevs/status/2133690825628688765",
+      "topic": "智能体检索评测",
+      "guide": "一张夜读场馆表，馆名全找对了，日期和席数各错一格。把错格移一移，看同样多的错误为何会改变可直接交付的名单，再试算下一轮搜索该补漏还是校对。",
+      "review": "exa-atlas-search-rows"
     },
     {
       "source": "hf",
