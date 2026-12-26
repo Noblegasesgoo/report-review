@@ -3,6 +3,7 @@ window.RADAR = {
     "arxiv": {
       "name": "arXiv · 五个分类",
       "feed": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.CV+cs.RO+cs.LG",
+      "stale": true,
       "latest": "2026-12-25"
     },
     "openai": {
