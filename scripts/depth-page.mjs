@@ -18,17 +18,17 @@ function experiment({title,steps,chart}){
       `<div class="dp-step"><strong>${esc(label)}</strong>${row(i)}<p>${esc(explain)}</p></div>`).join('')}</div>
   </div>`
 }
-function section(part,index){
+function section(part,index,id){
   const {title,body,where,url,demo,formula}=part
   const host=new URL(url).hostname.replace(/^www\./,'')
   return `<div class="dp-part"><h3>${esc(title)}</h3>
     ${body.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('\n')}
     ${formula?`<div class="dp-formula">${esc(formula)}</div>`:''}
-    ${part.visual?`<div class="dp-figure" id="figure-${index.replace('.','-')}" hidden data-figure="${esc(JSON.stringify(part.visual))}"></div>`:''}
+    ${part.visual?`<div class="dp-figure" id="figure-${index.replace('.','-')}" hidden data-figure="${esc(JSON.stringify({...part.visual,article:id}))}"></div>`:''}
     ${demo?experiment(demo):''}
     <a class="dp-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${index} · ${esc(host)} ↗　${esc(where)}</a></div>`
 }
-function longform({doc:{chapters},stats}){
+function longform({doc:{id,chapters},stats}){
   const diagrams=chapters.flatMap(({parts},i)=>parts.flatMap((p,j)=>p.visual?
     [`<a href="#figure-${number(i)}-${number(j)}">可调图解 · ${esc(p.title)} ↓</a>`]:[]))
   return `<div class="dp" id="deep-reading" data-depth="${stats.han}">
@@ -40,7 +40,7 @@ function longform({doc:{chapters},stats}){
     ${chapters.map(({title,parts},i)=>`<div class="dp-chapter" id="depth-${i+1}">
       <div class="dp-row"><span class="dp-kicker">第 ${number(i)} 章　/　${chapters.length}</span><a href="#deep-reading">回到导览 ↑</a></div>
       <h2>${esc(title)}</h2>
-      ${parts.map((part,j)=>section(part,number(i)+'.'+number(j))).join('\n')}
+      ${parts.map((part,j)=>section(part,number(i)+'.'+number(j),id)).join('\n')}
     </div>`).join('\n')}
   </div>`
 }
