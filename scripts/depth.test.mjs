@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {existsSync,mkdtempSync,readFileSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
+import {runInNewContext} from 'node:vm'
 import {depthPath,loadDepth,validateDepth} from './depth.mjs'
 import {withDepth} from './depth-page.mjs'
 import {importSet} from './import-depth.mjs'
@@ -89,4 +90,80 @@ test('缺稿阻止新日报，旧文可增量提交，一批最多三篇，整�
   assert.equal(run([article.id],()=>assert.fail('不应覆盖已发布稿件')).length,0)
   assert.equal(run([second.id],()=>document(42,second.id)).length,1)
   assert.equal(loadDepth(root,list).index.pending.length,0)
+})
+
+function renderFigure(slug,type){
+  const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')
+  const page=read('history/'+slug+'/index.html')
+  const figure=Array.from(page.matchAll(/data-figure="([^"]+)"/g),m=>m[1].replaceAll('&quot;','"'))
+    .find(s=>JSON.parse(s).type===type)
+  assert(figure,slug)
+  const nodes=[]
+  function createElement(tag){
+    const node={tag,style:{setProperty(){}},append(){},setAttribute(k,v){this[k]=v},
+      get valueAsNumber(){return Number(this.value)}}
+    nodes.push(node)
+    return node
+  }
+  const box={dataset:{figure},hidden:true,append(){}}
+  runInNewContext(read('assets/depth.js'),{document:{
+    createElement,createElementNS:(_,tag)=>createElement(tag),
+    querySelectorAll:selector=>selector==='.dp-figure'?[box]:[]
+  }})
+  assert.equal(box.hidden,false)
+  return {
+    text:()=>nodes.map(n=>n.textContent).join(' '),
+    buttons:nodes.filter(n=>n.tag==='button'),
+    input:nodes.find(n=>n.tag==='input')
+  }
+}
+
+test('七张矩阵按列的实际含义读数，点击和重置后同步更新',()=>{
+  for(const [slug,item,initial,cell,changed] of [
+    ['claude-rust-shadow-replay','工单',/新增匹配 1 张.*两次都不匹配 2 张/,2,/新增匹配 0 张/],
+    ['codex-approval-reviewer','审批卡',/纠正 1 张.*两版都判错 1 张/,4,/新增误判 1 张/],
+    ['rsibench-harness','错表',/2 \+ 3 − 1 = 4 份.*漏检 0 份/,6,/漏检 1 份/],
+    ['game-agent-requirements','要求',/保留率为 2\/3.*疑似回归比例为 1\/3/,7,/保留率为 3\/3.*疑似回归比例为 0\/2/],
+    ['deeprsi-v11-rule-audit','棋题',/完整解出 1 道.*完整解出 2 道/,5,/新解出 0 道/],
+    ['sglang-h200-first-token','数学题',/翻转 3 道.*净变化.*为 1 道/,3,/翻转 2 道.*净变化.*为 0 道/],
+    ['myned-voice-turn-benchmark','录音',/= 5 段.*配成 3 组/,0,/= 5 段.*配成 2 组/]
+  ]){
+    const {text,buttons}=renderFigure(slug,'overlap')
+    const before=text()
+    assert.doesNotMatch(before,/程序|测试|过关/)
+    assert.match(before,initial)
+    const button=buttons[cell],pressed=button['aria-pressed']
+    assert(button['aria-label'].includes(item))
+    button.onclick()
+    assert.notEqual(button['aria-pressed'],pressed)
+    assert.match(text(),changed)
+    buttons.at(-1).onclick()
+    assert.equal(text(),before)
+  }
+  const {buttons,text}=renderFigure('game-agent-requirements','overlap')
+  for(const i of [0,1,2,7,10,11])buttons[i].onclick()
+  assert.match(text(),/无适用样本.*无适用样本/)
+  assert.doesNotMatch(text(),/NaN|Infinity|\/0/)
+})
+
+test('占比图按原文算例显示对应指标和百分点差，保留交点与重置',()=>{
+  for(const [slug,x,metric,values] of [
+    ['gemini-simulation-timing',2,'全程节时率',/全程节时率 1\.08%.*全程节时率 2%.*高出 0\.92 个百分点.*上限/],
+    ['claude-rust-shadow-replay',75,'输入匹配率',/25%.*100%.*高出 75 个百分点/],
+    ['codex-approval-reviewer',10,'全部动作的有效批准率',/99\.91%.*99%.*高出 0\.91 个百分点/],
+    ['kvbits-shared-cache',25,'总正确率',/87\.5%.*85%.*高出 2\.5 个百分点/]
+  ]){
+    const {text,input,buttons}=renderFigure(slug,'mix')
+    const before=text()
+    input.value=x
+    input.oninput()
+    assert.equal(input['aria-valuetext'],x+'%')
+    assert(text().includes(metric))
+    assert.match(text(),values)
+    if(slug!=='kvbits-shared-cache')assert.doesNotMatch(text(),/题目|正确率|得分/)
+    buttons.find(b=>b.textContent==='查看交点').onclick()
+    assert.match(text(),/相交/)
+    buttons.at(-1).onclick()
+    assert.equal(text(),before)
+  }
 })

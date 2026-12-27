@@ -130,3 +130,68 @@ test('每日三题按本地日期轮换，答错可重新验证，保留尝试�
   assert.equal(solved.errors,1)
   assert.equal(solved.attempts,2)
 })
+
+test('文章实验首次绘制、反复拖动和重置都会同步同一篇文章的唯一档位',()=>{
+  const id='history/transformer-blog-2017', html=read(graph.byId.get(id).href)
+  const lab=calculator(id.slice(8))
+  const href=html.match(/class="practice" href="([^"]+)"/)[1].replaceAll('&amp;','&')
+  const practice={href:new URL(href,'https://example.org/'+id+'/index.html').href}
+  const dial={defaultValue:lab.initial,value:lab.initial,get valueAsNumber(){return Number(this.value)},setAttribute(){},closest:()=>({})}
+  const nodes={dial,values:{textContent:JSON.stringify(lab.steps)},switches:{children:[]},chart:{append(){}},reset:{},explanation:{}}
+  const document={
+    getElementById:id=>nodes[id],querySelectorAll:()=>[],
+    querySelector:s=>s==='.calculator .practice'?practice:{},
+    createElement:()=>({firstElementChild:{},lastElementChild:{},querySelector:()=>({style:{}})})
+  }
+  runInNewContext(html.match(/<script>([\s\S]+?)<\/script>/)[1],{document,URL})
+  function check(i){
+    const params=new URL(practice.href).searchParams
+    assert.equal(params.get('view'),'challenge')
+    assert.equal(params.get('id'),id)
+    assert.deepEqual(params.getAll('step'),[String(i)])
+  }
+  check(lab.initial)
+  for(const i of [0,lab.steps.length-1,1]){dial.value=i;dial.oninput();check(i)}
+  nodes.reset.onclick()
+  check(lab.initial)
+})
+
+test('挑战仅首次接收匹配文章的有效档位，重复初始化和列表更新不覆盖选择',()=>{
+  const id='history/transformer-blog-2017', task=tasks.find(t=>t.articles.includes(id))
+  const window={addEventListener(){}}
+  runInNewContext(read('explore/challenge.js'),{window,ExploreEngine:engine,localStorage:{getItem:()=>null,setItem(){}}})
+  function start(query){
+    const nodes={}
+    const $=id=>nodes[id]??={dataset:{},value:'',querySelectorAll:()=>[],querySelector:()=>null,setAttribute(){},focus(){},scrollIntoView(){}}
+    Object.defineProperty($('question'),'innerHTML',{set:html=>{
+      $('guess').valueAsNumber=Number(html.match(/id="guess"[^>]+value="(\d+)"/)[1])
+    }})
+    const ui={$,graph,params:new URLSearchParams(query),meta:()=>'',esc:String,tidy:String,sync:s=>{ui.url=s}}
+    const load=()=>window.showChallenge(ui,[task])
+    load()
+    return {$,load,ui}
+  }
+  for(const i of [0,task.answer,task.steps.length-1]){
+    const {$,load,ui}=start('id='+id+'&step='+i)
+    assert.equal(ui.url.id,id)
+    assert.equal(ui.url.step,String(i))
+    assert.equal($('selected').value,task.steps[i].value)
+    $('guess').valueAsNumber=1
+    $('guess').oninput()
+    $('task-search').oninput()
+    load()
+    assert.equal($('selected').value,task.steps[1].value)
+    assert.equal(ui.url.step,'1')
+    $('guess-form').onsubmit({preventDefault(){}})
+    assert($('result').innerHTML.includes(task.steps[1].value))
+    $('again').onclick()
+    assert.equal(ui.url.step,undefined)
+    assert.equal($('guess').valueAsNumber,task.initial)
+  }
+  for(const query of ['', 'step=0','id=unknown&step=0','id='+id,
+    ...['','-1','1.5','1e0','01','+1','1x',task.steps.length,'0&step=1','0&id=other'].map(v=>'id='+id+'&step='+v)]){
+    const {$,ui}=start(query)
+    assert.equal($('guess').valueAsNumber,task.initial,query)
+    assert.equal(ui.url.step,undefined,query)
+  }
+})
