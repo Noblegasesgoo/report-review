@@ -1,0 +1,69 @@
+{
+  "day": "2026-12-27",
+  "issueBlob": "e107e9330ba2c26d518dd097ef25faeea240d395",
+  "passed": {
+    "history/claude-rust-shadow-replay": {
+      "blob": "22d3aa7afe6e69aacebb9bd009ce24cb5a04d3e4",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/codex-approval-reviewer": {
+      "blob": "2a07ee8d2b9715624be7977d7d97e6b86afd46a9",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/gemini-simulation-timing": {
+      "blob": "3e1ff965d18cd5cb18bc833ad3680e12f4ef28d4",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/rsibench-harness": {
+      "blob": "7ae2c84c98c30ba4f7f13f811e284fc06139228f",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/game-agent-requirements": {
+      "blob": "71ea21d1d1f42d33088af254115a43234cf670fe",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/kvbits-shared-cache": {
+      "blob": "caaafe885a76830ae485b6e9be067e88d33b222e",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/deeprsi-v11-rule-audit": {
+      "blob": "c438fd9d03848aea44f5be15557ba61a51ad2188",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/sglang-h200-first-token": {
+      "blob": "c037a5ac90a7aaef6dfec9705a2b5a9f37aa6df7",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    },
+    "history/myned-voice-turn-benchmark": {
+      "blob": "f5557efae85cb4d8e6ce4bc5209a72cbd1989ed2",
+      "clarity": true,
+      "evidence": true,
+      "interactive": true,
+      "independent": true
+    }
+  }
+}
