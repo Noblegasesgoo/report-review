@@ -11,6 +11,8 @@
 
   const dial=document.getElementById('dial')
   const steps=JSON.parse(document.getElementById('values').textContent)
+  const practice=document.querySelector('.calculator .practice')
+  const challenge=new URL(practice.href)
   const chart=document.getElementById('chart')
   const bars=steps[0].bars.map(()=>{
     const row=document.createElement('div')
@@ -20,6 +22,8 @@
   })
   function draw(){
     const {value,bars:values,text}=steps[dial.valueAsNumber]
+    challenge.searchParams.set('step',dial.valueAsNumber)
+    practice.href=challenge.href
     document.querySelector('output').textContent=value
     dial.setAttribute('aria-valuetext',value)
     values.forEach(([label,percent,number],i)=>{

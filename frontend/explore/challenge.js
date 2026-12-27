@@ -1,5 +1,8 @@
 window.showChallenge=({$,params,graph,meta,esc,sync,tidy},tasks)=>{
-  if(!tasks.length){$('exercise').textContent='暂无可用实验。';return}
+  const exercise=$('exercise')
+  if(exercise.dataset.ready)return
+  if(!tasks.length){exercise.textContent='暂无可用实验。';return}
+  exercise.dataset.ready='true'
   const {dayNumber,daily,grade}=ExploreEngine
   const storage='report-review:challenges-v1'
   const day=dayNumber(new Date())
@@ -68,13 +71,18 @@ window.showChallenge=({$,params,graph,meta,esc,sync,tidy},tasks)=>{
     $('result').focus({preventScroll:true})
     $('result').scrollIntoView({block:'nearest'})
   }
-  function pick(t,focus=false){
+  // Only the first open receives an article. Retries and other tasks use their own defaults.
+  function entryStep(task){
+    if(!task||params.getAll('id').length!==1||params.getAll('step').length!==1)return
+    const value=params.get('step')
+    if(/^(0|[1-9]\d*)$/.test(value)&&Number(value)<task.steps.length)return Number(value)
+  }
+  function pick(t,focus=false,entry){
     current=t
     list()
     const a=source(t)
-    sync({view:'challenge',id:a.id,set:mode==='today'?'today':''})
     const last=t.steps.length-1
-    const initial=t.initial===t.answer?(t.initial+Math.ceil(last/2))%(last+1):t.initial
+    const initial=entry??(t.initial===t.answer?(t.initial+Math.ceil(last/2))%(last+1):t.initial)
     $('question').innerHTML=`<small>${esc(a.topic)}　/　${esc(t.title)}</small>
       <h2>${esc(t.question)}</h2><p>${esc(t.intro)}</p>
       <form id="guess-form">
@@ -91,6 +99,8 @@ window.showChallenge=({$,params,graph,meta,esc,sync,tidy},tasks)=>{
     const dial=$('guess')
     function update(){
       const step=t.steps[dial.valueAsNumber]
+      sync({view:'challenge',id:a.id,set:mode==='today'?'today':'',
+        step:entry===undefined?undefined:String(dial.valueAsNumber)})
       $('selected').value=step.value
       dial.setAttribute('aria-valuetext',step.value)
       $('decrease').disabled=dial.valueAsNumber===0
@@ -122,12 +132,12 @@ window.showChallenge=({$,params,graph,meta,esc,sync,tidy},tasks)=>{
     pending=set==='today'?today:set==='missed'?missed():tasks
     status()
     if(!pending.length){
-      $('exercise').innerHTML='<div class="panel empty">目前没有待回练的实验。<button id="practice">去题库选题 →</button></div>'
+      exercise.innerHTML='<div class="panel empty">目前没有待回练的实验。<button id="practice">去题库选题 →</button></div>'
       $('practice').onclick=()=>open('all')
       sync({view:'challenge'})
       return
     }
-    $('exercise').innerHTML=`<div class="split"><div class="panel chooser">
+    exercise.innerHTML=`<div class="split"><div class="panel chooser">
       <h2>${set==='today'?'今日三题':set==='missed'?'错题回练':'实验题库'}</h2>
       <input type="search" id="task-search" placeholder="搜索实验或关联解读" aria-label="搜索实验或关联解读" ${pending.length>5?'':'hidden'}>
       <div id="tasks"></div>
@@ -137,7 +147,7 @@ window.showChallenge=({$,params,graph,meta,esc,sync,tidy},tasks)=>{
       const b=e.target.closest('button[data-task]')
       if(b)pick(bank.get(b.dataset.task),true)
     }
-    pick(task||pending.find(t=>!done(t))||pending[0])
+    pick(task||pending.find(t=>!done(t))||pending[0],false,entryStep(task))
   }
   $('sets').onclick=e=>{if(e.target.dataset.set)open(e.target.dataset.set)}
   window.addEventListener('storage',e=>{
