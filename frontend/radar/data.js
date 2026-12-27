@@ -1310,6 +1310,15 @@ window.RADAR = {
       "review": "exa-atlas-search-rows"
     },
     {
+      "source": "x",
+      "title": "Google Antigravity 谈智能体如何给开源仿真引擎提速",
+      "date": "2026-12-17",
+      "url": "https://x.com/antigravity/status/2133353958206845109",
+      "topic": "科学计算",
+      "guide": "同样写着节省 54%，一处指一组完整工作流，一处只指输出报表的子程序。沿着流域模型两次真实的代码评审，手算少生成三张表究竟省下多少工作，并找出不能跳过的那一步。",
+      "review": "gemini-simulation-timing"
+    },
+    {
       "source": "hf",
       "title": "Hugging Face Memo Series",
       "date": "2026-12-16",
@@ -1341,6 +1350,24 @@ window.RADAR = {
       "topic": "办公协作",
       "guide": "邮件同意改了交付日，文档里却连验收期也变了。用 Word 的修订清单逐项核对，看看哪些修改有明确依据。",
       "review": "claude-office-redlining"
+    },
+    {
+      "source": "x",
+      "title": "Claude Devs 谈用日志和遥测验证 Messages API 从 Python 迁到 Rust 的结果",
+      "date": "2026-12-16",
+      "url": "https://x.com/ClaudeDevs/status/2133294172589232285",
+      "topic": "代码智能体",
+      "guide": "四月，约 98% 的测试通过，真实请求的输入却只有约四分之一和旧版相同。跟一张带表情的工单走一遍，看看如何只调一次模型、避免重复计费，再从一条不含原文的差异记录重现故障。",
+      "review": "claude-rust-shadow-replay"
+    },
+    {
+      "source": "x",
+      "title": "OpenAI Developers 说明 Codex 桌面端默认采用「替我审批」的条件",
+      "date": "2026-12-16",
+      "url": "https://x.com/OpenAIDevs/status/2133268232807358505",
+      "topic": "智能体安全",
+      "guide": "让助手查清为什么项目测试跑不起来。下载一个缺失组件、改一份共享设置、把结果发给同事，谁能替你决定？借一批 720 次请求，拆开自动批准、拒绝后继续和真正需要人接手的次数。",
+      "review": "codex-approval-reviewer"
     },
     {
       "source": "openai",
