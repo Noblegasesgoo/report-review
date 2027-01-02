@@ -3,6 +3,7 @@ window.RADAR = {
     "arxiv": {
       "name": "arXiv · 五个分类",
       "feed": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.CV+cs.RO+cs.LG",
+      "stale": true,
       "latest": "2027-01-01"
     },
     "openai": {
@@ -13,7 +14,7 @@ window.RADAR = {
     "hf": {
       "name": "Hugging Face 博客",
       "feed": "https://huggingface.co/blog/feed.xml",
-      "latest": "2026-12-30"
+      "latest": "2026-12-31"
     },
     "github": {
       "name": "X 推荐算法 · 项目更新",
@@ -34,7 +35,7 @@ window.RADAR = {
     "xtech": {
       "name": "X 引用 · Simon Willison",
       "feed": "https://simonwillison.net/atom/everything/",
-      "latest": "2026-12-13"
+      "latest": "2026-12-27"
     },
     "x": {
       "name": "X 原帖 · 人工选录",
@@ -475,6 +476,14 @@ window.RADAR = {
       "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
     },
     {
+      "source": "hf",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "date": "2026-12-31",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "topic": "LLM 智能体",
+      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
+    },
+    {
       "source": "arxiv",
       "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
       "date": "2026-12-30",
@@ -691,14 +700,6 @@ window.RADAR = {
       "guide": "从摘要找出研究问题与对照方法，再到实验部分核对证据和局限。"
     },
     {
-      "source": "hf",
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "date": "2026-12-30",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
-      "topic": "LLM 智能体",
-      "guide": "看任务是否需要多步操作，失败后能否恢复，以及哪些步骤仍需人工确认。"
-    },
-    {
       "source": "arxiv",
       "title": "SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion",
       "date": "2026-12-29",
@@ -913,6 +914,15 @@ window.RADAR = {
       "url": "https://arxiv.org/abs/2612.41779",
       "topic": "推理与思维链",
       "guide": "对照问题难度和推理预算，检查换一组任务后结论是否仍然成立。"
+    },
+    {
+      "source": "xtech",
+      "title": "引用文章 · 2026 in LLMs: The year of tools in a loop（@WildVariable01）",
+      "date": "2026-12-27",
+      "url": "https://x.com/WildVariable01/status/2137028909870858703",
+      "article": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "topic": "行业动态",
+      "guide": "先读 Simon Willison 引用这条帖子的上下文，再对照原帖，区分作者评价、演示效果和可复现的测试结果。"
     },
     {
       "source": "arxiv",
